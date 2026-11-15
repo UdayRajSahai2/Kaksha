@@ -1,0 +1,34 @@
+{
+  "name": "@kaksha/worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:migrate": "node src/migrate.ts",
+    "ingest": "node src/ingest.ts",
+    "start": "node src/main.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "backfill:spacetrack": "node src/backfill.ts",
+    "validate:decay": "node src/validate-decay.ts",
+    "validate:staleness": "node src/validate-staleness.ts",
+    "validate:manoeuvres": "node src/validate-manoeuvres.ts",
+    "screen": "node src/screen.ts",
+    "spacetrack:snapshot": "node src/spacetrack-snapshot.ts",
+    "validate:conjunctions": "node src/validate-conjunctions.ts",
+    "seed": "node src/seed.ts",
+    "horizons": "node src/horizons.ts"
+  },
+  "dependencies": {
+    "@kaksha/astro": "workspace:*",
+    "@kaksha/shared": "workspace:*",
+    "kysely": "0.29.8",
+    "pg": "8.23.1",
+    "pg-boss": "12.38.2",
+    "pino": "10.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@types/pg": "8.23.1"
+  }
+}

@@ -1,0 +1,32 @@
+# Kaksha containers (spec OPS-04). Week 13: the telemetry database only; the rest of the stack
+# joins in week 14. Run from the repository root:
+#   docker compose -f infra/docker-compose.yml --env-file .env up -d telemetry-db
+name: kaksha
+
+services:
+  telemetry-db:
+    # TimescaleDB 2.31.0 on PostgreSQL 18, released 20 October 2026 (pinned; docs/TECH_STACK.md).
+    # The default image includes the Timescale License features used here (continuous
+    # aggregates, retention policies); self-hosting them is allowed.
+    image: timescale/timescaledb:2.31.0-pg18
+    environment:
+      POSTGRES_PASSWORD: ${TELEMETRY_DB_PASSWORD:?set TELEMETRY_DB_PASSWORD in .env}
+      POSTGRES_DB: kaksha_telemetry
+    command: ["postgres", "-c", "shared_buffers=128MB", "-c", "max_connections=40"]
+    ports:
+      # Loopback only: the database is never reachable from the network.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      # PostgreSQL 18 images keep data in a versioned directory under /var/lib/postgresql.
+      - telemetry-data:/var/lib/postgresql
+      - ./telemetry-test-db.sql:/docker-entrypoint-initdb.d/telemetry-test-db.sql:ro
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "kaksha_telemetry"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  telemetry-data:

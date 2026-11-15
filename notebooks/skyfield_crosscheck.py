@@ -25,8 +25,9 @@ from pathlib import Path
 import numpy as np
 from sgp4.api import Satrec
 from skyfield.api import load, wgs84
+from skyfield.searchlib import find_discrete
 from skyfield.framelib import itrs
-from skyfield.sgp4lib import EarthSatellite, TEME_to_ITRF
+from skyfield.sgp4lib import TEME, EarthSatellite, TEME_to_ITRF
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "packages" / "astro" / "src" / "__fixtures__"
@@ -34,6 +35,8 @@ CASES = FIXTURES / "sgp4-verification" / "SGP4-VER.TLE"
 REFERENCE = FIXTURES / "sgp4-verification" / "tcppver.out"
 OUT = FIXTURES / "skyfield" / "skyfield-reference.json"
 PASSES_OUT = FIXTURES / "skyfield" / "skyfield-passes.json"
+ECLIPSES_OUT = FIXTURES / "skyfield" / "skyfield-eclipses.json"
+BODIES_OUT = FIXTURES / "skyfield" / "skyfield-bodies.json"
 # Stations for the pass check (WGS-84 geodetic, km). Mask 10 deg, geometric elevation.
 STATIONS = {
     "Bengaluru": (12.9716, 77.5946, 0.92),
@@ -162,6 +165,72 @@ def passes(ts):
     print(f"wrote {sum(len(w['events']) for w in out)} pass events to {PASSES_OUT.relative_to(ROOT)}")
 
 
+def eclipses(ts):
+    """Shadow entry and exit from Skyfield's is_sunlit over one day from each epoch (spec ECL-01).
+
+    is_sunlit tests whether the line from the satellite to the Sun's centre (JPL DE421) meets
+    the Earth's sphere: an independent Sun ephemeris and an independent shadow test.
+    Transitions are found with find_discrete on a 1-minute grid, refined by Skyfield.
+    """
+    eph = load("de421.bsp")
+    cases = {int(l1[2:7]): (l1, l2) for l1, l2 in read_cases()}
+    out = []
+    for satnum in PASS_CASES:
+        line1, line2 = cases[satnum]
+        sat = EarthSatellite(line1, line2, ts=ts)
+        model = Satrec.twoline2rv(line1, line2)
+        epoch_ms = ((model.jdsatepoch - 2440587.5) + model.jdsatepochF) * DAY_MS
+        t0, t1 = utc_from_unix_ms(ts, epoch_ms), utc_from_unix_ms(ts, epoch_ms + DAY_MS)
+
+        def sunlit(t):
+            return sat.at(t).is_sunlit(eph)
+
+        sunlit.step_days = 1 / 1440
+        times, values = find_discrete(t0, t1, sunlit)
+        transitions = [{"kind": "exit" if v else "entry", "tUtcMs": t.utc_datetime().timestamp() * 1000}
+                       for t, v in zip(times, values)]
+        out.append({"satnum": satnum, "line1": line1, "line2": line2,
+                    "fromUtcMs": epoch_ms, "toUtcMs": epoch_ms + DAY_MS,
+                    "sunlitAtStart": bool(sunlit(t0)), "transitions": transitions})
+    ECLIPSES_OUT.write_text(json.dumps({"ephemeris": "de421", "cases": out}, indent=1) + "\n")
+    print(f"wrote {sum(len(c['transitions']) for c in out)} shadow transitions to {ECLIPSES_OUT.relative_to(ROOT)}")
+
+
+def bodies(ts):
+    """Geocentric astrometric positions of the Sun, Moon, Mars and Jupiter (spec BEY-01, BEY-05).
+
+    JPL DE421 through Skyfield: light-time corrected, no aberration or deflection, in the ICRS
+    and in Skyfield's TEME frame (GAST minus the 1982 GMST about the true-of-date pole, with
+    IERS UT1). Kaksha's ICRF-to-TEME module is checked on these same ICRS vectors, and
+    astronomy-engine's positions against them.
+    """
+    eph = load("de421.bsp")
+    earth = eph["earth"]
+    targets = {"sun": eph["sun"], "moon": eph["moon"], "mars": eph["mars barycenter"],
+               "jupiter": eph["jupiter barycenter"]}
+    out = []
+    for year in (2020, 2022, 2024, 2026, 2028, 2030):
+        for month in (1, 7):
+            t = ts.utc(year, month, 15, 6, 30, 0)
+            t_ms = t.utc_datetime().timestamp() * 1000
+            for name, body in targets.items():
+                astrometric = earth.at(t).observe(body)
+                out.append({"body": name, "tUtcMs": round(t_ms),
+                            "posIcrfKm": list(astrometric.position.km),
+                            "posTemeKm": list(astrometric.frame_xyz(TEME).km)})
+    BODIES_OUT.write_text(json.dumps({"ephemeris": "de421", "positions": out}, indent=1) + "\n")
+    print(f"wrote {len(out)} body positions to {BODIES_OUT.relative_to(ROOT)}")
+
+
 if __name__ == "__main__":
-    main()
-    passes(load.timescale(builtin=True))
+    import sys
+
+    steps = sys.argv[1:] or ["states", "passes", "eclipses", "bodies"]
+    if "states" in steps:
+        main()
+    if "passes" in steps:
+        passes(load.timescale(builtin=True))
+    if "eclipses" in steps:
+        eclipses(load.timescale(builtin=True))
+    if "bodies" in steps:
+        bodies(load.timescale(builtin=True))

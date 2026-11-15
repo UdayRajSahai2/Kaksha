@@ -3,12 +3,17 @@ import type { Km, KmPerS } from './units.ts';
 declare const tag: unique symbol;
 
 /**
- * Reference frames used in Earth view.
+ * Reference frames.
  * - `teme`: True Equator Mean Equinox, the frame SGP4 outputs.
  * - `ecef`: Earth-fixed. Polar motion is ignored, so strictly this is the
  *   pseudo-Earth-fixed frame (PEF); see docs/known-limits.md.
+ * - `icrf`: the International Celestial Reference Frame, taken as the J2000 mean equator and
+ *   equinox (the 23 mas frame bias is ignored); used for the Sun, Moon, planets and
+ *   deep-space spacecraft (celestial.ts).
+ * - `ecliptic`: the J2000 mean ecliptic and equinox, the ICRF turned by the J2000 obliquity;
+ *   for drawing the solar system, not for computing in.
  */
-export type Frame = 'teme' | 'ecef';
+export type Frame = 'teme' | 'ecef' | 'icrf' | 'ecliptic';
 export type VectorUnit = 'km' | 'km/s';
 
 /**

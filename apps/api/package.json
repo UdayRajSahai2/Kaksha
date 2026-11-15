@@ -1,0 +1,30 @@
+{
+  "name": "@kaksha/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.ts",
+    "openapi": "node src/openapi.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "telemetry:migrate": "node src/telemetry/migrate.ts"
+  },
+  "dependencies": {
+    "@fastify/compress": "9.3.0",
+    "@fastify/rate-limit": "11.2.2",
+    "@fastify/swagger": "9.9.3",
+    "@fastify/websocket": "11.3.7",
+    "@kaksha/astro": "workspace:*",
+    "@kaksha/shared": "workspace:*",
+    "fastify": "5.12.8",
+    "fastify-type-provider-zod": "7.0.0",
+    "kysely": "0.29.8",
+    "pg": "8.23.1",
+    "pino": "10.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@types/pg": "8.23.1"
+  }
+}

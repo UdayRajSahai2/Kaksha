@@ -1,7 +1,7 @@
 import { utcMsFromTleEpoch } from '@kaksha/astro';
 import { describe, expect, it } from 'vitest';
 import { parseElementSet } from './elementSet.ts';
-import { age, fixed, latitude, longitude } from './format.ts';
+import { age, fixed, km2, latitude, longitude } from './format.ts';
 import { parseUtc } from './parseUtc.ts';
 
 // ISS, 2008: the worked example in CelesTrak's TLE format description.
@@ -86,6 +86,13 @@ describe('format', () => {
     expect(fixed(-0.0001, 2)).toBe('0.00');
     expect(latitude(-33.8)).toBe('33.800° S');
     expect(longitude(151.2)).toBe('151.200° E');
+  });
+
+  it('gives distances to two significant figures with grouping', () => {
+    expect(km2(0.6234)).toBe('0.62 km');
+    expect(km2(4.891)).toBe('4.9 km');
+    expect(km2(58.5)).toBe('59 km');
+    expect(km2(5997.98)).toBe('6,000 km');
   });
 
   it('describes element age relative to the epoch', () => {

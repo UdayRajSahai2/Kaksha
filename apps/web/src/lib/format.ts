@@ -43,6 +43,13 @@ export function age(ms: number): string {
   return `${span} ${ms >= 0 ? 'after' : 'before'} epoch`;
 }
 
+/** A distance in km to two significant figures, grouped: "0.62 km", "58 km", "6,000 km". */
+export function km2(km: number): string {
+  const rounded = Number(km.toPrecision(2));
+  const digits = rounded >= 10 ? 0 : Math.max(0, 1 - Math.floor(Math.log10(Math.abs(rounded) || 1)));
+  return `${rounded.toLocaleString('en-GB', { minimumFractionDigits: digits, maximumFractionDigits: digits })}${NBSP}km`;
+}
+
 /** Two significant figures in millimetres, for verification errors given in km. */
 export function mm(km: number): string {
   return km === 0 ? `0${NBSP}mm` : `${(km * 1e6).toPrecision(2)}${NBSP}mm`;

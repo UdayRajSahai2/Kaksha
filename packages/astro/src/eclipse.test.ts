@@ -29,6 +29,17 @@ describe('eclipseIntervals', () => {
     '2 06251  58.0579  54.0425 0030035 139.1568 221.1854 15.56387291  6774',
   );
 
+  it('reports a null entry when the window opens in shadow, and the real exit', () => {
+    const first = eclipseIntervals(sat, sat.epochUtcMs, utcMs(sat.epochUtcMs + 4 * 3600_000)).find(
+      (e) => e.entry !== null && e.exit !== null,
+    );
+    if (!first?.entry || !first.exit) throw new Error('no full shadow interval');
+    const mid = utcMs((first.entry + first.exit) / 2);
+    const [opening] = eclipseIntervals(sat, mid, utcMs(mid + 3600_000));
+    expect(opening?.entry).toBeNull();
+    expect(Math.abs(Number(opening?.exit) - first.exit)).toBeLessThan(200);
+  });
+
   it('matches the closed-form cylindrical-shadow duration for the orbit and beta angle (to 30 s)', () => {
     const from = sat.epochUtcMs;
     const to = utcMs(from + 4 * 3600_000);

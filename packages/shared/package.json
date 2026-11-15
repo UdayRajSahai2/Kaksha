@@ -1,0 +1,27 @@
+{
+  "name": "@kaksha/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts",
+    "./sql": "./src/sql.ts",
+    "./telemetry": "./src/telemetry/index.ts",
+    "./migrate": "./src/migrate.ts"
+  },
+  "scripts": {
+    "typecheck": "pnpm --workspace-root exec tsc -p packages/shared/tsconfig.json",
+    "generate": "openapi-typescript openapi.json -o src/api.gen.ts"
+  },
+  "dependencies": {
+    "kysely": "0.29.8",
+    "openapi-fetch": "0.17.0",
+    "zod": "4.6.7",
+    "@kaksha/astro": "workspace:*"
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3"
+  }
+}

@@ -15,12 +15,35 @@ What Kaksha's models ignore, how large the resulting errors are, and how element
 - SGP4's velocity is not exactly the time derivative of its position: they differ by about 2e-5 km/s (2 cm/s) in LEO. This is a property of the theory, not of Kaksha's code.
 - OMM epochs are truncated to whole milliseconds when loaded (a satellite.js limitation): under 1 ms of epoch error, under 8 m along-track in LEO. TLE epochs carry 1e-8 day (under 1 ms) to begin with.
 
+## Ingested data
+
+- Element sets come from CelesTrak's GP data (OMM JSON), fetched every 2 hours for the groups `stations`, `visual`, `gps-ops` and `active`. Objects outside these groups (most debris and rocket bodies) are not ingested from CelesTrak, so a public instance does not show or screen them; a local instance adds Space-Track's full catalogue (`pnpm spacetrack:snapshot`).
+- History is kept for about 200 objects (204 on 12 November 2026): every member of `stations`, `visual` and `gps-ops`. Every other object keeps only its latest element set, so its history starts when it joins one of those groups.
+- An element set is rejected if its epoch is more than one orbital period after the download. Most epochs are in the past, but CelesTrak publishes some deep-space objects with epochs ahead (CXO 20 h and XMM-Newton 8 h on 12 November 2026, both under one period). A bad epoch within one period of the download is not caught.
+- Raw responses are kept for 14 days under `data/raw/`, so analyses can be replayed over that window without asking the source again.
+- On a local instance, history before ingestion began comes from Space-Track (`pnpm backfill:spacetrack`, two years by default). Each object's history is downloaded once, as Space-Track asks; anything Space-Track corrects later is not picked up. A public instance has no Space-Track data and its history starts when its worker started.
+- CelesTrak and Space-Track publish the same element sets but print the epoch to different precision (up to 0.86 ms apart on 15 November 2026). Readers treat element sets of one object within the same UTC second as one, and prefer the CelesTrak copy.
+- Space weather: planetary Kp and the observed 10.7 cm solar flux from NOAA SWPC, every 3 hours. SWPC time tags carry no zone and are read as UTC, as SWPC's text products state. Only observed values are stored; forecasts are not.
+
+## Globe and map
+
+- Positions are propagated at 10 Hz and interpolated for drawing (direction and radius separately). Against SGP4 at the same instant, a LEO object is off by at most 0.5 m at 1× playback, 4 m at 60×, 350 m at 600× and 14 km at 3600× (`apps/web/src/workers/interpolate.test.ts`). The selection panel's numbers are propagated directly, not interpolated.
+- Positions are stored as 32-bit floats for drawing: about 0.5 m resolution in LEO and 4 m at GEO.
+- Orbit classes: LEO is apogee below 2,000 km and GEO is 35,786 ± 200 km at up to 15° inclination (the IADC protected regions); HEO is eccentricity 0.25 or more, a threshold Kaksha chose; MEO is everything else. Heights here are mean, not osculating.
+- The orbit line shows one period of the orbit as it lies in space at the view time; the map's ground track shows the path over the rotating Earth.
+- Performance targets are not yet shown to be met: see [validation/performance.md](validation/performance.md).
+
+## Passes
+
+- Passes are computed in the browser (the same `packages/astro` code the API would run), so a visitor's station never reaches the server. A 7-day prediction for the ISS takes about 40 ms.
+
 ## Frames and time
 
 - SGP4 output is in TEME. TEME → Earth-fixed rotates by GMST (IAU-1982 model) only.
 - Polar motion is ignored, so the Earth-fixed frame is the pseudo-Earth-fixed frame (PEF), not ITRF. They differ by a few tenths of an arcsecond, up to about 15 m at the surface.
 - Ignored: UT1-UTC (UTC is used for Earth rotation), length-of-day variation, and solar and lunar perturbations beyond what SGP4/SDP4 includes.
 - Geodetic coordinates use the WGS-84 ellipsoid; SGP4 internally uses WGS-72 gravity constants, as the theory requires.
+- CZML exports give Earth-fixed positions in Cesium's FIXED frame, which is ITRF; Kaksha's Earth-fixed frame ignores polar motion, so they differ by up to about 15 m at the surface. Samples are every 60 s, with Lagrange interpolation in Cesium.
 - Leap seconds: instants are stored as UTC milliseconds since 1970, like Unix time, so every day is treated as 86 400 s and a leap second is not represented. Intervals that span a leap second are off by that second. No leap second has been inserted since 31 December 2016.
 - UT1 is approximated by UTC for Earth rotation. The IERS keeps |UT1 - UTC| below 0.9 s: about 0.4 km at the equator on the ground, and proportionally more for distant objects (9.2 km measured for an object 107 000 km out, against Skyfield).
 - Time resolution: Julian dates are float64, which resolves about 40 microseconds near the present. GMST is computed from milliseconds instead, so Earth rotation does not carry that rounding.
@@ -46,8 +69,42 @@ Frame transforms are checked against independent values: GMST against Vallado's 
 - Visible to the eye means sunlit while the Sun is 6 deg or more below the station's horizon; brightness and weather are not considered.
 - Doppler is first order (-f0 * range rate / c); the relativistic term (about 1e-10 of f0) is ignored.
 
+## Beyond Earth
+
+- The Sun, Moon and planets come from astronomy-engine 2.1.19 in the browser (VSOP87 planets, a truncated lunar series): within one arcminute of JPL DE421 from 2020 to 2030, distances within 2e-5 for the planets and 1.1e-4 (42 km) for the Moon ([`validation/bodies-crosscheck.md`](validation/bodies-crosscheck.md)).
+- ICRF is taken as the J2000 mean equator and equinox: the 23 mas frame bias is ignored. ICRF to TEME uses IAU 2006 precession and IAU 2000B nutation, then the equation of the equinoxes. Against Skyfield's TEME it is within 0.10 arcsec, a rotation in right ascension growing from 0.05 to 0.09 arcsec over 2020 to 2030 that comes from how each defines TEME.
+- The eclipse Sun (low-precision series) and the solar-system Sun agree within 0.01 deg in TEME.
+- The solar-system view draws markers, not bodies to scale; the logarithmic scale compresses distance from the centre and keeps directions. The Moon is drawn at its true distance from the Earth, so it sits on the Earth's marker except when close in.
+
+- Deep-space spacecraft come from JPL Horizons as daily heliocentric states (ICRF axes, geometric), fetched weekly for a year either side of the fetch, and interpolated with cubic Hermite (under 1 km between daily samples for a planet-like orbit; more near a planetary flyby, where a day is too coarse).
+- Horizons time tags are TDB; they are converted with UTC = TDB - 69.184 s (37 leap seconds plus 32.184 s), ignoring TDB - TT (under 1.7 ms). A new leap second would need that constant changed.
+- Spacecraft states after the fetch time are labelled predicted and drawn dashed. Horizons may itself still be predicting some of the time before the fetch (trajectories are refitted weekly or monthly), so "past" means "as Horizons gave it then", not always reconstructed.
+
+## Telemetry (synthetic)
+
+- KAKSHA-SIM-1 is made up: first-order power, thermal and attitude models with plausible numbers, not a real spacecraft. Every view and API response says it is synthetic.
+- Its sunlight comes from Kaksha's eclipse model (cylindrical shadow), so the power and thermal curves inherit that model's sharp shadow edges.
+- Packets are a simplified CCSDS Space Packet: telemetry only, no segmentation, no error control field. Time is CUC with Kaksha's own epoch (1970-01-01 UTC), with leap seconds not counted.
+- The 14-bit sequence count wraps at 16,384, so a gap that long cannot be told from none. A restart of the simulator resets its counter, which the ground reports as a gap.
+- Rule thresholds are tuned to the simulator's noise. Rule state lives in the API process, so after a restart the rolling windows refill (5 minutes) before z-score and stuck-sensor rules can fire.
+- Raw samples are kept for 14 days; longer views use 1-minute means. Anyone can acknowledge an alarm on the demo.
+- All faults in the test scenario raise their expected alarms, and nothing else fires ([`validation/telemetry-faults.md`](validation/telemetry-faults.md)).
+
 ## Analyses
 
-- Conjunctions from element sets alone report miss distance only. Probability of collision is shown only where a real CDM provides a covariance.
-- Decay estimates are ranges, never single dates.
-- Manoeuvre detection is statistical and produces false positives from noisy fits; measured recall and false positives will be listed here (week 10).
+- Conjunctions from element sets alone report miss distance only. Kaksha computes no probability of collision; a local instance shows the public CDM's own Pc, credited to the 18th Space Defense Squadron.
+- Screening (screen-v1): one primary against the newest element set of every object, on a 60 s grid, with closest approach refined to 1 ms by golden-section search. Between grid points the relative motion is taken as a straight line, with a margin twice the bend that the gravity difference between the two objects can cause over one step. On a test day it found all 22 public CDM events, with TCA within 0.43 s; miss distances differed by a median of 0.14 km and at most 5.6 km ([`validation/conjunctions-cdm.md`](validation/conjunctions-cdm.md)).
+  - A public instance screens only CelesTrak's groups (mostly payloads), so it misses debris and rocket bodies. A local instance adds Space-Track's full catalogue.
+  - Objects that stay within the threshold for the whole window (docked vehicles) are dropped as co-located.
+  - Spec CONJ-01 names a grid hash or k-d tree. With one primary, a per-step distance check does the same work as hashing the candidates on each step, so no spatial index is built; all-against-all screening would need one.
+  - The RTN frame is built from the primary's TEME state, treated as inertial over the encounter.
+- Decay estimates (decay-v1) are ranges, never single dates. Drag is fitted to the object's recent fall in mean semi-major axis and integrated down to 120 km with the density profile of the U.S. Standard Atmosphere 1976; the range is the nominal time scaled by factors calibrated on 12 known reentries. On 12 other reentries the range held the real decay day in 157 of 173 trials (91 %, for a nominal 80 % range); the nominal time was off by a median 15 % ([`validation/decay-reentries.md`](validation/decay-reentries.md)).
+  - Solar activity and geomagnetic storms are not forecast. The calibration cases all fell in the 2024–2026 solar maximum and early decline; at solar minimum the range may be biased.
+  - Ranges with more than a year to go are not validated (4 held-out trials).
+  - Only near-circular orbits (e ≤ 0.005) between 120 and 1,000 km are estimated; the mean height stands in for the perigee, and lift, attitude changes and Earth's oblateness in the density height are ignored.
+  - The fit uses only element sets after the last detected manoeuvre and assumes no further manoeuvres. The ISS and other manoeuvring objects get a range that holds only if they stop manoeuvring.
+  - The range counts from the latest element set. If tracking stops before reentry (it did for 1 to 3 weeks for some debris in the validation), the range can pass with no new data; the app then says the object has probably reentered.
+  - Decay is estimated only for the tracked objects, which keep history.
+- Derived mean elements (semi-major axis, perigee and apogee heights, period) come from SGP4's Brouwer mean motion with WGS-72 constants, the values SGP4 itself propagates with. Kepler's law on the published Kozai mean motion gives a semi-major axis about a kilometre different in LEO; Space-Track's published SEMIMAJOR_AXIS uses the Kozai value and a different mu (398600.4418), so the two disagree by that much. Heights are above a 6,378.135 km sphere, not the ellipsoid.
+- Staleness: the position uncertainty shown for an element age is measured, not modelled: SGP4 predictions against later element sets of the tracked objects over a year, by regime (LEO below and above 500 km perigee, GPS-like MEO). A LEO object below 500 km is typically 0.6 km off after 1 day and 5 km after 3 days, with a 95th percentile of 8 and 59 km ([`validation/staleness.md`](validation/staleness.md)). It is measured against the next fit, not the truth, so it understates the error at small ages. It is one radius, not split into along-track, cross-track and radial, so the sphere on the globe overstates the cross-track spread. No number is given past 30 days, or for GEO and HEO, which no tracked object samples.
+- Manoeuvre detection (detector manoeuvre-v1) is statistical: a step in semi-major axis or inclination beyond the drift, at 6 robust standard deviations of the fit noise, that persists for two more element sets. Steps smaller than the fit noise are missed, a manoeuvre is placed only between two element-set epochs (often a day apart), and drag changes during solar storms can look like steps. Measured on labelled cases ([`validation/manoeuvre-detector.md`](validation/manoeuvre-detector.md)): all 8 labelled ISS reboosts and 37 of 46 GPS manoeuvres (80 %) found; 0.22 false detections per object-year on GPS and 0.10 on rocket bodies and debris. Most GPS misses are steps placed days late, because GPS element sets are sometimes published days after a manoeuvre, with gaps of weeks. Several unrelated rocket bodies showing a step on the same day points to a geomagnetic storm, not a manoeuvre. On synthetic histories it finds 0.8 km steps and 0.05° plane changes and makes no detections on 60 noise-only series.

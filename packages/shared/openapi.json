@@ -1,0 +1,2926 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Kaksha API",
+    "version": "1.0.0",
+    "description": "Orbital operations console API. Screening-grade, not for operational use. Times are UTC; units are in field names; element-dependent values carry epoch and source."
+  },
+  "components": {
+    "schemas": {
+      "ElementSetInput": {
+        "type": "object",
+        "properties": {
+          "noradId": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 999999999,
+            "description": "Satellite catalogue number"
+          },
+          "source": {
+            "type": "string",
+            "enum": ["celestrak", "spacetrack"],
+            "description": "Who published the element set. Space-Track data is served only by a local instance."
+          },
+          "epoch": {
+            "type": "string",
+            "description": "Element set epoch, UTC, to the microsecond"
+          },
+          "objectName": {
+            "nullable": true,
+            "type": "string"
+          },
+          "objectId": {
+            "nullable": true,
+            "description": "International designator, e.g. 1998-067A",
+            "type": "string"
+          },
+          "meanMotionRevDay": {
+            "type": "number",
+            "description": "Kozai mean motion, as published for SGP4"
+          },
+          "eccentricity": {
+            "type": "number"
+          },
+          "inclinationDeg": {
+            "type": "number"
+          },
+          "raanDeg": {
+            "type": "number"
+          },
+          "argPerigeeDeg": {
+            "type": "number"
+          },
+          "meanAnomalyDeg": {
+            "type": "number"
+          },
+          "bstarPerEarthRadii": {
+            "type": "number"
+          },
+          "meanMotionDotRevDay2": {
+            "type": "number",
+            "description": "As published (the TLE field)"
+          },
+          "meanMotionDdotRevDay3": {
+            "type": "number",
+            "description": "As published (the TLE field)"
+          },
+          "elementSetNo": {
+            "nullable": true,
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "revAtEpoch": {
+            "nullable": true,
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "noradId",
+          "source",
+          "epoch",
+          "objectName",
+          "objectId",
+          "meanMotionRevDay",
+          "eccentricity",
+          "inclinationDeg",
+          "raanDeg",
+          "argPerigeeDeg",
+          "meanAnomalyDeg",
+          "bstarPerEarthRadii",
+          "meanMotionDotRevDay2",
+          "meanMotionDdotRevDay3",
+          "elementSetNo",
+          "revAtEpoch"
+        ],
+        "description": "GP mean elements for SGP4 (TEME of epoch)"
+      },
+      "ApiErrorInput": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {}
+            },
+            "required": ["code", "message"]
+          }
+        },
+        "required": ["error"],
+        "description": "Every error response has this shape"
+      },
+      "HealthInput": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["ok", "degraded"]
+          },
+          "database": {
+            "type": "string",
+            "enum": ["ok", "down"]
+          },
+          "lastIngestion": {
+            "nullable": true,
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "request": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "finishedAt": {
+                "type": "string",
+                "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+              }
+            },
+            "required": ["source", "request", "status", "finishedAt"]
+          },
+          "ingestionLagS": {
+            "nullable": true,
+            "description": "Seconds since the last successful ingestion",
+            "type": "number"
+          }
+        },
+        "required": ["status", "database", "lastIngestion", "ingestionLagS"]
+      },
+      "SatelliteSummaryInput": {
+        "type": "object",
+        "properties": {
+          "noradId": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 999999999,
+            "description": "Satellite catalogue number"
+          },
+          "objectName": {
+            "nullable": true,
+            "type": "string"
+          },
+          "objectId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "epoch": {
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "source": {
+            "type": "string",
+            "enum": ["celestrak", "spacetrack"],
+            "description": "Who published the element set. Space-Track data is served only by a local instance."
+          },
+          "tracked": {
+            "type": "boolean",
+            "description": "True when element-set history is kept for this object"
+          }
+        },
+        "required": ["noradId", "objectName", "objectId", "epoch", "source", "tracked"]
+      },
+      "SatelliteSearchResultInput": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SatelliteSummaryInput"
+            }
+          },
+          "nextCursor": {
+            "nullable": true,
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": ["items", "nextCursor"]
+      },
+      "SatelliteDetailInput": {
+        "type": "object",
+        "properties": {
+          "noradId": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 999999999,
+            "description": "Satellite catalogue number"
+          },
+          "objectName": {
+            "nullable": true,
+            "type": "string"
+          },
+          "objectId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "tracked": {
+            "type": "boolean"
+          },
+          "historyCount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Distinct element-set epochs stored for this object"
+          },
+          "firstEpoch": {
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "latest": {
+            "$ref": "#/components/schemas/ElementSetInput"
+          }
+        },
+        "required": ["noradId", "objectName", "objectId", "tracked", "historyCount", "firstEpoch", "latest"]
+      },
+      "ElementHistoryInput": {
+        "type": "object",
+        "properties": {
+          "noradId": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 999999999,
+            "description": "Satellite catalogue number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ElementSetInput"
+            },
+            "description": "Ascending by epoch, one per epoch"
+          },
+          "nextFrom": {
+            "nullable": true,
+            "description": "Pass as `from` for the next page; null on the last page",
+            "type": "string"
+          }
+        },
+        "required": ["noradId", "items", "nextFrom"]
+      },
+      "LatestElementsInput": {
+        "type": "object",
+        "properties": {
+          "generatedAt": {
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ElementSetInput"
+            },
+            "description": "The newest element set of every object"
+          }
+        },
+        "required": ["generatedAt", "count", "items"]
+      },
+      "DerivedPointInput": {
+        "type": "object",
+        "properties": {
+          "epoch": {
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "source": {
+            "type": "string",
+            "enum": ["celestrak", "spacetrack"],
+            "description": "Who published the element set. Space-Track data is served only by a local instance."
+          },
+          "semiMajorAxisKm": {
+            "type": "number"
+          },
+          "perigeeAltKm": {
+            "type": "number",
+            "description": "Mean, above a 6,378.135 km sphere (WGS-72 equatorial radius)"
+          },
+          "apogeeAltKm": {
+            "type": "number",
+            "description": "Mean, above a 6,378.135 km sphere (WGS-72 equatorial radius)"
+          },
+          "periodMin": {
+            "type": "number"
+          },
+          "eccentricity": {
+            "type": "number"
+          },
+          "inclinationDeg": {
+            "type": "number"
+          },
+          "raanDeg": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "epoch",
+          "source",
+          "semiMajorAxisKm",
+          "perigeeAltKm",
+          "apogeeAltKm",
+          "periodMin",
+          "eccentricity",
+          "inclinationDeg",
+          "raanDeg"
+        ]
+      },
+      "DerivedHistoryInput": {
+        "type": "object",
+        "properties": {
+          "noradId": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 999999999,
+            "description": "Satellite catalogue number"
+          },
+          "modelVersion": {
+            "type": "string",
+            "description": "Version of the code that derived the values"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DerivedPointInput"
+            },
+            "description": "Ascending by epoch, one per epoch"
+          }
+        },
+        "required": ["noradId", "modelVersion", "items"],
+        "description": "Mean elements derived from each element set (spec HIST-01)"
+      },
+      "OrbitEventInput": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["raise", "lower", "plane-change"]
+          },
+          "beforeEpoch": {
+            "type": "string",
+            "description": "Last element set before the manoeuvre"
+          },
+          "afterEpoch": {
+            "type": "string",
+            "description": "First element set after it"
+          },
+          "step": {
+            "type": "number",
+            "description": "Step beyond the drift, in stepUnit"
+          },
+          "stepUnit": {
+            "type": "string",
+            "enum": ["km", "deg"],
+            "description": "km for raise and lower, deg for plane-change"
+          },
+          "robustZ": {
+            "type": "number",
+            "description": "Step divided by the robust noise estimate"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["low", "medium", "high"]
+          }
+        },
+        "required": ["kind", "beforeEpoch", "afterEpoch", "step", "stepUnit", "robustZ", "confidence"]
+      },
+      "OrbitEventsInput": {
+        "type": "object",
+        "properties": {
+          "noradId": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 999999999,
+            "description": "Satellite catalogue number"
+          },
+          "detectorVersion": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrbitEventInput"
+            },
+            "description": "Ascending by afterEpoch"
+          }
+        },
+        "required": ["noradId", "detectorVersion", "items"],
+        "description": "Detected manoeuvres (spec HIST-02); statistical, see Known limits"
+      },
+      "DecayEstimateInput": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": ["estimated"]
+              },
+              "elementEpoch": {
+                "type": "string",
+                "description": "Latest element set used; the range counts from here"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": ["celestrak", "spacetrack"],
+                  "description": "Who published the element set. Space-Track data is served only by a local instance."
+                },
+                "description": "Sources of the element sets in the fit"
+              },
+              "meanAltKm": {
+                "type": "number",
+                "description": "Mean height above a 6,378.135 km sphere at elementEpoch"
+              },
+              "sinceManoeuvre": {
+                "nullable": true,
+                "description": "The fit uses only element sets after this detected manoeuvre; null if none",
+                "type": "string"
+              },
+              "decayRateKmPerDay": {
+                "type": "number",
+                "description": "Fitted fall of the mean semi-major axis"
+              },
+              "fitWindowDays": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "fitSamples": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "earliest": {
+                "type": "string",
+                "description": "Reentry expected no earlier than this"
+              },
+              "latest": {
+                "type": "string",
+                "description": "Reentry expected no later than this"
+              }
+            },
+            "required": [
+              "status",
+              "elementEpoch",
+              "sources",
+              "meanAltKm",
+              "sinceManoeuvre",
+              "decayRateKmPerDay",
+              "fitWindowDays",
+              "fitSamples",
+              "earliest",
+              "latest"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": ["not-before"]
+              },
+              "elementEpoch": {
+                "type": "string",
+                "description": "Latest element set used; the range counts from here"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": ["celestrak", "spacetrack"],
+                  "description": "Who published the element set. Space-Track data is served only by a local instance."
+                },
+                "description": "Sources of the element sets in the fit"
+              },
+              "meanAltKm": {
+                "type": "number",
+                "description": "Mean height above a 6,378.135 km sphere at elementEpoch"
+              },
+              "sinceManoeuvre": {
+                "nullable": true,
+                "description": "The fit uses only element sets after this detected manoeuvre; null if none",
+                "type": "string"
+              },
+              "earliest": {
+                "type": "string",
+                "description": "Decay too slow to measure; reentry not expected before this"
+              }
+            },
+            "required": ["status", "elementEpoch", "sources", "meanAltKm", "sinceManoeuvre", "earliest"]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": ["out-of-scope"]
+              },
+              "reason": {
+                "type": "string",
+                "enum": ["too-few-samples", "eccentric", "above-model", "below-model"]
+              }
+            },
+            "required": ["status", "reason"]
+          }
+        ]
+      },
+      "DecayResponseInput": {
+        "type": "object",
+        "properties": {
+          "noradId": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 999999999,
+            "description": "Satellite catalogue number"
+          },
+          "modelVersion": {
+            "type": "string"
+          },
+          "computedAt": {
+            "nullable": true,
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "estimate": {
+            "nullable": true,
+            "description": "null when the object has no history here",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DecayEstimateInput"
+              }
+            ]
+          }
+        },
+        "required": ["noradId", "modelVersion", "computedAt", "estimate"],
+        "description": "Reentry range (spec HIST-04): drag fitted to recent history, 1976 standard atmosphere profile, range calibrated on known reentries. Assumes no further manoeuvres. See Known limits."
+      },
+      "SpaceWeatherInput": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["NOAA SWPC"]
+          },
+          "kp": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "time": {
+                  "type": "string",
+                  "description": "Start of the 3-hour interval"
+                },
+                "kp": {
+                  "type": "number"
+                }
+              },
+              "required": ["time", "kp"]
+            },
+            "description": "Planetary Kp, ascending"
+          },
+          "f107": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "time": {
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "fluxSfu": {
+                  "type": "number"
+                }
+              },
+              "required": ["time", "fluxSfu"]
+            },
+            "description": "Observed 10.7 cm flux, daily noon (20:00 UTC) reading, solar flux units, ascending"
+          }
+        },
+        "required": ["source", "kp", "f107"],
+        "description": "Observed space weather indices (spec ING-07)"
+      },
+      "CdmSummaryInput": {
+        "type": "object",
+        "properties": {
+          "cdmId": {
+            "type": "string"
+          },
+          "created": {
+            "nullable": true,
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "tca": {
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "minRangeKm": {
+            "nullable": true,
+            "description": "MIN_RNG from the CDM, converted from metres",
+            "type": "number"
+          },
+          "pc": {
+            "nullable": true,
+            "description": "Probability of collision computed by the 18th Space Defense Squadron from its covariance",
+            "type": "number"
+          }
+        },
+        "required": ["cdmId", "created", "tca", "minRangeKm", "pc"],
+        "description": "A public CDM for the same pair and TCA (local instances only, spec CONJ-06)"
+      },
+      "ConjunctionItemInput": {
+        "type": "object",
+        "properties": {
+          "secondaryId": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 999999999,
+            "description": "Satellite catalogue number"
+          },
+          "secondaryName": {
+            "nullable": true,
+            "type": "string"
+          },
+          "tca": {
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "missKm": {
+            "type": "number"
+          },
+          "relSpeedKmS": {
+            "type": "number"
+          },
+          "rtnKm": {
+            "type": "object",
+            "properties": {
+              "rKm": {
+                "type": "number"
+              },
+              "tKm": {
+                "type": "number"
+              },
+              "nKm": {
+                "type": "number"
+              }
+            },
+            "required": ["rKm", "tKm", "nKm"],
+            "description": "Secondary relative to primary in the primary's radial, transverse, normal frame"
+          },
+          "primaryEpoch": {
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "primarySource": {
+            "type": "string",
+            "enum": ["celestrak", "spacetrack"],
+            "description": "Who published the element set. Space-Track data is served only by a local instance."
+          },
+          "secondaryEpoch": {
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "secondarySource": {
+            "type": "string",
+            "enum": ["celestrak", "spacetrack"],
+            "description": "Who published the element set. Space-Track data is served only by a local instance."
+          },
+          "cdm": {
+            "nullable": true,
+            "description": "Matching public CDM; always null on a public instance",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CdmSummaryInput"
+              }
+            ]
+          }
+        },
+        "required": [
+          "secondaryId",
+          "secondaryName",
+          "tca",
+          "missKm",
+          "relSpeedKmS",
+          "rtnKm",
+          "primaryEpoch",
+          "primarySource",
+          "secondaryEpoch",
+          "secondarySource",
+          "cdm"
+        ]
+      },
+      "ConjunctionsInput": {
+        "type": "object",
+        "properties": {
+          "primaryId": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 999999999,
+            "description": "Satellite catalogue number"
+          },
+          "modelVersion": {
+            "type": "string"
+          },
+          "screenedFrom": {
+            "nullable": true,
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "screenedTo": {
+            "nullable": true,
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "thresholdKm": {
+            "nullable": true,
+            "type": "number"
+          },
+          "computedAt": {
+            "nullable": true,
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConjunctionItemInput"
+            },
+            "description": "Ascending by TCA"
+          }
+        },
+        "required": [
+          "primaryId",
+          "modelVersion",
+          "screenedFrom",
+          "screenedTo",
+          "thresholdKm",
+          "computedAt",
+          "items"
+        ],
+        "description": "Close approaches from element sets alone (spec CONJ-01 to CONJ-06). Miss distance only: no probability of collision without a real covariance. Screening grade, not for operational use."
+      },
+      "TelemetryIngestResultInput": {
+        "type": "object",
+        "properties": {
+          "packets": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "CCSDS packets decoded"
+          },
+          "missed": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Packets missing by sequence count before these"
+          },
+          "transitions": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Alarm state changes these packets caused"
+          }
+        },
+        "required": ["packets", "missed", "transitions"]
+      },
+      "TelemetrySeriesInput": {
+        "type": "object",
+        "properties": {
+          "spacecraft": {
+            "type": "string"
+          },
+          "synthetic": {
+            "type": "boolean",
+            "enum": [true],
+            "description": "The data come from Kaksha’s simulator, not a real spacecraft"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string",
+            "enum": ["1 s", "1 min"],
+            "description": "Raw samples up to 60 minutes; 1-minute aggregates beyond"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "time": {
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "value": {
+                  "type": "number",
+                  "description": "The sample, or the mean for 1-minute resolution"
+                },
+                "min": {
+                  "nullable": true,
+                  "type": "number"
+                },
+                "max": {
+                  "nullable": true,
+                  "type": "number"
+                }
+              },
+              "required": ["time", "value", "min", "max"]
+            }
+          }
+        },
+        "required": ["spacecraft", "synthetic", "channel", "unit", "resolution", "points"]
+      },
+      "AlarmInput": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "spacecraft": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string",
+            "description": "limit, rate, z-score, sequence-gap, or a combined rule id"
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["yellow", "red"],
+            "description": "The worst severity while the alarm was open"
+          },
+          "raisedAt": {
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "clearedAt": {
+            "nullable": true,
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "ackedAt": {
+            "nullable": true,
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "value": {
+            "nullable": true,
+            "type": "number"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "spacecraft",
+          "channel",
+          "rule",
+          "severity",
+          "raisedAt",
+          "clearedAt",
+          "ackedAt",
+          "value",
+          "message"
+        ]
+      },
+      "AlarmsInput": {
+        "type": "object",
+        "properties": {
+          "spacecraft": {
+            "type": "string"
+          },
+          "synthetic": {
+            "type": "boolean",
+            "enum": [true]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AlarmInput"
+            },
+            "description": "Newest first"
+          }
+        },
+        "required": ["spacecraft", "synthetic", "items"],
+        "description": "Alarm history (spec TLM-06)"
+      },
+      "CzmlInput": {
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": {}
+        },
+        "description": "A CZML document for Cesium: a document packet, then the satellite with Earth-fixed positions in metres every 60 s"
+      },
+      "SpacecraftListInput": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["JPL Horizons"]
+          },
+          "citation": {
+            "type": "string"
+          },
+          "frame": {
+            "type": "string",
+            "enum": ["ICRF, heliocentric, geometric"]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "Horizons ID (negative for spacecraft)"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "targetName": {
+                  "type": "string",
+                  "description": "As Horizons printed it"
+                },
+                "fetchedAt": {
+                  "type": "string",
+                  "description": "Samples after this time are predictions (spec BEY-06)"
+                },
+                "samples": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "t": {
+                        "type": "string",
+                        "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                      },
+                      "posKm": {
+                        "type": "array",
+                        "items": {
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "number"
+                            }
+                          ]
+                        },
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "velKmS": {
+                        "type": "array",
+                        "items": {
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "number"
+                            }
+                          ]
+                        },
+                        "minItems": 3,
+                        "maxItems": 3
+                      }
+                    },
+                    "required": ["t", "posKm", "velKmS"]
+                  },
+                  "description": "Daily, ascending; interpolate with cubic Hermite"
+                }
+              },
+              "required": ["id", "name", "targetName", "fetchedAt", "samples"]
+            }
+          }
+        },
+        "required": ["source", "citation", "frame", "items"],
+        "description": "Deep-space spacecraft states from JPL Horizons (spec BEY-02)"
+      },
+      "ElementSet": {
+        "type": "object",
+        "properties": {
+          "noradId": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 999999999,
+            "description": "Satellite catalogue number"
+          },
+          "source": {
+            "type": "string",
+            "enum": ["celestrak", "spacetrack"],
+            "description": "Who published the element set. Space-Track data is served only by a local instance."
+          },
+          "epoch": {
+            "type": "string",
+            "description": "Element set epoch, UTC, to the microsecond"
+          },
+          "objectName": {
+            "nullable": true,
+            "type": "string"
+          },
+          "objectId": {
+            "nullable": true,
+            "description": "International designator, e.g. 1998-067A",
+            "type": "string"
+          },
+          "meanMotionRevDay": {
+            "type": "number",
+            "description": "Kozai mean motion, as published for SGP4"
+          },
+          "eccentricity": {
+            "type": "number"
+          },
+          "inclinationDeg": {
+            "type": "number"
+          },
+          "raanDeg": {
+            "type": "number"
+          },
+          "argPerigeeDeg": {
+            "type": "number"
+          },
+          "meanAnomalyDeg": {
+            "type": "number"
+          },
+          "bstarPerEarthRadii": {
+            "type": "number"
+          },
+          "meanMotionDotRevDay2": {
+            "type": "number",
+            "description": "As published (the TLE field)"
+          },
+          "meanMotionDdotRevDay3": {
+            "type": "number",
+            "description": "As published (the TLE field)"
+          },
+          "elementSetNo": {
+            "nullable": true,
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "revAtEpoch": {
+            "nullable": true,
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "noradId",
+          "source",
+          "epoch",
+          "objectName",
+          "objectId",
+          "meanMotionRevDay",
+          "eccentricity",
+          "inclinationDeg",
+          "raanDeg",
+          "argPerigeeDeg",
+          "meanAnomalyDeg",
+          "bstarPerEarthRadii",
+          "meanMotionDotRevDay2",
+          "meanMotionDdotRevDay3",
+          "elementSetNo",
+          "revAtEpoch"
+        ],
+        "additionalProperties": false,
+        "description": "GP mean elements for SGP4 (TEME of epoch)"
+      },
+      "ApiError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {}
+            },
+            "required": ["code", "message"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["error"],
+        "additionalProperties": false,
+        "description": "Every error response has this shape"
+      },
+      "Health": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["ok", "degraded"]
+          },
+          "database": {
+            "type": "string",
+            "enum": ["ok", "down"]
+          },
+          "lastIngestion": {
+            "nullable": true,
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "request": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "finishedAt": {
+                "type": "string",
+                "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+              }
+            },
+            "required": ["source", "request", "status", "finishedAt"],
+            "additionalProperties": false
+          },
+          "ingestionLagS": {
+            "nullable": true,
+            "description": "Seconds since the last successful ingestion",
+            "type": "number"
+          }
+        },
+        "required": ["status", "database", "lastIngestion", "ingestionLagS"],
+        "additionalProperties": false
+      },
+      "SatelliteSummary": {
+        "type": "object",
+        "properties": {
+          "noradId": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 999999999,
+            "description": "Satellite catalogue number"
+          },
+          "objectName": {
+            "nullable": true,
+            "type": "string"
+          },
+          "objectId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "epoch": {
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "source": {
+            "type": "string",
+            "enum": ["celestrak", "spacetrack"],
+            "description": "Who published the element set. Space-Track data is served only by a local instance."
+          },
+          "tracked": {
+            "type": "boolean",
+            "description": "True when element-set history is kept for this object"
+          }
+        },
+        "required": ["noradId", "objectName", "objectId", "epoch", "source", "tracked"],
+        "additionalProperties": false
+      },
+      "SatelliteSearchResult": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SatelliteSummary"
+            }
+          },
+          "nextCursor": {
+            "nullable": true,
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": ["items", "nextCursor"],
+        "additionalProperties": false
+      },
+      "SatelliteDetail": {
+        "type": "object",
+        "properties": {
+          "noradId": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 999999999,
+            "description": "Satellite catalogue number"
+          },
+          "objectName": {
+            "nullable": true,
+            "type": "string"
+          },
+          "objectId": {
+            "nullable": true,
+            "type": "string"
+          },
+          "tracked": {
+            "type": "boolean"
+          },
+          "historyCount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Distinct element-set epochs stored for this object"
+          },
+          "firstEpoch": {
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "latest": {
+            "$ref": "#/components/schemas/ElementSet"
+          }
+        },
+        "required": ["noradId", "objectName", "objectId", "tracked", "historyCount", "firstEpoch", "latest"],
+        "additionalProperties": false
+      },
+      "ElementHistory": {
+        "type": "object",
+        "properties": {
+          "noradId": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 999999999,
+            "description": "Satellite catalogue number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ElementSet"
+            },
+            "description": "Ascending by epoch, one per epoch"
+          },
+          "nextFrom": {
+            "nullable": true,
+            "description": "Pass as `from` for the next page; null on the last page",
+            "type": "string"
+          }
+        },
+        "required": ["noradId", "items", "nextFrom"],
+        "additionalProperties": false
+      },
+      "LatestElements": {
+        "type": "object",
+        "properties": {
+          "generatedAt": {
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ElementSet"
+            },
+            "description": "The newest element set of every object"
+          }
+        },
+        "required": ["generatedAt", "count", "items"],
+        "additionalProperties": false
+      },
+      "DerivedPoint": {
+        "type": "object",
+        "properties": {
+          "epoch": {
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "source": {
+            "type": "string",
+            "enum": ["celestrak", "spacetrack"],
+            "description": "Who published the element set. Space-Track data is served only by a local instance."
+          },
+          "semiMajorAxisKm": {
+            "type": "number"
+          },
+          "perigeeAltKm": {
+            "type": "number",
+            "description": "Mean, above a 6,378.135 km sphere (WGS-72 equatorial radius)"
+          },
+          "apogeeAltKm": {
+            "type": "number",
+            "description": "Mean, above a 6,378.135 km sphere (WGS-72 equatorial radius)"
+          },
+          "periodMin": {
+            "type": "number"
+          },
+          "eccentricity": {
+            "type": "number"
+          },
+          "inclinationDeg": {
+            "type": "number"
+          },
+          "raanDeg": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "epoch",
+          "source",
+          "semiMajorAxisKm",
+          "perigeeAltKm",
+          "apogeeAltKm",
+          "periodMin",
+          "eccentricity",
+          "inclinationDeg",
+          "raanDeg"
+        ],
+        "additionalProperties": false
+      },
+      "DerivedHistory": {
+        "type": "object",
+        "properties": {
+          "noradId": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 999999999,
+            "description": "Satellite catalogue number"
+          },
+          "modelVersion": {
+            "type": "string",
+            "description": "Version of the code that derived the values"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DerivedPoint"
+            },
+            "description": "Ascending by epoch, one per epoch"
+          }
+        },
+        "required": ["noradId", "modelVersion", "items"],
+        "additionalProperties": false,
+        "description": "Mean elements derived from each element set (spec HIST-01)"
+      },
+      "OrbitEvent": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["raise", "lower", "plane-change"]
+          },
+          "beforeEpoch": {
+            "type": "string",
+            "description": "Last element set before the manoeuvre"
+          },
+          "afterEpoch": {
+            "type": "string",
+            "description": "First element set after it"
+          },
+          "step": {
+            "type": "number",
+            "description": "Step beyond the drift, in stepUnit"
+          },
+          "stepUnit": {
+            "type": "string",
+            "enum": ["km", "deg"],
+            "description": "km for raise and lower, deg for plane-change"
+          },
+          "robustZ": {
+            "type": "number",
+            "description": "Step divided by the robust noise estimate"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["low", "medium", "high"]
+          }
+        },
+        "required": ["kind", "beforeEpoch", "afterEpoch", "step", "stepUnit", "robustZ", "confidence"],
+        "additionalProperties": false
+      },
+      "OrbitEvents": {
+        "type": "object",
+        "properties": {
+          "noradId": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 999999999,
+            "description": "Satellite catalogue number"
+          },
+          "detectorVersion": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrbitEvent"
+            },
+            "description": "Ascending by afterEpoch"
+          }
+        },
+        "required": ["noradId", "detectorVersion", "items"],
+        "additionalProperties": false,
+        "description": "Detected manoeuvres (spec HIST-02); statistical, see Known limits"
+      },
+      "DecayEstimate": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": ["estimated"]
+              },
+              "elementEpoch": {
+                "type": "string",
+                "description": "Latest element set used; the range counts from here"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": ["celestrak", "spacetrack"],
+                  "description": "Who published the element set. Space-Track data is served only by a local instance."
+                },
+                "description": "Sources of the element sets in the fit"
+              },
+              "meanAltKm": {
+                "type": "number",
+                "description": "Mean height above a 6,378.135 km sphere at elementEpoch"
+              },
+              "sinceManoeuvre": {
+                "nullable": true,
+                "description": "The fit uses only element sets after this detected manoeuvre; null if none",
+                "type": "string"
+              },
+              "decayRateKmPerDay": {
+                "type": "number",
+                "description": "Fitted fall of the mean semi-major axis"
+              },
+              "fitWindowDays": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "fitSamples": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "earliest": {
+                "type": "string",
+                "description": "Reentry expected no earlier than this"
+              },
+              "latest": {
+                "type": "string",
+                "description": "Reentry expected no later than this"
+              }
+            },
+            "required": [
+              "status",
+              "elementEpoch",
+              "sources",
+              "meanAltKm",
+              "sinceManoeuvre",
+              "decayRateKmPerDay",
+              "fitWindowDays",
+              "fitSamples",
+              "earliest",
+              "latest"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": ["not-before"]
+              },
+              "elementEpoch": {
+                "type": "string",
+                "description": "Latest element set used; the range counts from here"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": ["celestrak", "spacetrack"],
+                  "description": "Who published the element set. Space-Track data is served only by a local instance."
+                },
+                "description": "Sources of the element sets in the fit"
+              },
+              "meanAltKm": {
+                "type": "number",
+                "description": "Mean height above a 6,378.135 km sphere at elementEpoch"
+              },
+              "sinceManoeuvre": {
+                "nullable": true,
+                "description": "The fit uses only element sets after this detected manoeuvre; null if none",
+                "type": "string"
+              },
+              "earliest": {
+                "type": "string",
+                "description": "Decay too slow to measure; reentry not expected before this"
+              }
+            },
+            "required": ["status", "elementEpoch", "sources", "meanAltKm", "sinceManoeuvre", "earliest"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": ["out-of-scope"]
+              },
+              "reason": {
+                "type": "string",
+                "enum": ["too-few-samples", "eccentric", "above-model", "below-model"]
+              }
+            },
+            "required": ["status", "reason"],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "DecayResponse": {
+        "type": "object",
+        "properties": {
+          "noradId": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 999999999,
+            "description": "Satellite catalogue number"
+          },
+          "modelVersion": {
+            "type": "string"
+          },
+          "computedAt": {
+            "nullable": true,
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "estimate": {
+            "nullable": true,
+            "description": "null when the object has no history here",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DecayEstimate"
+              }
+            ]
+          }
+        },
+        "required": ["noradId", "modelVersion", "computedAt", "estimate"],
+        "additionalProperties": false,
+        "description": "Reentry range (spec HIST-04): drag fitted to recent history, 1976 standard atmosphere profile, range calibrated on known reentries. Assumes no further manoeuvres. See Known limits."
+      },
+      "SpaceWeather": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["NOAA SWPC"]
+          },
+          "kp": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "time": {
+                  "type": "string",
+                  "description": "Start of the 3-hour interval"
+                },
+                "kp": {
+                  "type": "number"
+                }
+              },
+              "required": ["time", "kp"],
+              "additionalProperties": false
+            },
+            "description": "Planetary Kp, ascending"
+          },
+          "f107": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "time": {
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "fluxSfu": {
+                  "type": "number"
+                }
+              },
+              "required": ["time", "fluxSfu"],
+              "additionalProperties": false
+            },
+            "description": "Observed 10.7 cm flux, daily noon (20:00 UTC) reading, solar flux units, ascending"
+          }
+        },
+        "required": ["source", "kp", "f107"],
+        "additionalProperties": false,
+        "description": "Observed space weather indices (spec ING-07)"
+      },
+      "CdmSummary": {
+        "type": "object",
+        "properties": {
+          "cdmId": {
+            "type": "string"
+          },
+          "created": {
+            "nullable": true,
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "tca": {
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "minRangeKm": {
+            "nullable": true,
+            "description": "MIN_RNG from the CDM, converted from metres",
+            "type": "number"
+          },
+          "pc": {
+            "nullable": true,
+            "description": "Probability of collision computed by the 18th Space Defense Squadron from its covariance",
+            "type": "number"
+          }
+        },
+        "required": ["cdmId", "created", "tca", "minRangeKm", "pc"],
+        "additionalProperties": false,
+        "description": "A public CDM for the same pair and TCA (local instances only, spec CONJ-06)"
+      },
+      "ConjunctionItem": {
+        "type": "object",
+        "properties": {
+          "secondaryId": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 999999999,
+            "description": "Satellite catalogue number"
+          },
+          "secondaryName": {
+            "nullable": true,
+            "type": "string"
+          },
+          "tca": {
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "missKm": {
+            "type": "number"
+          },
+          "relSpeedKmS": {
+            "type": "number"
+          },
+          "rtnKm": {
+            "type": "object",
+            "properties": {
+              "rKm": {
+                "type": "number"
+              },
+              "tKm": {
+                "type": "number"
+              },
+              "nKm": {
+                "type": "number"
+              }
+            },
+            "required": ["rKm", "tKm", "nKm"],
+            "additionalProperties": false,
+            "description": "Secondary relative to primary in the primary's radial, transverse, normal frame"
+          },
+          "primaryEpoch": {
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "primarySource": {
+            "type": "string",
+            "enum": ["celestrak", "spacetrack"],
+            "description": "Who published the element set. Space-Track data is served only by a local instance."
+          },
+          "secondaryEpoch": {
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "secondarySource": {
+            "type": "string",
+            "enum": ["celestrak", "spacetrack"],
+            "description": "Who published the element set. Space-Track data is served only by a local instance."
+          },
+          "cdm": {
+            "nullable": true,
+            "description": "Matching public CDM; always null on a public instance",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CdmSummary"
+              }
+            ]
+          }
+        },
+        "required": [
+          "secondaryId",
+          "secondaryName",
+          "tca",
+          "missKm",
+          "relSpeedKmS",
+          "rtnKm",
+          "primaryEpoch",
+          "primarySource",
+          "secondaryEpoch",
+          "secondarySource",
+          "cdm"
+        ],
+        "additionalProperties": false
+      },
+      "Conjunctions": {
+        "type": "object",
+        "properties": {
+          "primaryId": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 999999999,
+            "description": "Satellite catalogue number"
+          },
+          "modelVersion": {
+            "type": "string"
+          },
+          "screenedFrom": {
+            "nullable": true,
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "screenedTo": {
+            "nullable": true,
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "thresholdKm": {
+            "nullable": true,
+            "type": "number"
+          },
+          "computedAt": {
+            "nullable": true,
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConjunctionItem"
+            },
+            "description": "Ascending by TCA"
+          }
+        },
+        "required": [
+          "primaryId",
+          "modelVersion",
+          "screenedFrom",
+          "screenedTo",
+          "thresholdKm",
+          "computedAt",
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "Close approaches from element sets alone (spec CONJ-01 to CONJ-06). Miss distance only: no probability of collision without a real covariance. Screening grade, not for operational use."
+      },
+      "TelemetryIngestResult": {
+        "type": "object",
+        "properties": {
+          "packets": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "CCSDS packets decoded"
+          },
+          "missed": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Packets missing by sequence count before these"
+          },
+          "transitions": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Alarm state changes these packets caused"
+          }
+        },
+        "required": ["packets", "missed", "transitions"],
+        "additionalProperties": false
+      },
+      "TelemetrySeries": {
+        "type": "object",
+        "properties": {
+          "spacecraft": {
+            "type": "string"
+          },
+          "synthetic": {
+            "type": "boolean",
+            "enum": [true],
+            "description": "The data come from Kaksha’s simulator, not a real spacecraft"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string",
+            "enum": ["1 s", "1 min"],
+            "description": "Raw samples up to 60 minutes; 1-minute aggregates beyond"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "time": {
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "value": {
+                  "type": "number",
+                  "description": "The sample, or the mean for 1-minute resolution"
+                },
+                "min": {
+                  "nullable": true,
+                  "type": "number"
+                },
+                "max": {
+                  "nullable": true,
+                  "type": "number"
+                }
+              },
+              "required": ["time", "value", "min", "max"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["spacecraft", "synthetic", "channel", "unit", "resolution", "points"],
+        "additionalProperties": false
+      },
+      "Alarm": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "spacecraft": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string",
+            "description": "limit, rate, z-score, sequence-gap, or a combined rule id"
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["yellow", "red"],
+            "description": "The worst severity while the alarm was open"
+          },
+          "raisedAt": {
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "clearedAt": {
+            "nullable": true,
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "ackedAt": {
+            "nullable": true,
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "value": {
+            "nullable": true,
+            "type": "number"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "spacecraft",
+          "channel",
+          "rule",
+          "severity",
+          "raisedAt",
+          "clearedAt",
+          "ackedAt",
+          "value",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "Alarms": {
+        "type": "object",
+        "properties": {
+          "spacecraft": {
+            "type": "string"
+          },
+          "synthetic": {
+            "type": "boolean",
+            "enum": [true]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Alarm"
+            },
+            "description": "Newest first"
+          }
+        },
+        "required": ["spacecraft", "synthetic", "items"],
+        "additionalProperties": false,
+        "description": "Alarm history (spec TLM-06)"
+      },
+      "Czml": {
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": {}
+        },
+        "description": "A CZML document for Cesium: a document packet, then the satellite with Earth-fixed positions in metres every 60 s"
+      },
+      "SpacecraftList": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["JPL Horizons"]
+          },
+          "citation": {
+            "type": "string"
+          },
+          "frame": {
+            "type": "string",
+            "enum": ["ICRF, heliocentric, geometric"]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "Horizons ID (negative for spacecraft)"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "targetName": {
+                  "type": "string",
+                  "description": "As Horizons printed it"
+                },
+                "fetchedAt": {
+                  "type": "string",
+                  "description": "Samples after this time are predictions (spec BEY-06)"
+                },
+                "samples": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "t": {
+                        "type": "string",
+                        "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                      },
+                      "posKm": {
+                        "type": "array",
+                        "items": {
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "number"
+                            }
+                          ]
+                        },
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "velKmS": {
+                        "type": "array",
+                        "items": {
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "number"
+                            }
+                          ]
+                        },
+                        "minItems": 3,
+                        "maxItems": 3
+                      }
+                    },
+                    "required": ["t", "posKm", "velKmS"],
+                    "additionalProperties": false
+                  },
+                  "description": "Daily, ascending; interpolate with cubic Hermite"
+                }
+              },
+              "required": ["id", "name", "targetName", "fetchedAt", "samples"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["source", "citation", "frame", "items"],
+        "additionalProperties": false,
+        "description": "Deep-space spacecraft states from JPL Horizons (spec BEY-02)"
+      }
+    }
+  },
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "summary": "Service health",
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/satellites": {
+      "get": {
+        "summary": "Search satellites by catalogue number or name",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "description": "Catalogue number, or part of the name"
+          },
+          {
+            "schema": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "description": "nextCursor from the previous page"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SatelliteSearchResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/satellites/{noradId}": {
+      "get": {
+        "summary": "One satellite with its latest element set",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "maximum": 999999999
+            },
+            "in": "path",
+            "name": "noradId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SatelliteDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/satellites/{noradId}/elements": {
+      "get": {
+        "summary": "Element-set history, ascending by epoch",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+            },
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "description": "Inclusive lower bound on epoch, UTC"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+            },
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "description": "Inclusive upper bound on epoch, UTC"
+          },
+          {
+            "schema": {
+              "default": 1000,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5000
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "maximum": 999999999
+            },
+            "in": "path",
+            "name": "noradId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ElementHistory"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/satellites/{noradId}/derived": {
+      "get": {
+        "summary": "Derived mean elements over time (tracked objects only)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "maximum": 999999999
+            },
+            "in": "path",
+            "name": "noradId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DerivedHistory"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/satellites/{noradId}/events": {
+      "get": {
+        "summary": "Detected manoeuvres (statistical; see Known limits)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "maximum": 999999999
+            },
+            "in": "path",
+            "name": "noradId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrbitEvents"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/satellites/{noradId}/decay": {
+      "get": {
+        "summary": "Reentry range from the decay estimator (tracked objects only; see Known limits)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "maximum": 999999999
+            },
+            "in": "path",
+            "name": "noradId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecayResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/satellites/{noradId}/conjunctions": {
+      "get": {
+        "summary": "Close approaches from the latest screening of this primary (miss distance only; see Known limits)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "maximum": 999999999
+            },
+            "in": "path",
+            "name": "noradId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Conjunctions"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/satellites/{noradId}/czml": {
+      "get": {
+        "summary": "Predicted path as CZML for Cesium (Earth-fixed, metres, every 60 s)",
+        "parameters": [
+          {
+            "schema": {
+              "default": 24,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 72
+            },
+            "in": "query",
+            "name": "hours",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "maximum": 999999999
+            },
+            "in": "path",
+            "name": "noradId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Czml"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/elements/latest": {
+      "get": {
+        "summary": "Latest element set of every object",
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LatestElements"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified since the ETag in If-None-Match",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Not modified since the ETag in If-None-Match"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/space-weather": {
+      "get": {
+        "summary": "Observed planetary Kp and 10.7 cm solar flux",
+        "parameters": [
+          {
+            "schema": {
+              "default": 7,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "in": "query",
+            "name": "days",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceWeather"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/spacecraft": {
+      "get": {
+        "summary": "Deep-space spacecraft, daily heliocentric states (default: 60 days either side of now)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "in": "query",
+            "name": "from",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "in": "query",
+            "name": "to",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpacecraftList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/telemetry/{spacecraft}/packets": {
+      "post": {
+        "summary": "Ingest CCSDS Space Packets (simulator only; bearer token)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z0-9-]{1,32}$"
+            },
+            "in": "path",
+            "name": "spacecraft",
+            "required": true
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelemetryIngestResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/telemetry/{spacecraft}/series": {
+      "get": {
+        "summary": "One telemetry channel over the last minutes (synthetic spacecraft)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+            },
+            "in": "query",
+            "name": "channel",
+            "required": true
+          },
+          {
+            "schema": {
+              "default": 30,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1440
+            },
+            "in": "query",
+            "name": "minutes",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z0-9-]{1,32}$"
+            },
+            "in": "path",
+            "name": "spacecraft",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelemetrySeries"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/telemetry/{spacecraft}/alarms": {
+      "get": {
+        "summary": "Alarm history, newest first (synthetic spacecraft)",
+        "parameters": [
+          {
+            "schema": {
+              "default": "all",
+              "type": "string",
+              "enum": ["open", "unacknowledged", "all"]
+            },
+            "in": "query",
+            "name": "state",
+            "required": false
+          },
+          {
+            "schema": {
+              "default": 100,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z0-9-]{1,32}$"
+            },
+            "in": "path",
+            "name": "spacecraft",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Alarms"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/telemetry/alarms/{id}/ack": {
+      "post": {
+        "summary": "Acknowledge an alarm (synthetic spacecraft; anyone may acknowledge on the demo)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,18}$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Alarm"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+# The whole of Kaksha in containers (spec OPS-03, OPS-04): one command for a stranger.
+#   pnpm stack     (or: docker compose -f infra/compose.stack.yml -p kaksha-stack up --build)
+# then open http://127.0.0.1:8080. The first start seeds from CelesTrak and NOAA SWPC (no
+# Space-Track) and takes a few minutes. Defaults suit a laptop; set the variables below in the
+# environment for anything public (docs/deploy.md).
+name: kaksha-stack
+
+# One image for the API, worker and simulator: built once (by migrate), reused by the rest.
+x-app: &app
+  image: kaksha-app:local
+  pull_policy: never
+  restart: unless-stopped
+  environment: &app-env
+    DATABASE_URL: postgres://postgres:${KAKSHA_DB_PASSWORD:-kaksha-local}@db:5432/kaksha
+    TELEMETRY_DATABASE_URL: postgres://postgres:${TELEMETRY_DB_PASSWORD:-kaksha-local}@telemetry-db:5432/kaksha_telemetry
+    TELEMETRY_INGEST_TOKEN: ${TELEMETRY_INGEST_TOKEN:-local-demo-token-change-me-please}
+    KAKSHA_CONTACT: ${KAKSHA_CONTACT:-}
+    KAKSHA_LOCAL_FEATURES: "false"
+
+services:
+  db:
+    image: postgres:18.6-bookworm
+    environment:
+      POSTGRES_PASSWORD: ${KAKSHA_DB_PASSWORD:-kaksha-local}
+      POSTGRES_DB: kaksha
+    command: ["postgres", "-c", "shared_buffers=256MB"]
+    volumes: [db-data:/var/lib/postgresql]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "postgres", "-d", "kaksha"], interval: 5s, retries: 20 }
+    restart: unless-stopped
+
+  telemetry-db:
+    image: timescale/timescaledb:2.31.0-pg18
+    environment:
+      POSTGRES_PASSWORD: ${TELEMETRY_DB_PASSWORD:-kaksha-local}
+      POSTGRES_DB: kaksha_telemetry
+    command: ["postgres", "-c", "shared_buffers=128MB", "-c", "max_connections=40"]
+    volumes: [telemetry-data:/var/lib/postgresql]
+    mem_limit: 512m
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "postgres", "-d", "kaksha_telemetry"], interval: 5s, retries: 20 }
+    restart: unless-stopped
+
+  migrate:
+    <<: *app
+    build: { context: .., dockerfile: infra/Dockerfile, target: app }
+    pull_policy: build
+    restart: "no"
+    command: ["sh", "-c", "node apps/worker/src/migrate.ts && node apps/api/src/telemetry/migrate.ts"]
+    depends_on:
+      db: { condition: service_healthy }
+      telemetry-db: { condition: service_healthy }
+
+  seed:
+    <<: *app
+    restart: "no"
+    command: ["node", "apps/worker/src/seed.ts"]
+    volumes: [raw-cache:/app/data/raw]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  worker:
+    <<: *app
+    command: ["node", "apps/worker/src/main.ts"]
+    volumes: [raw-cache:/app/data/raw]
+    depends_on:
+      seed: { condition: service_completed_successfully }
+
+  api:
+    <<: *app
+    command: ["node", "apps/api/src/main.ts"]
+    environment:
+      <<: *app-env
+      API_HOST: 0.0.0.0
+      API_PORT: "3000"
+      # Only the web container (Caddy) can reach the API, so its X-Forwarded-For is trusted.
+      API_TRUST_PROXY: "true"
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  sim:
+    <<: *app
+    command: ["node", "apps/telemetry-sim/src/main.ts", "--speed", "${SIM_SPEED:-1}"]
+    environment:
+      <<: *app-env
+      KAKSHA_API_URL: http://api:3000
+    depends_on: [api]
+
+  web:
+    build: { context: .., dockerfile: infra/Dockerfile, target: web }
+    image: kaksha-web:local
+    ports:
+      # Loopback only by default; a public deployment puts a TLS proxy in front (docs/deploy.md).
+      - "${KAKSHA_BIND:-127.0.0.1}:8080:8080"
+    depends_on: [api]
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  telemetry-data:
+  raw-cache:

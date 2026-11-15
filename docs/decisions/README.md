@@ -24,3 +24,4 @@ A superseded record stays in place with a line pointing to the record that repla
 | [0007](ADR-0007-plain-threejs-workers.md) | Plain three.js, instanced points, Web Worker propagation | Accepted |
 | [0008](ADR-0008-web-client-libraries.md) | React, Zustand, TanStack Query, uPlot + d3, CSS Modules | Accepted |
 | [0009](ADR-0009-python-validation.md) | Python + Skyfield notebooks for independent validation | Accepted |
+| [0010](ADR-0010-telemetry-database-in-docker.md) | Telemetry in its own TimescaleDB container | Accepted |

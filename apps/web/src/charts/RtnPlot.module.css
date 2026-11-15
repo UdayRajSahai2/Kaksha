@@ -1,0 +1,10 @@
+/* RTN scatter for conjunctions; tokens live in src/styles/tokens.css */
+.pair { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+.figure { margin: 0; min-width: 0; }
+.plot { width: 100%; max-width: 16rem; height: auto; }
+.frame { fill: var(--color-paper-3); stroke: var(--color-rule-2); stroke-width: 1; }
+.axis { stroke: var(--color-rule); stroke-width: 1; }
+.label { fill: var(--color-muted); font-size: 10px; font-family: var(--font-body); }
+.primary { fill: var(--color-ink); }
+.point { fill: var(--color-cool); fill-opacity: 0.75; }
+.cdm { fill: var(--color-accent); stroke: var(--color-ink); stroke-width: 0.5; }

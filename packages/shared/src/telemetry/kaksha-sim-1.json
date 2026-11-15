@@ -1,0 +1,103 @@
+{
+  "spacecraft": "KAKSHA-SIM-1",
+  "synthetic": true,
+  "description": "A synthetic small satellite in an ISS-like orbit, made up by Kaksha's telemetry simulator. Not a real spacecraft.",
+  "packets": [
+    {
+      "apid": 100,
+      "name": "Housekeeping, 1 Hz",
+      "parameters": [
+        {
+          "name": "MODE",
+          "description": "Operating mode",
+          "type": "u8",
+          "unit": "",
+          "states": { "0": "SAFE", "1": "NOMINAL", "2": "SCIENCE" },
+          "limits": { "yellowStates": ["SAFE"] }
+        },
+        {
+          "name": "SUN_PRESENT",
+          "description": "Sun sensor sees the Sun (1) or not (0)",
+          "type": "u8",
+          "unit": "",
+          "states": { "0": "ECLIPSE", "1": "SUNLIT" }
+        },
+        {
+          "name": "SA_CURRENT_A",
+          "description": "Solar array current into the bus",
+          "type": "u16",
+          "scale": 0.001,
+          "unit": "A"
+        },
+        {
+          "name": "LOAD_CURRENT_A",
+          "description": "Current drawn by the loads",
+          "type": "u16",
+          "scale": 0.001,
+          "unit": "A"
+        },
+        {
+          "name": "BATT_VOLTAGE_V",
+          "description": "Battery voltage",
+          "type": "u16",
+          "scale": 0.001,
+          "unit": "V",
+          "limits": { "yellow": [30.0, 33.5], "red": [28.0, 34.0] }
+        },
+        {
+          "name": "BATT_SOC_PCT",
+          "description": "Battery state of charge",
+          "type": "u16",
+          "scale": 0.01,
+          "unit": "%",
+          "limits": { "yellow": [60, 101], "red": [40, 101] }
+        },
+        {
+          "name": "PANEL_TEMP_C",
+          "description": "Solar panel temperature",
+          "type": "i16",
+          "scale": 0.01,
+          "unit": "°C",
+          "limits": { "yellow": [-45, 70], "red": [-60, 85], "maxRatePerS": 0.5 }
+        },
+        {
+          "name": "BATT_TEMP_C",
+          "description": "Battery temperature",
+          "type": "i16",
+          "scale": 0.01,
+          "unit": "°C",
+          "limits": {
+            "yellow": [0, 35],
+            "red": [-5, 45],
+            "maxRatePerS": 0.5,
+            "zScore": { "window": 300, "threshold": 8, "minStd": 0.02 }
+          }
+        },
+        {
+          "name": "ATT_RATE_DPS",
+          "description": "Body angular rate magnitude",
+          "type": "u16",
+          "scale": 0.0001,
+          "unit": "°/s",
+          "limits": {
+            "yellow": [0, 0.5],
+            "red": [0, 1.0],
+            "zScore": { "window": 300, "threshold": 8, "minStd": 0.002 }
+          }
+        }
+      ]
+    }
+  ],
+  "combinedRules": [
+    {
+      "id": "PANEL_TEMP_NOT_FOLLOWING_SUN",
+      "kind": "stuck-while-driver-changes",
+      "description": "The panel temperature has not moved although the panel went into or out of sunlight: a stuck sensor",
+      "channel": "PANEL_TEMP_C",
+      "driver": "SUN_PRESENT",
+      "windowS": 300,
+      "minRange": 0.05,
+      "severity": "yellow"
+    }
+  ]
+}

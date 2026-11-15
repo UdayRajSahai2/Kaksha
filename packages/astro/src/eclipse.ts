@@ -62,7 +62,7 @@ export function eclipseIntervals(
   let prevT = Number(from);
   let prev = margin(prevT);
   let inShadow = prev < 0;
-  let open: UtcMs | null = inShadow ? from : null;
+  let open: UtcMs | null = null;
   while (prevT < to) {
     const t = Math.min(prevT + stepS * 1000, Number(to));
     const value = margin(t);

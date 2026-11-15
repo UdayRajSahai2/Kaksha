@@ -36,7 +36,7 @@ Installed for this project (11 November 2026): **pnpm 12.18.0**, **PostgreSQL 18
 
 | Piece | Choice | Version | Why |
 | --- | --- | --- | --- |
-| Runtime | Node.js LTS | 24.x | Installed; runs `.ts` files directly by stripping types, so the backend needs no build step in development |
+| Runtime | Node.js LTS (types: @types/node 24.19.2 in apps/worker) | 24.x | Installed; runs `.ts` files directly by stripping types, so the backend needs no build step in development |
 | Package manager | pnpm workspaces | 12.18.0 | Strict, fast, disk-efficient; workspaces cover the monorepo without Turborepo or Nx |
 | Language | TypeScript, strict | 7.0.2 | The native (Go) compiler: typechecks far faster and lighter, which matters on 4 cores. `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `erasableSyntaxOnly` |
 | Lint and format | Biome | 2.6.6 | One fast tool instead of ESLint + Prettier; less to configure, less RAM |
@@ -87,16 +87,17 @@ Installed for this project (11 November 2026): **pnpm 12.18.0**, **PostgreSQL 18
 | --- | --- | --- | --- |
 | Queue and scheduler | pg-boss | 12.38.2 | Runs on Postgres: no Redis, one less service on 8 GB |
 | HTTP | Node's built-in `fetch` + our polite client | | Rate limit, disk cache, User-Agent, backoff, stop on 403/404. Small enough to own |
-| Raw cache | Files in `data/raw/` | | Replay analysis without hitting the source |
+| Raw cache | Gzipped files in `data/raw/<source>/<request>/`, kept 14 days | | Replay analysis without hitting the source; also stops a second download inside a source's update interval |
+| Logging | pino | 10.4.0 | The same logger Fastify uses; structured JSON, with the database URL redacted |
 
 ### Data
 
 | Piece | Choice | Version | Why |
 | --- | --- | --- | --- |
 | Database | PostgreSQL, native Windows install | 18.x | Relational data and, later, time series in one database; native saves the RAM Docker would use. `shared_buffers` about 256 MB |
-| Time series | TimescaleDB extension | added in week 13 | Hypertable, continuous aggregates and retention for telemetry. Not installed before it is needed |
-| Query builder | Kysely + pg | 0.29.8 / 8.23.1 | Type-safe SQL that still reads like SQL; no ORM engine |
-| Migrations | Kysely Migrator, files in `infra/migrations/` | | Same tool; migrations are raw SQL inside numbered files |
+| Time series | TimescaleDB, `timescale/timescaledb` image in Docker | 2.31.0-pg18 | Hypertable, continuous aggregates and retention for telemetry, in its own database (ADR-0010); not available for native Windows Postgres 18 |
+| Query builder | Kysely + pg (types: @types/pg 8.23.1) | 0.29.8 / 8.23.1 | Type-safe SQL that still reads like SQL; no ORM engine. Row types are hand-written in `packages/shared/src/db.ts` |
+| Migrations | Kysely Migrator (`kysely/migration`), `NNNN_name.sql` files in `infra/migrations/` | | Same tool; plain SQL files, forward-only, each applied in its own transaction by `pnpm db:migrate` |
 
 ### Testing and validation
 
@@ -113,9 +114,11 @@ Installed for this project (11 November 2026): **pnpm 12.18.0**, **PostgreSQL 18
 | Piece | Choice | Why |
 | --- | --- | --- |
 | CI | GitHub Actions with a Postgres service container | Runs tests off the laptop |
-| Containers | Docker Compose (api, worker, db, web) from week 13 | Not before; Docker Desktop costs RAM |
+| Containers | Docker Compose (`infra/docker-compose.yml`) | Week 13: the telemetry database; week 14: the whole stack. Docker Desktop costs RAM, so only what needs it runs there |
 | Secrets | `.env` (gitignored) + `.env.example` | Space-Track credentials never in git |
-| Demo hosting | Decided in week 14 | Likely one small VPS running Compose; check prices then |
+| Demo hosting | One VPS running `infra/compose.stack.yml`, chosen and paid for by the operator | Runbook in `docs/deploy.md` |
+| Web server and API proxy in the stack | Caddy, `caddy:2.11.7-alpine` | **Added in week 14, pending approval.** Serves the built web app and proxies `/v1` (with WebSockets) to the API on one origin; a few lines of config. Alternative: nginx |
+| Container base | `node:24.22.1-bookworm-slim`, `postgres:18.6-bookworm` | Node runs the TypeScript sources directly, as in development; Postgres matches the native install |
 
 ---
 
@@ -147,7 +150,7 @@ Installed for this project (11 November 2026): **pnpm 12.18.0**, **PostgreSQL 18
 | TypeScript 7 is a new major (native compiler); some tools may lag | `pnpm typecheck` across all packages; Vite and Vitest strip types themselves, so only `tsc` is affected | Pin TypeScript 6 for typechecking |
 | Node refuses to strip types for files under `node_modules` | **Resolved in week 1:** Node 24.8 ran `packages/astro` from `.ts` through a `node_modules` link (the link resolves to its real path outside `node_modules`) | Not needed |
 | satellite.js 7 API differs from older tutorials | Read its README and changelog before writing the wrapper | None needed; adapt the wrapper |
-| TimescaleDB on native Windows Postgres | Check TimescaleDB's supported Postgres versions and Windows builds before week 13 | Move the database into the `timescale/timescaledb` image (dump and restore is small) |
+| TimescaleDB on native Windows Postgres | Resolved in week 13: no native build for Postgres 18 on Windows | Telemetry in its own `timescale/timescaledb` container (ADR-0010) |
 
 ---
 

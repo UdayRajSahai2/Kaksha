@@ -61,8 +61,8 @@ The rule from the design: **heavy, repeatable computation runs on the backend an
 | Pass prediction, 7 days | API, cached by (norad, station, window, element set id) | Reproducible, cacheable, < 200 ms |
 | Eclipse intervals | API, cached | Same as passes; also feeds the telemetry sim |
 | Derived elements | Worker job, stored in `derived_elements` | Recomputable from `element_sets`, versioned |
-| Manoeuvre detection, decay estimates | Worker job, stored in `orbit_events` | Needs history; versioned detector |
-| Conjunction screening | Worker job, stored in `conjunctions` | Minutes of CPU; never in the request path |
+| Manoeuvre detection, decay estimates | Worker job, stored in `orbit_events` and `decay_estimates` | Needs history; versioned detector and decay model |
+| Conjunction screening | Worker job (`pnpm screen`, every 8 hours for the default primaries), stored in `conjunctions`; local CDMs in `cdms` | Minutes of CPU; never in the request path |
 | Telemetry limit and rule checks | API ingest path | Must fire as packets arrive |
 
 The same function in `packages/astro` must give the same answer in the browser and in Node. Do not fork a calculation per runtime.
@@ -99,7 +99,7 @@ The same function in `packages/astro` must give the same answer in the browser a
 - Natural unique keys enforce idempotency (`element_sets (norad_id, epoch, source)`). Upserts, not "check then insert".
 - Derived tables carry `model_version` / `detector_version`.
 - `element_sets.tle_line1/2` are nullable and `raw_omm jsonb` is kept (spec ING-01; 5-digit catalogue numbers are running out).
-- Telemetry goes in a TimescaleDB hypertable from the telemetry phase; until then no time-series extension is installed.
+- Telemetry goes in a TimescaleDB hypertable in its own database, in Docker (ADR-0010), written and read only by the API.
 - Keep history for about 200 chosen objects, not the whole catalogue.
 
 ---

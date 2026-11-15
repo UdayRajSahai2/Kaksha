@@ -10,22 +10,20 @@ import {
   utcMs,
 } from '@kaksha/astro';
 import { useEffect, useMemo, useState } from 'react';
-import { ElementSetPanel } from './components/ElementSetPanel.tsx';
-import { GroundTrackMap } from './components/GroundTrackMap.tsx';
-import { Mark } from './components/Mark.tsx';
-import { PassesPanel } from './components/PassesPanel.tsx';
-import { Reading } from './components/Reading.tsx';
-import { type TimeChoice, TimePanel } from './components/TimePanel.tsx';
-import { VectorsPanel } from './components/VectorsPanel.tsx';
-import { VerificationPanel } from './components/VerificationPanel.tsx';
-import { parseElementSet } from './lib/elementSet.ts';
-import { utc } from './lib/format.ts';
-import { groundTrack, type TrackPoint } from './lib/groundTrack.ts';
-import { parseUtc } from './lib/parseUtc.ts';
-import { SAMPLES } from './lib/samples.ts';
-import { useMode } from './lib/useMode.ts';
-
-const KNOWN_LIMITS = 'https://github.com/UdayRajSahai2/Kaksha/blob/main/docs/known-limits.md';
+import { Link } from 'react-router';
+import { ElementSetPanel } from '../components/ElementSetPanel.tsx';
+import { GroundTrackMap } from '../components/GroundTrackMap.tsx';
+import { PassesPanel } from '../components/PassesPanel.tsx';
+import { Reading } from '../components/Reading.tsx';
+import { type TimeChoice, TimePanel } from '../components/TimePanel.tsx';
+import { VectorsPanel } from '../components/VectorsPanel.tsx';
+import { VerificationPanel } from '../components/VerificationPanel.tsx';
+import { parseElementSet } from '../lib/elementSet.ts';
+import { utc } from '../lib/format.ts';
+import { groundTrack, type TrackPoint } from '../lib/groundTrack.ts';
+import { parseUtc } from '../lib/parseUtc.ts';
+import { SAMPLES } from '../lib/samples.ts';
+import type { Mode } from '../lib/useMode.ts';
 
 const SGP4_MESSAGES: Record<Sgp4Error, string> = {
   decayed: 'SGP4 reports the object has decayed by this time. Choose a time closer to the element epoch.',
@@ -49,12 +47,12 @@ function readUrl(): { text: string; choice: TimeChoice } {
   return { text, choice };
 }
 
-export function App() {
+/** The astro workbench (spec WEB-13): packages/astro on a pasted element set. */
+export function Workbench({ mode }: { readonly mode: Mode }) {
   const initial = useMemo(readUrl, []);
   const [text, setText] = useState(initial.text);
   const [choice, setChoice] = useState<TimeChoice>(initial.choice);
   const [nowMs, setNowMs] = useState(() => Date.now());
-  const { mode, toggle } = useMode();
 
   useEffect(() => {
     if (choice.kind !== 'now') return;
@@ -112,26 +110,7 @@ export function App() {
 
   return (
     <>
-      <header className="topbar">
-        <div className="container topbar__inner">
-          <a className="wordmark" href="/" aria-label="Kaksha, astro workbench home">
-            <Mark size={28} />
-            kaksha
-          </a>
-          <h1 className="topbar__page">Astro workbench</h1>
-          <nav className="topbar__end" aria-label="Page">
-            <a className="topbar__link topbar__link--inpage" href="#verification">
-              Verification
-            </a>
-            <a className="topbar__link" href={KNOWN_LIMITS} target="_blank" rel="noopener noreferrer">
-              Known limits
-            </a>
-            <button type="button" className="btn" onClick={toggle}>
-              {mode === 'dark' ? 'Light mode' : 'Dark mode'}
-            </button>
-          </nav>
-        </div>
-      </header>
+      <h1 className="container page-title">Astro workbench</h1>
 
       <main className="container main">
         <div className="workspace">
@@ -172,7 +151,7 @@ export function App() {
             />
           </div>
         </div>
-        <PassesPanel satellite={satellite} tMs={tMs} />
+        <PassesPanel satellite={satellite} tMs={tMs} windowHours={24} />
         <VerificationPanel />
       </main>
 
@@ -181,10 +160,7 @@ export function App() {
           <p>
             Screening-grade and not for operational use. Positions come from SGP4 on public element sets,
             typically good to about a kilometre at epoch and worse as the elements age.{' '}
-            <a href={KNOWN_LIMITS} target="_blank" rel="noopener noreferrer">
-              What the models ignore
-            </a>
-            .
+            <Link to="/limits">What the models ignore</Link>.
           </p>
           <p>
             Element set:{' '}

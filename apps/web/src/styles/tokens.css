@@ -22,6 +22,10 @@
   /* Brand mark (docs/brand), on dark */
   --font-wordmark: "Space Grotesk", var(--font-display);
   --color-mark-ring: #3DD6D0; --color-mark-planet: #F4F6FA; --color-mark-satellite: #FFB547;
+  /* Orbit classes: Okabe-Ito colour-blind-safe palette (Okabe and Ito, "Color Universal Design", 2008).
+     Read by three.js and the map canvas too. Warning and critical colours stay reserved for alarms. */
+  --color-orbit-leo: #56B4E9; --color-orbit-meo: #009E73; --color-orbit-geo: #E69F00; --color-orbit-heo: #CC79A7;
+  --color-globe-earth: oklch(24% 0.012 250); --color-globe-coast: oklch(52% 0.02 250); --color-globe-space: oklch(13.5% 0.007 250);
 }
 /* Console "paper" colourway: same hues and meanings, light ground (dark-mode.md emission, inverted base). */
 [data-mode="light"] {
@@ -34,6 +38,8 @@
   --color-ok: oklch(50% 0.13 150); --color-ok-soft: oklch(94% 0.03 150); --color-bad: oklch(52% 0.17 25); --color-bad-soft: oklch(94% 0.03 25);
   --color-mark-ring: #0F8F8A; --color-mark-planet: #0B1020; --color-mark-satellite: #F29E1F;
   --color-error: oklch(52% 0.17 25); --color-success: oklch(50% 0.13 150);
+  --color-orbit-leo: #0072B2; --color-orbit-meo: #009E73; --color-orbit-geo: #B06F00; --color-orbit-heo: #A8508A;
+  --color-globe-earth: oklch(90% 0.01 85); --color-globe-coast: oklch(58% 0.02 60); --color-globe-space: oklch(97% 0.006 85);
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-mode]) {
@@ -46,5 +52,7 @@
     --color-ok: oklch(50% 0.13 150); --color-ok-soft: oklch(94% 0.03 150); --color-bad: oklch(52% 0.17 25); --color-bad-soft: oklch(94% 0.03 25);
     --color-mark-ring: #0F8F8A; --color-mark-planet: #0B1020; --color-mark-satellite: #F29E1F;
     --color-error: oklch(52% 0.17 25); --color-success: oklch(50% 0.13 150);
+  --color-orbit-leo: #0072B2; --color-orbit-meo: #009E73; --color-orbit-geo: #B06F00; --color-orbit-heo: #A8508A;
+  --color-globe-earth: oklch(90% 0.01 85); --color-globe-coast: oklch(58% 0.02 60); --color-globe-space: oklch(97% 0.006 85);
   }
 }

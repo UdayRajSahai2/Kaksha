@@ -162,7 +162,31 @@ pnpm dev            # the web app at http://localhost:5173 (the astro workbench 
 pnpm build
 ```
 
-Added when its app lands: `pnpm db:migrate` (week 4).
+Backend (needs `.env`, copied from `.env.example`, and the local Postgres 18 service):
+
+```bash
+pnpm db:migrate     # apply infra/migrations to DATABASE_URL
+pnpm ingest         # one CelesTrak ingestion run now (cached for 2 h, so safe to repeat)
+pnpm ingest --resume  # after a source stopped us: run again once the cause is checked
+pnpm worker         # scheduled ingestion every 2 hours (pg-boss), then derived elements and manoeuvre events; Ctrl+C to stop
+pnpm api            # REST API at http://127.0.0.1:3000/v1 (the web dev server proxies /v1 to it)
+pnpm api:generate   # after changing packages/shared/src/api.ts: regenerate openapi.json and the client types
+pnpm backfill:spacetrack  # local only: two years of history for the tracked objects, and the reentry validation cases, once per object
+pnpm validate:decay       # local only: decay estimator against known reentries (docs/validation/decay-reentries.md)
+pnpm validate:staleness   # local only: position error against element age (docs/validation/staleness.md)
+pnpm validate:manoeuvres  # local only: detector against labelled GPS and ISS manoeuvres (docs/validation/manoeuvre-detector.md)
+pnpm spacetrack:snapshot  # local only: latest Space-Track catalogue and public CDMs (cached 8 h)
+pnpm screen [--sat 25544] # conjunction screening for one primary, or the default primaries
+pnpm validate:conjunctions  # local only: screening against the public CDMs of a test day
+pnpm telemetry:db         # TimescaleDB for telemetry in Docker (loopback port 5433); needs Docker Desktop running
+pnpm telemetry:migrate    # apply infra/telemetry-migrations to TELEMETRY_DATABASE_URL
+pnpm sim [--speed 60]     # the synthetic spacecraft, posting CCSDS packets to the API
+pnpm horizons             # deep-space spacecraft from JPL Horizons once (needs KAKSHA_CONTACT; the worker runs it weekly)
+pnpm seed                 # migrations, one CelesTrak and SWPC ingestion, analyses, screening (no Space-Track)
+pnpm stack                # the whole app in Docker at http://127.0.0.1:8080 (infra/compose.stack.yml)
+```
+
+`pnpm test` needs `TEST_DATABASE_URL` and, for the telemetry tests, `TELEMETRY_TEST_DATABASE_URL` (the Docker container from `pnpm telemetry:db`). Each test file rebuilds its own schema.
 
 Tests sit next to the code as `*.test.ts`. Pin new packages with `pnpm add --save-exact`; if pnpm refuses a package for being too new, pin the previous release rather than excluding it.
 

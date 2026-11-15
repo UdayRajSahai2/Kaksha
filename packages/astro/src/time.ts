@@ -71,3 +71,25 @@ function utcMsFromYearAndDayOfYear(year: number, dayOfYear: number): UtcMs {
 function isLeapYear(year: number): boolean {
   return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
 }
+
+export type JulianDateTdb = Brand<'jd-tdb'>;
+
+/**
+ * TT - UTC since 2017-01-01: 37 leap seconds (TAI - UTC, IERS Bulletin C) plus TT - TAI =
+ * 32.184 s (IAU 1991). No leap second has been added since; a new one would change this.
+ */
+export const TT_MINUS_UTC_S = 69.184;
+/** Earliest instant TT_MINUS_UTC_S holds for. */
+export const TT_MINUS_UTC_VALID_FROM_MS = Date.UTC(2017, 0, 1);
+
+/**
+ * A TDB Julian date (JPL Horizons' time tags) to UTC milliseconds. TDB - TT is periodic and
+ * under 1.7 ms (USNO Circular 179, eq. 2.6), so it is ignored here: TDB is treated as TT.
+ * Throws before 2017, where the leap-second count differs.
+ */
+export function utcMsFromTdbJulianDate(jd: JulianDateTdb): UtcMs {
+  const t = (jd - JD_UNIX_EPOCH) * MS_PER_DAY - TT_MINUS_UTC_S * 1000;
+  if (t < TT_MINUS_UTC_VALID_FROM_MS)
+    throw new RangeError('TDB to UTC needs the leap-second count before 2017');
+  return utcMs(t);
+}
