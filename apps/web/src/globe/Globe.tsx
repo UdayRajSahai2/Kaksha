@@ -125,6 +125,7 @@ export function Globe({
       space: tokenRgb('--color-globe-space'),
       earth: tokenRgb('--color-globe-earth'),
       coast: tokenRgb('--color-globe-coast'),
+      grid: tokenRgb('--color-globe-grid'),
       selected: tokenRgb('--color-accent'),
       classes: ['--color-orbit-leo', '--color-orbit-meo', '--color-orbit-geo', '--color-orbit-heo'].map(
         tokenRgb,

@@ -55,3 +55,47 @@ export function interpolateSamples(samples: readonly StateSample[], tMs: number)
   const b = samples[hi] as StateSample;
   return a.tMs === b.tMs ? a : hermite(a, b, tMs);
 }
+
+export type InterpolationError = { readonly posKm: number; readonly speedKmS: number };
+
+/**
+ * How far interpolation may be off near tMs, estimated from the samples themselves: each of
+ * the two samples around tMs is left out in turn and interpolated from its neighbours, twice
+ * the spacing apart, and compared with itself. The larger miss stands for the error at the
+ * real spacing. Not a proven bound: against JPL Horizons' hourly states for 9 spacecraft at
+ * their worst days (docs/validation/horizons-spacecraft.md) it was never smaller than the real
+ * one-day error (1.5 to 8.4 times it where the error was large). Zero for motion that is cubic in time; large for an
+ * orbiter whose orbit is shorter than the spacing, or across a close flyby or a burn.
+ * Null outside the samples' span.
+ */
+export function interpolationError(samples: readonly StateSample[], tMs: number): InterpolationError | null {
+  const first = samples[0];
+  const last = samples.at(-1);
+  if (first === undefined || last === undefined || tMs < first.tMs || tMs > last.tMs) return null;
+  let lo = 0;
+  let hi = samples.length - 1;
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >> 1;
+    if ((samples[mid]?.tMs ?? 0) <= tMs) lo = mid;
+    else hi = mid;
+  }
+  let posKm = 0;
+  let speedKmS = 0;
+  for (const i of [lo, hi]) {
+    const before = samples[i - 1];
+    const left = samples[i];
+    const after = samples[i + 1];
+    if (before === undefined || left === undefined || after === undefined) continue;
+    const guess = hermite(before, after, left.tMs);
+    posKm = Math.max(
+      posKm,
+      Math.hypot(
+        guess.posKm[0] - left.posKm[0],
+        guess.posKm[1] - left.posKm[1],
+        guess.posKm[2] - left.posKm[2],
+      ),
+    );
+    speedKmS = Math.max(speedKmS, Math.abs(Math.hypot(...guess.velKmS) - Math.hypot(...left.velKmS)));
+  }
+  return { posKm, speedKmS };
+}

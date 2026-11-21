@@ -43,7 +43,7 @@ export const HORIZONS_SPACECRAFT: readonly {
   { id: -49, name: 'Lucy', expect: 'Lucy' },
   { id: -255, name: 'Psyche', expect: 'Psyche' },
   { id: -64, name: 'OSIRIS-APEX', expect: 'OSIRIS' },
-  { id: -37, name: 'Hayabusa2', expect: 'Hayabusa2' },
+  { id: -37, name: 'Hayabusa2', expect: 'Hayabusa 2' },
   { id: -170, name: 'James Webb Space Telescope', expect: 'JWST' },
   { id: -74, name: 'Mars Reconnaissance Orbiter', expect: 'Mars Reconnaissance' },
 ];
@@ -77,11 +77,15 @@ export function horizonsClient(options: HorizonsClientOptions): PoliteClient {
   });
 }
 
-/** "2026-11-15" style UTC dates; Horizons reads START_TIME and STOP_TIME as TDB here. */
+/**
+ * "2026-11-15" style UTC dates; Horizons reads START_TIME and STOP_TIME as TDB here. The step is
+ * a day for the view; the validation asks for hours around the hardest cases.
+ */
 export function vectorsRequest(
   id: number,
   startDate: string,
   stopDate: string,
+  step: '1 d' | '1 h' = '1 d',
 ): { url: string; cacheKey: string } {
   const q = (v: string) => `'${encodeURIComponent(v)}'`;
   const params = [
@@ -93,7 +97,7 @@ export function vectorsRequest(
     `CENTER=${q('500@10')}`,
     `START_TIME=${q(startDate)}`,
     `STOP_TIME=${q(stopDate)}`,
-    `STEP_SIZE=${q('1 d')}`,
+    `STEP_SIZE=${q(step)}`,
     `REF_PLANE=${q('FRAME')}`,
     `REF_SYSTEM=${q('ICRF')}`,
     `OUT_UNITS=${q('KM-S')}`,
@@ -102,7 +106,8 @@ export function vectorsRequest(
     `CSV_FORMAT=${q('YES')}`,
     `TIME_TYPE=${q('TDB')}`,
   ];
-  return { url: `${API}?${params.join('&')}`, cacheKey: `vectors_${id}_${startDate}_${stopDate}` };
+  const suffix = step === '1 d' ? '' : '_hourly';
+  return { url: `${API}?${params.join('&')}`, cacheKey: `vectors_${id}_${startDate}_${stopDate}${suffix}` };
 }
 
 export function fetchVectors(
@@ -110,9 +115,27 @@ export function fetchVectors(
   id: number,
   startDate: string,
   stopDate: string,
+  step: '1 d' | '1 h' = '1 d',
 ): Promise<SourceResponse> {
-  const r = vectorsRequest(id, startDate, stopDate);
+  const r = vectorsRequest(id, startDate, stopDate, step);
   return client.get({ url: r.url, cacheKey: r.cacheKey, freshForMs: FRESH_FOR_MS, extension: 'json' });
+}
+
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+/**
+ * When a trajectory's published prediction ends before the asked window, Horizons answers
+ * `No ephemeris for target "…" after A.D. 2027-APR-11 00:01:09.1855 TDB` (seen 21 Nov 2026 for
+ * BepiColombo, Hayabusa2 and MRO). Returns the last whole day to ask for instead: the day
+ * before that date, so the stop time is safely inside the ephemeris. Null for any other error.
+ */
+export function lastEphemerisDay(message: string): string | null {
+  const m = /No ephemeris for target .* after A\.D\. (\d{4})-([A-Z]{3})-(\d{2})/.exec(message);
+  if (m === null) return null;
+  const month = MONTHS.indexOf(m[2] ?? '');
+  if (month < 0) return null;
+  const end = Date.UTC(Number(m[1]), month, Number(m[3])) - 86_400_000;
+  return new Date(end).toISOString().slice(0, 10);
 }
 
 export type VectorRow = {

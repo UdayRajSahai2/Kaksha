@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { heliocentricState } from './celestial.ts';
-import { hermite, interpolateSamples, type StateSample } from './hermite.ts';
+import { hermite, interpolateSamples, interpolationError, type StateSample } from './hermite.ts';
 import { type JulianDateTdb, utcMs, utcMsFromTdbJulianDate } from './time.ts';
 
 const DAY = 86_400_000;
@@ -45,5 +45,36 @@ describe('utcMsFromTdbJulianDate', () => {
       '2025-12-31T23:58:50.816Z',
     );
     expect(() => utcMsFromTdbJulianDate(2_451_545 as JulianDateTdb)).toThrow(RangeError);
+  });
+});
+
+describe('interpolationError', () => {
+  const day = 86_400_000;
+  const sample = (tMs: number, posKm: [number, number, number], velKmS: [number, number, number]) => ({
+    tMs,
+    posKm,
+    velKmS,
+  });
+
+  it('is zero for straight-line motion, where interpolation is exact', () => {
+    const line = [0, 1, 2, 3].map((d) => sample(d * day, [d * 86_400 * 17, 0, 0], [17, 0, 0]));
+    expect(interpolationError(line, 1.5 * day)).toEqual({ posKm: 0, speedKmS: 0 });
+  });
+
+  it('is large for an orbiter that circles many times between samples (MRO-like)', () => {
+    // 3,700 km circle, 2-hour period, sampled daily: the samples alias the orbit.
+    const rKm = 3_700;
+    const wRadS = (2 * Math.PI) / 7_000;
+    const circle = [0, 1, 2, 3].map((d) => {
+      const tS = d * 86_400;
+      return sample(
+        d * day,
+        [rKm * Math.cos(wRadS * tS), rKm * Math.sin(wRadS * tS), 0],
+        [-rKm * wRadS * Math.sin(wRadS * tS), rKm * wRadS * Math.cos(wRadS * tS), 0],
+      );
+    });
+    const e = interpolationError(circle, 1.5 * day);
+    expect(e?.posKm).toBeGreaterThan(rKm);
+    expect(interpolationError(circle, 4 * day)).toBeNull();
   });
 });

@@ -166,7 +166,7 @@ Backend (needs `.env`, copied from `.env.example`, and the local Postgres 18 ser
 
 ```bash
 pnpm db:migrate     # apply infra/migrations to DATABASE_URL
-pnpm ingest         # one CelesTrak ingestion run now (cached for 2 h, so safe to repeat)
+pnpm ingest         # one CelesTrak, SWPC and LL2 ingestion run now, then launch-to-object matching (cached: CelesTrak 2 h, LL2 upcoming 9 min, flown 20 h; LL2 capped at 10 requests/hour)
 pnpm ingest --resume  # after a source stopped us: run again once the cause is checked
 pnpm worker         # scheduled ingestion every 2 hours (pg-boss), then derived elements and manoeuvre events; Ctrl+C to stop
 pnpm api            # REST API at http://127.0.0.1:3000/v1 (the web dev server proxies /v1 to it)
@@ -178,11 +178,13 @@ pnpm validate:manoeuvres  # local only: detector against labelled GPS and ISS ma
 pnpm spacetrack:snapshot  # local only: latest Space-Track catalogue and public CDMs (cached 8 h)
 pnpm screen [--sat 25544] # conjunction screening for one primary, or the default primaries
 pnpm validate:conjunctions  # local only: screening against the public CDMs of a test day
+pnpm validate:launch-matching  # launch-to-object matcher against LL2's designators (3 LL2 requests, then cached)
+pnpm validate:horizons    # stored spacecraft and their interpolation error against Horizons' hourly states (needs KAKSHA_CONTACT; cached)
 pnpm telemetry:db         # TimescaleDB for telemetry in Docker (loopback port 5433); needs Docker Desktop running
 pnpm telemetry:migrate    # apply infra/telemetry-migrations to TELEMETRY_DATABASE_URL
 pnpm sim [--speed 60]     # the synthetic spacecraft, posting CCSDS packets to the API
 pnpm horizons             # deep-space spacecraft from JPL Horizons once (needs KAKSHA_CONTACT; the worker runs it weekly)
-pnpm seed                 # migrations, one CelesTrak and SWPC ingestion, analyses, screening (no Space-Track)
+pnpm seed                 # migrations, one CelesTrak, SWPC and LL2 ingestion, analyses, screening (no Space-Track)
 pnpm stack                # the whole app in Docker at http://127.0.0.1:8080 (infra/compose.stack.yml)
 ```
 

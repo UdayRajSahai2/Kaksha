@@ -1,6 +1,7 @@
 import type { ParseResult } from '../lib/elementSet.ts';
 import { utc } from '../lib/format.ts';
 import { SAMPLES } from '../lib/samples.ts';
+import { HeadIcon } from './Icon.tsx';
 
 type Props = {
   readonly text: string;
@@ -16,7 +17,10 @@ export function ElementSetPanel({ text, parsed, onText }: Props) {
   return (
     <section className="panel" aria-labelledby="elements-title">
       <div className="panel__head">
-        <h2 id="elements-title">Element set</h2>
+        <h2 id="elements-title">
+          <HeadIcon name="satellite" />
+          Element set
+        </h2>
         {parsed.ok && <span className="panel__meta">{parsed.value.format}</span>}
       </div>
       <div className="panel__body">

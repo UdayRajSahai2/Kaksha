@@ -8,6 +8,7 @@ import { SCREENED_PRIMARIES } from '@kaksha/shared';
 import { Link, useSearchParams } from 'react-router';
 import { useConjunctions } from '../app/api.ts';
 import { RtnPlot } from '../charts/RtnPlot.tsx';
+import { HeadIcon, Icon } from '../components/Icon.tsx';
 import { fixed, utc } from '../lib/format.ts';
 
 const DEFAULT_PRIMARY = 25544;
@@ -26,29 +27,48 @@ export function ConjunctionsView() {
 
   return (
     <main className="container main conjunctions-view">
-      <h1 className="page-title">Conjunctions: {named ?? `catalogue ${primaryId}`}</h1>
-      <p className="notice">
-        Close approaches predicted from public element sets with SGP4. Positions are off by a kilometre or
-        more and the error grows with element age, so a miss distance here is a screening result, not a
-        collision risk. Kaksha gives no probability of collision: that needs a real covariance. Not for
-        operational use.
-      </p>
-      <nav className="button-row" aria-label="Primary">
-        {SCREENED_PRIMARIES.map((p) => (
-          <Link
-            key={p.noradId}
-            className="btn"
-            to={`/conjunctions?sat=${p.noradId}`}
-            aria-current={p.noradId === primaryId ? 'page' : undefined}
-          >
-            {p.name}
-          </Link>
-        ))}
-      </nav>
+      <header className="page-head">
+        <div className="page-head__row">
+          <h1 className="page-title">Conjunctions: {named ?? `catalogue ${primaryId}`}</h1>
+          <nav className="segmented" aria-label="Primary">
+            {SCREENED_PRIMARIES.map((p) => (
+              <Link
+                key={p.noradId}
+                className="btn"
+                to={`/conjunctions?sat=${p.noradId}`}
+                aria-current={p.noradId === primaryId ? 'page' : undefined}
+              >
+                {p.name}
+              </Link>
+            ))}
+          </nav>
+        </div>
+        <p className="notice">
+          <Icon name="info" />
+          <span>
+            Close approaches predicted from public element sets with SGP4. Positions are off by a kilometre or
+            more and the error grows with element age, so a miss distance here is a screening result, not a
+            collision risk. Kaksha gives no probability of collision: that needs a real covariance. Not for
+            operational use.
+          </span>
+        </p>
+      </header>
       {result.isPending ? (
-        <p className="panel__meta">Loading screening…</p>
+        <section className="panel">
+          <div className="state" role="status">
+            <span className="loading-line">
+              <span className="spinner" aria-hidden="true" />
+              Loading screening…
+            </span>
+          </div>
+        </section>
       ) : result.isError ? (
-        <p className="field__error">{result.error.message}</p>
+        <section className="panel">
+          <div className="state" role="alert">
+            <p className="state__title">The screening could not be loaded</p>
+            <p className="field__error">{result.error.message}</p>
+          </div>
+        </section>
       ) : data?.screenedFrom === null || data === undefined ? (
         <section className="panel">
           <div className="state">
@@ -63,7 +83,10 @@ export function ConjunctionsView() {
         <>
           <section className="panel" aria-labelledby="rtn-title">
             <div className="panel__head">
-              <h2 id="rtn-title">Where they pass</h2>
+              <h2 id="rtn-title">
+                <HeadIcon name="target" />
+                Where they pass
+              </h2>
               <span className="panel__meta">
                 {items.length} within {fixed(data.thresholdKm ?? 0, 0)}&nbsp;km,{' '}
                 {utc(Date.parse(data.screenedFrom))} to {utc(Date.parse(data.screenedTo ?? ''))}
@@ -90,7 +113,10 @@ export function ConjunctionsView() {
           {items.length > 0 ? (
             <section className="panel" aria-labelledby="list-title">
               <div className="panel__head">
-                <h2 id="list-title">Close approaches</h2>
+                <h2 id="list-title">
+                  <HeadIcon name="conjunction" />
+                  Close approaches
+                </h2>
                 <span className="panel__meta">Model {data.modelVersion}</span>
               </div>
               <div className="table-wrap">
@@ -121,9 +147,12 @@ export function ConjunctionsView() {
                           {utc(Date.parse(i.tca))}
                         </th>
                         <td>
-                          {i.secondaryName ?? 'Unnamed'} <span className="measured">{i.secondaryId}</span>
+                          {i.secondaryName ?? 'Unnamed'}{' '}
+                          <span className="measured panel__meta">{i.secondaryId}</span>
                         </td>
-                        <td className="num">{fixed(i.missKm, 2)}</td>
+                        <td className="num">
+                          <strong>{fixed(i.missKm, 2)}</strong>
+                        </td>
                         <td className="num">{fixed(i.relSpeedKmS, 2)}</td>
                         <td className="num">
                           {fixed(i.rtnKm.rKm, 2)} / {fixed(i.rtnKm.tKm, 2)} / {fixed(i.rtnKm.nKm, 2)}

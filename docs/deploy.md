@@ -37,7 +37,9 @@ How to run Kaksha on a server for others to see (spec OPS-04, week 14). The demo
    }
    ```
 
-   Caddy obtains and renews the certificate itself. Any other proxy works too, as long as it passes WebSocket upgrades on `/v1/telemetry/*/stream`.
+   Caddy obtains and renews the certificate itself. Any other proxy works too, as long as it passes WebSocket upgrades on `/v1/telemetry/*/stream` and does not buffer or compress the launch event stream `/v1/launches/stream` (`text/event-stream`).
+
+   Checked 21 November 2026 through the stack's own Caddy (`web`, port 8080): a status change written to the database reached an open `/v1/launches/stream` 5 s later, inside the API's 10 s poll, with the connection still open and the response uncompressed even when the client accepts gzip (the API sends `Cache-Control: no-transform`).
 
 ## Running it
 

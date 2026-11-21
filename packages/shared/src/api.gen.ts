@@ -622,6 +622,572 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/catalogue/summary': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Catalogue counts by status, type and owner (CelesTrak SATCAT) */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['CatalogueSummary'];
+          };
+        };
+        /** @description Not modified since the ETag in If-None-Match */
+        304: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': unknown;
+          };
+        };
+        /** @description Default Response */
+        500: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ApiError'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/catalogue/objects': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Status, type and owner of every object in orbit (CelesTrak SATCAT) */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['CatalogueObjects'];
+          };
+        };
+        /** @description Not modified since the ETag in If-None-Match */
+        304: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': unknown;
+          };
+        };
+        /** @description Default Response */
+        500: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ApiError'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/catalogue/objects/{noradId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** One catalogued object, with the launch matched to it (CelesTrak SATCAT, spec MAP-05) */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          noradId: number;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['SatcatObjectDetail'];
+          };
+        };
+        /** @description Default Response */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ApiError'];
+          };
+        };
+        /** @description Default Response */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ApiError'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/catalogue/owners/{code}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** One SATCAT owner, a country or an organisation: counts and launch sites (spec MAP-05) */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          /** @description SATCAT owner code (celestrak.org/satcat/sources.php), e.g. US, PRC, ESA */
+          code: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['OwnerDetail'];
+          };
+        };
+        /** @description Default Response */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ApiError'];
+          };
+        };
+        /** @description Default Response */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ApiError'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/launches': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Upcoming orbital launches (Launch Library 2), with recent status changes */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['Launches'];
+          };
+        };
+        /** @description Default Response */
+        500: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ApiError'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/launch-sites': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Launch sites: the SATCAT crosswalk seed and Launch Library 2 locations */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['LaunchSites'];
+          };
+        };
+        /** @description Default Response */
+        500: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ApiError'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/launches/recent': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Flown orbital launches Kaksha holds, with the SATCAT objects matched to each (spec MAP-04) */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['RecentLaunches'];
+          };
+        };
+        /** @description Default Response */
+        500: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ApiError'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/launches/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** One launch, with its SATCAT match and objects (spec MAP-05) */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          id: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['LaunchDetail'];
+          };
+        };
+        /** @description Default Response */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ApiError'];
+          };
+        };
+        /** @description Default Response */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ApiError'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/launch-sites/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** One launch site: its launches, and SATCAT counts for its site code (spec MAP-05) */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          id: number;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['SiteDetail'];
+          };
+        };
+        /** @description Default Response */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ApiError'];
+          };
+        };
+        /** @description Default Response */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ApiError'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/vehicles/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** One launch vehicle (LL2 launcher configuration) and its launches Kaksha holds (spec MAP-05) */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          id: number;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['VehicleDetail'];
+          };
+        };
+        /** @description Default Response */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ApiError'];
+          };
+        };
+        /** @description Default Response */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ApiError'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/launches/stream': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Launch status changes as Server-Sent Events (text/event-stream)
+     * @description Each change is an event named "status" whose data is a LaunchStatusChange and whose id is the change id. Pass ?after=<lastChangeId from /v1/launches>; on reconnect the browser sends Last-Event-ID, which wins.
+     */
+    get: {
+      parameters: {
+        query?: {
+          /** @description Replay changes after this id; a Last-Event-ID header takes precedence */
+          after?: string;
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Default Response */
+        503: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ApiError'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/telemetry/{spacecraft}/packets': {
     parameters: {
       query?: never;
@@ -1230,6 +1796,524 @@ export interface components {
         }[];
       }[];
     };
+    /** @description Catalogue counts from CelesTrak SATCAT (spec MAP-01) */
+    CatalogueSummaryInput: {
+      /** @enum {string} */
+      source: 'CelesTrak SATCAT';
+      /** @description When Kaksha downloaded the SATCAT these values come from; null before the first download */
+      fetchedAt: string | null;
+      /** @description Every object in the SATCAT, decayed ones included */
+      total: number;
+      /** @description Objects with no decay date */
+      onOrbit: number;
+      /** @description Objects with status +, P, B, S or X (CelesTrak: active does not require power or communications) */
+      active: number;
+      /** @description Every object by operational status, decayed ones included, most first */
+      byStatus: {
+        /**
+         * @description CelesTrak operational status code (celestrak.org/satcat/status.php); null when none is given
+         * @enum {string|null}
+         */
+        code: '+' | '-' | 'P' | 'B' | 'S' | 'X' | 'D' | '?' | null;
+        count: number;
+      }[];
+      /** @description Objects with no decay date, by object type, most first */
+      byType: {
+        /** @enum {string} */
+        type: 'PAY' | 'R/B' | 'DEB' | 'UNK';
+        count: number;
+      }[];
+      /** @description Active objects by SATCAT owner code (celestrak.org/satcat/sources.php), most first */
+      activeByOwner: {
+        owner: string;
+        count: number;
+      }[];
+    };
+    /** @description Status, type and owner of every object with no decay date, as parallel columns, joined with element sets in the browser (spec MAP-01, MAP-02) */
+    CatalogueObjectsInput: {
+      /** @enum {string} */
+      source: 'CelesTrak SATCAT';
+      /** @description When Kaksha downloaded the SATCAT these values come from; null before the first download */
+      fetchedAt: string | null;
+      count: number;
+      noradIds: number[];
+      /** @description Status code per object, "" when none is given */
+      status: string[];
+      types: ('PAY' | 'R/B' | 'DEB' | 'UNK')[];
+      /** @description SATCAT owner code per object */
+      owners: string[];
+    };
+    /** @description A launch status change seen between two LL2 downloads; also the data of each SSE "status" event */
+    LaunchStatusChangeInput: {
+      /** @description Change id; the SSE event id, ascending */
+      id: string;
+      launchId: string;
+      launchName: string;
+      from: {
+        id: number;
+        abbrev: string;
+      };
+      /** @description LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success */
+      to: {
+        id: number;
+        abbrev: string;
+        name: string;
+      };
+      /** @description When Kaksha's download saw the change, not when it happened */
+      detectedAt: string;
+      /** @description LL2's last_updated for the record with the new status */
+      ll2LastUpdated: string;
+    };
+    /** @description Upcoming launches from Launch Library 2 (spec MAP-03) */
+    LaunchesInput: {
+      /** @enum {string} */
+      source: 'The Space Devs Launch Library 2';
+      /** @description When Kaksha last downloaded the upcoming list; null before the first download */
+      fetchedAt: string | null;
+      /** @description The nearest orbital launches by NET, as LL2 listed them */
+      items: {
+        /** @description LL2 launch id (UUID) */
+        id: string;
+        name: string;
+        /** @description LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success */
+        status: {
+          id: number;
+          abbrev: string;
+          name: string;
+        };
+        /** @description No earlier than: the planned T-0, only as precise as netPrecision says */
+        net: string;
+        /** @description LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none */
+        netPrecision: {
+          id: number;
+          abbrev: string;
+          name: string;
+        } | null;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        windowStart: string | null;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        windowEnd: string | null;
+        provider: string | null;
+        rocket: string | null;
+        /** @description LL2 launcher configuration id; see /v1/vehicles/{id} */
+        vehicleId: number | null;
+        mission: string | null;
+        /** @description LL2 target orbit abbreviation, e.g. LEO, SSO, GTO */
+        orbit: string | null;
+        padName: string | null;
+        /** @description Geodetic latitude as LL2 gives it */
+        padLatDeg: number | null;
+        /** @description Longitude, east positive, as LL2 gives it */
+        padLonDeg: number | null;
+        /** @description LL2 location id; see /v1/launch-sites */
+        siteId: number | null;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        ll2LastUpdated: string;
+      }[];
+      /** @description Status changes seen in the last 24 hours, newest first */
+      recentChanges: components['schemas']['LaunchStatusChangeInput'][];
+      /** @description Open /v1/launches/stream?after=<this> to receive only later changes */
+      lastChangeId: string | null;
+    };
+    /** @description Launch sites: seed file and LL2 locations (spec MAP-03) */
+    LaunchSitesInput: {
+      /** @enum {string} */
+      source: "The Space Devs Launch Library 2, with Kaksha's SATCAT crosswalk";
+      /** @description When Kaksha last downloaded LL2 locations; null when only the seed is loaded */
+      fetchedAt: string | null;
+      items: {
+        /** @description LL2 location id */
+        id: number;
+        name: string;
+        /** @description ISO 3166-1 alpha-3, as LL2 gives it */
+        countryCode: string | null;
+        latDeg: number;
+        lonDeg: number;
+        active: boolean;
+        /** @description CelesTrak SATCAT launch-site code, from the crosswalk */
+        satcatCode: string | null;
+        /**
+         * @description seed: not yet confirmed by an LL2 download
+         * @enum {string}
+         */
+        from: 'seed' | 'll2';
+      }[];
+    };
+    /** @description Which SATCAT objects came from a launch (spec MAP-04) */
+    LaunchMatchInput: {
+      /**
+       * @description ambiguous: more than one SATCAT launch group fits; not_found: none does yet (not catalogued, or nothing reached orbit)
+       * @enum {string}
+       */
+      outcome: 'matched' | 'ambiguous' | 'not_found';
+      /** @description Matched SATCAT launch group, YYYY-NNN: every object whose designator starts with it */
+      designator: string | null;
+      /**
+       * @description A stated rule, not a probability; measured precision in docs/validation/launch-matching.md
+       * @enum {string|null}
+       */
+      confidence: 'high' | 'medium' | 'low' | null;
+      /** @enum {string|null} */
+      method: 'site-date' | 'site-date-order' | 'site-adjacent-day' | 'date-only' | null;
+      /** @description SATCAT launch groups the rule looked at */
+      candidates: number;
+      matcherVersion: string;
+      /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+      matchedAt: string;
+    };
+    /** @description Flown launches with their SATCAT matches (spec MAP-04) */
+    RecentLaunchesInput: {
+      /** @enum {string} */
+      source: 'The Space Devs Launch Library 2';
+      /** @description When Kaksha last downloaded the flown list */
+      fetchedAt: string | null;
+      /** @description The SATCAT download matches were made against */
+      satcatFetchedAt: string | null;
+      /** @description Flown orbital launches Kaksha holds, newest first */
+      items: {
+        /** @description LL2 launch id (UUID) */
+        id: string;
+        name: string;
+        /** @description LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success */
+        status: {
+          id: number;
+          abbrev: string;
+          name: string;
+        };
+        /** @description No earlier than: the planned T-0, only as precise as netPrecision says */
+        net: string;
+        /** @description LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none */
+        netPrecision: {
+          id: number;
+          abbrev: string;
+          name: string;
+        } | null;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        windowStart: string | null;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        windowEnd: string | null;
+        provider: string | null;
+        rocket: string | null;
+        /** @description LL2 launcher configuration id; see /v1/vehicles/{id} */
+        vehicleId: number | null;
+        mission: string | null;
+        /** @description LL2 target orbit abbreviation, e.g. LEO, SSO, GTO */
+        orbit: string | null;
+        padName: string | null;
+        /** @description Geodetic latitude as LL2 gives it */
+        padLatDeg: number | null;
+        /** @description Longitude, east positive, as LL2 gives it */
+        padLonDeg: number | null;
+        /** @description LL2 location id; see /v1/launch-sites */
+        siteId: number | null;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        ll2LastUpdated: string;
+        /** @description LL2's own COSPAR launch designator, shown beside Kaksha's match; never an input to it */
+        ll2Designator: string | null;
+        /** @description Null until the matcher has run on this launch */
+        match: components['schemas']['LaunchMatchInput'] | null;
+        /** @description SATCAT objects in the matched launch group */
+        objects: number;
+      }[];
+    };
+    /** @description One catalogued object (spec MAP-05) */
+    SatcatObjectDetailInput: {
+      /** @enum {string} */
+      source: 'CelesTrak SATCAT';
+      /** @description When Kaksha downloaded the SATCAT these values come from; null before the first download */
+      fetchedAt: string | null;
+      /** @description Satellite catalogue number */
+      noradId: number;
+      name: string;
+      /** @description International designator, YYYY-NNNP */
+      objectId: string | null;
+      /** @enum {string} */
+      type: 'PAY' | 'R/B' | 'DEB' | 'UNK';
+      /**
+       * @description CelesTrak operational status code (celestrak.org/satcat/status.php); null when none is given
+       * @enum {string|null}
+       */
+      status: '+' | '-' | 'P' | 'B' | 'S' | 'X' | 'D' | '?' | null;
+      /** @description SATCAT owner code */
+      owner: string;
+      /** @description UTC calendar date, YYYY-MM-DD */
+      launchDate: string | null;
+      /** @description SATCAT launch-site code */
+      launchSite: string | null;
+      /** @description An LL2 location with that code, from the crosswalk */
+      launchSiteId: number | null;
+      /** @description UTC calendar date, YYYY-MM-DD */
+      decayDate: string | null;
+      periodMin: number | null;
+      inclinationDeg: number | null;
+      /** @description Altitude, as SATCAT gives it */
+      apogeeKm: number | null;
+      perigeeKm: number | null;
+      /** @description Radar cross-section; null when not public */
+      rcsM2: number | null;
+      orbitCenter: string | null;
+      /** @description The LL2 launch matched to this object's launch group, if any */
+      launch: {
+        id: string;
+        name: string;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        net: string;
+        /** @description LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none */
+        netPrecision: {
+          id: number;
+          abbrev: string;
+          name: string;
+        } | null;
+        /** @description LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success */
+        status: {
+          id: number;
+          abbrev: string;
+          name: string;
+        };
+        /** @description Kaksha's matched launch group, if any */
+        designator: string | null;
+        /**
+         * @description A stated rule, not a probability; measured precision in docs/validation/launch-matching.md
+         * @enum {string}
+         */
+        confidence: 'high' | 'medium' | 'low';
+      } | null;
+    };
+    /** @description One launch, with the objects matched to it (spec MAP-05) */
+    LaunchDetailInput: {
+      /** @enum {string} */
+      source: 'The Space Devs Launch Library 2';
+      /** @description When Kaksha last downloaded this launch record */
+      fetchedAt: string | null;
+      /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+      satcatFetchedAt: string | null;
+      launch: {
+        /** @description LL2 launch id (UUID) */
+        id: string;
+        name: string;
+        /** @description LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success */
+        status: {
+          id: number;
+          abbrev: string;
+          name: string;
+        };
+        /** @description No earlier than: the planned T-0, only as precise as netPrecision says */
+        net: string;
+        /** @description LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none */
+        netPrecision: {
+          id: number;
+          abbrev: string;
+          name: string;
+        } | null;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        windowStart: string | null;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        windowEnd: string | null;
+        provider: string | null;
+        rocket: string | null;
+        /** @description LL2 launcher configuration id; see /v1/vehicles/{id} */
+        vehicleId: number | null;
+        mission: string | null;
+        /** @description LL2 target orbit abbreviation, e.g. LEO, SSO, GTO */
+        orbit: string | null;
+        padName: string | null;
+        /** @description Geodetic latitude as LL2 gives it */
+        padLatDeg: number | null;
+        /** @description Longitude, east positive, as LL2 gives it */
+        padLonDeg: number | null;
+        /** @description LL2 location id; see /v1/launch-sites */
+        siteId: number | null;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        ll2LastUpdated: string;
+        /** @description LL2's own COSPAR launch designator, shown beside Kaksha's match; never an input to it */
+        ll2Designator: string | null;
+        siteName: string | null;
+      };
+      match: components['schemas']['LaunchMatchInput'] | null;
+      /** @description SATCAT objects in the matched group, by designator */
+      objects: {
+        /** @description Satellite catalogue number */
+        noradId: number;
+        name: string;
+        objectId: string | null;
+        /** @enum {string} */
+        type: 'PAY' | 'R/B' | 'DEB' | 'UNK';
+        /**
+         * @description CelesTrak operational status code (celestrak.org/satcat/status.php); null when none is given
+         * @enum {string|null}
+         */
+        status: '+' | '-' | 'P' | 'B' | 'S' | 'X' | 'D' | '?' | null;
+        /** @description UTC calendar date, YYYY-MM-DD */
+        decayDate: string | null;
+      }[];
+    };
+    /** @description One launch site (spec MAP-05) */
+    SiteDetailInput: {
+      /** @enum {string} */
+      source: 'The Space Devs Launch Library 2, and CelesTrak SATCAT for catalogue counts';
+      /** @description When the site record was last updated (LL2 download or seed) */
+      fetchedAt: string;
+      /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+      satcatFetchedAt: string | null;
+      site: {
+        /** @description LL2 location id */
+        id: number;
+        name: string;
+        /** @description ISO 3166-1 alpha-3, as LL2 gives it */
+        countryCode: string | null;
+        latDeg: number;
+        lonDeg: number;
+        active: boolean;
+        /** @description CelesTrak SATCAT launch-site code, from the crosswalk */
+        satcatCode: string | null;
+        /**
+         * @description seed: not yet confirmed by an LL2 download
+         * @enum {string}
+         */
+        from: 'seed' | 'll2';
+        timezone: string | null;
+      };
+      /** @description From the current upcoming list, soonest first */
+      upcoming: {
+        id: string;
+        name: string;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        net: string;
+        /** @description LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none */
+        netPrecision: {
+          id: number;
+          abbrev: string;
+          name: string;
+        } | null;
+        /** @description LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success */
+        status: {
+          id: number;
+          abbrev: string;
+          name: string;
+        };
+        /** @description Kaksha's matched launch group, if any */
+        designator: string | null;
+      }[];
+      /** @description Flown launches Kaksha holds, newest first */
+      recent: {
+        id: string;
+        name: string;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        net: string;
+        /** @description LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none */
+        netPrecision: {
+          id: number;
+          abbrev: string;
+          name: string;
+        } | null;
+        /** @description LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success */
+        status: {
+          id: number;
+          abbrev: string;
+          name: string;
+        };
+        /** @description Kaksha's matched launch group, if any */
+        designator: string | null;
+      }[];
+      /** @description Every SATCAT object with this site code, shared by every LL2 location with the same code; null without a code */
+      catalogue: {
+        /** @description SATCAT launch groups with this site code */
+        launches: number;
+        objects: number;
+        onOrbit: number;
+        /** @description UTC calendar date, YYYY-MM-DD */
+        firstLaunch: string | null;
+        /** @description UTC calendar date, YYYY-MM-DD */
+        latestLaunch: string | null;
+      } | null;
+    };
+    /** @description One launch vehicle configuration (spec MAP-05) */
+    VehicleDetailInput: {
+      /** @enum {string} */
+      source: 'The Space Devs Launch Library 2';
+      /** @description Latest download of either launch list */
+      fetchedAt: string | null;
+      id: number;
+      name: string;
+      providers: string[];
+      /** @description NET of the earliest flown launch Kaksha holds for this vehicle */
+      heldSince: string | null;
+      /** @description Among the flown launches Kaksha holds (about the last 100 of all vehicles), not all time */
+      flown: {
+        total: number;
+        success: number;
+        failure: number;
+        partialFailure: number;
+      };
+      upcoming: {
+        id: string;
+        name: string;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        net: string;
+        /** @description LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none */
+        netPrecision: {
+          id: number;
+          abbrev: string;
+          name: string;
+        } | null;
+        /** @description LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success */
+        status: {
+          id: number;
+          abbrev: string;
+          name: string;
+        };
+        /** @description Kaksha's matched launch group, if any */
+        designator: string | null;
+      }[];
+      recent: {
+        id: string;
+        name: string;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        net: string;
+        /** @description LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none */
+        netPrecision: {
+          id: number;
+          abbrev: string;
+          name: string;
+        } | null;
+        /** @description LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success */
+        status: {
+          id: number;
+          abbrev: string;
+          name: string;
+        };
+        /** @description Kaksha's matched launch group, if any */
+        designator: string | null;
+      }[];
+    };
+    /** @description One SATCAT owner: a country or an organisation (spec MAP-05) */
+    OwnerDetailInput: {
+      /** @enum {string} */
+      source: 'CelesTrak SATCAT';
+      /** @description When Kaksha downloaded the SATCAT these values come from; null before the first download */
+      fetchedAt: string | null;
+      code: string;
+      /** @description Every object with this owner, decayed ones included */
+      total: number;
+      onOrbit: number;
+      active: number;
+      /** @description In orbit, most first */
+      byType: {
+        /** @enum {string} */
+        type: 'PAY' | 'R/B' | 'DEB' | 'UNK';
+        count: number;
+      }[];
+      /** @description UTC calendar date, YYYY-MM-DD */
+      firstLaunch: string | null;
+      /** @description UTC calendar date, YYYY-MM-DD */
+      latestLaunch: string | null;
+      /** @description Where this owner's objects were launched from, most first */
+      sites: {
+        code: string;
+        launchSiteId: number | null;
+        objects: number;
+      }[];
+    };
     /** @description GP mean elements for SGP4 (TEME of epoch) */
     ElementSet: {
       /** @description Satellite catalogue number */
@@ -1593,6 +2677,524 @@ export interface components {
           posKm: number[];
           velKmS: number[];
         }[];
+      }[];
+    };
+    /** @description Catalogue counts from CelesTrak SATCAT (spec MAP-01) */
+    CatalogueSummary: {
+      /** @enum {string} */
+      source: 'CelesTrak SATCAT';
+      /** @description When Kaksha downloaded the SATCAT these values come from; null before the first download */
+      fetchedAt: string | null;
+      /** @description Every object in the SATCAT, decayed ones included */
+      total: number;
+      /** @description Objects with no decay date */
+      onOrbit: number;
+      /** @description Objects with status +, P, B, S or X (CelesTrak: active does not require power or communications) */
+      active: number;
+      /** @description Every object by operational status, decayed ones included, most first */
+      byStatus: {
+        /**
+         * @description CelesTrak operational status code (celestrak.org/satcat/status.php); null when none is given
+         * @enum {string|null}
+         */
+        code: '+' | '-' | 'P' | 'B' | 'S' | 'X' | 'D' | '?' | null;
+        count: number;
+      }[];
+      /** @description Objects with no decay date, by object type, most first */
+      byType: {
+        /** @enum {string} */
+        type: 'PAY' | 'R/B' | 'DEB' | 'UNK';
+        count: number;
+      }[];
+      /** @description Active objects by SATCAT owner code (celestrak.org/satcat/sources.php), most first */
+      activeByOwner: {
+        owner: string;
+        count: number;
+      }[];
+    };
+    /** @description Status, type and owner of every object with no decay date, as parallel columns, joined with element sets in the browser (spec MAP-01, MAP-02) */
+    CatalogueObjects: {
+      /** @enum {string} */
+      source: 'CelesTrak SATCAT';
+      /** @description When Kaksha downloaded the SATCAT these values come from; null before the first download */
+      fetchedAt: string | null;
+      count: number;
+      noradIds: number[];
+      /** @description Status code per object, "" when none is given */
+      status: string[];
+      types: ('PAY' | 'R/B' | 'DEB' | 'UNK')[];
+      /** @description SATCAT owner code per object */
+      owners: string[];
+    };
+    /** @description A launch status change seen between two LL2 downloads; also the data of each SSE "status" event */
+    LaunchStatusChange: {
+      /** @description Change id; the SSE event id, ascending */
+      id: string;
+      launchId: string;
+      launchName: string;
+      from: {
+        id: number;
+        abbrev: string;
+      };
+      /** @description LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success */
+      to: {
+        id: number;
+        abbrev: string;
+        name: string;
+      };
+      /** @description When Kaksha's download saw the change, not when it happened */
+      detectedAt: string;
+      /** @description LL2's last_updated for the record with the new status */
+      ll2LastUpdated: string;
+    };
+    /** @description Upcoming launches from Launch Library 2 (spec MAP-03) */
+    Launches: {
+      /** @enum {string} */
+      source: 'The Space Devs Launch Library 2';
+      /** @description When Kaksha last downloaded the upcoming list; null before the first download */
+      fetchedAt: string | null;
+      /** @description The nearest orbital launches by NET, as LL2 listed them */
+      items: {
+        /** @description LL2 launch id (UUID) */
+        id: string;
+        name: string;
+        /** @description LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success */
+        status: {
+          id: number;
+          abbrev: string;
+          name: string;
+        };
+        /** @description No earlier than: the planned T-0, only as precise as netPrecision says */
+        net: string;
+        /** @description LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none */
+        netPrecision: {
+          id: number;
+          abbrev: string;
+          name: string;
+        } | null;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        windowStart: string | null;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        windowEnd: string | null;
+        provider: string | null;
+        rocket: string | null;
+        /** @description LL2 launcher configuration id; see /v1/vehicles/{id} */
+        vehicleId: number | null;
+        mission: string | null;
+        /** @description LL2 target orbit abbreviation, e.g. LEO, SSO, GTO */
+        orbit: string | null;
+        padName: string | null;
+        /** @description Geodetic latitude as LL2 gives it */
+        padLatDeg: number | null;
+        /** @description Longitude, east positive, as LL2 gives it */
+        padLonDeg: number | null;
+        /** @description LL2 location id; see /v1/launch-sites */
+        siteId: number | null;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        ll2LastUpdated: string;
+      }[];
+      /** @description Status changes seen in the last 24 hours, newest first */
+      recentChanges: components['schemas']['LaunchStatusChange'][];
+      /** @description Open /v1/launches/stream?after=<this> to receive only later changes */
+      lastChangeId: string | null;
+    };
+    /** @description Launch sites: seed file and LL2 locations (spec MAP-03) */
+    LaunchSites: {
+      /** @enum {string} */
+      source: "The Space Devs Launch Library 2, with Kaksha's SATCAT crosswalk";
+      /** @description When Kaksha last downloaded LL2 locations; null when only the seed is loaded */
+      fetchedAt: string | null;
+      items: {
+        /** @description LL2 location id */
+        id: number;
+        name: string;
+        /** @description ISO 3166-1 alpha-3, as LL2 gives it */
+        countryCode: string | null;
+        latDeg: number;
+        lonDeg: number;
+        active: boolean;
+        /** @description CelesTrak SATCAT launch-site code, from the crosswalk */
+        satcatCode: string | null;
+        /**
+         * @description seed: not yet confirmed by an LL2 download
+         * @enum {string}
+         */
+        from: 'seed' | 'll2';
+      }[];
+    };
+    /** @description Which SATCAT objects came from a launch (spec MAP-04) */
+    LaunchMatch: {
+      /**
+       * @description ambiguous: more than one SATCAT launch group fits; not_found: none does yet (not catalogued, or nothing reached orbit)
+       * @enum {string}
+       */
+      outcome: 'matched' | 'ambiguous' | 'not_found';
+      /** @description Matched SATCAT launch group, YYYY-NNN: every object whose designator starts with it */
+      designator: string | null;
+      /**
+       * @description A stated rule, not a probability; measured precision in docs/validation/launch-matching.md
+       * @enum {string|null}
+       */
+      confidence: 'high' | 'medium' | 'low' | null;
+      /** @enum {string|null} */
+      method: 'site-date' | 'site-date-order' | 'site-adjacent-day' | 'date-only' | null;
+      /** @description SATCAT launch groups the rule looked at */
+      candidates: number;
+      matcherVersion: string;
+      /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+      matchedAt: string;
+    };
+    /** @description Flown launches with their SATCAT matches (spec MAP-04) */
+    RecentLaunches: {
+      /** @enum {string} */
+      source: 'The Space Devs Launch Library 2';
+      /** @description When Kaksha last downloaded the flown list */
+      fetchedAt: string | null;
+      /** @description The SATCAT download matches were made against */
+      satcatFetchedAt: string | null;
+      /** @description Flown orbital launches Kaksha holds, newest first */
+      items: {
+        /** @description LL2 launch id (UUID) */
+        id: string;
+        name: string;
+        /** @description LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success */
+        status: {
+          id: number;
+          abbrev: string;
+          name: string;
+        };
+        /** @description No earlier than: the planned T-0, only as precise as netPrecision says */
+        net: string;
+        /** @description LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none */
+        netPrecision: {
+          id: number;
+          abbrev: string;
+          name: string;
+        } | null;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        windowStart: string | null;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        windowEnd: string | null;
+        provider: string | null;
+        rocket: string | null;
+        /** @description LL2 launcher configuration id; see /v1/vehicles/{id} */
+        vehicleId: number | null;
+        mission: string | null;
+        /** @description LL2 target orbit abbreviation, e.g. LEO, SSO, GTO */
+        orbit: string | null;
+        padName: string | null;
+        /** @description Geodetic latitude as LL2 gives it */
+        padLatDeg: number | null;
+        /** @description Longitude, east positive, as LL2 gives it */
+        padLonDeg: number | null;
+        /** @description LL2 location id; see /v1/launch-sites */
+        siteId: number | null;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        ll2LastUpdated: string;
+        /** @description LL2's own COSPAR launch designator, shown beside Kaksha's match; never an input to it */
+        ll2Designator: string | null;
+        /** @description Null until the matcher has run on this launch */
+        match: components['schemas']['LaunchMatch'] | null;
+        /** @description SATCAT objects in the matched launch group */
+        objects: number;
+      }[];
+    };
+    /** @description One catalogued object (spec MAP-05) */
+    SatcatObjectDetail: {
+      /** @enum {string} */
+      source: 'CelesTrak SATCAT';
+      /** @description When Kaksha downloaded the SATCAT these values come from; null before the first download */
+      fetchedAt: string | null;
+      /** @description Satellite catalogue number */
+      noradId: number;
+      name: string;
+      /** @description International designator, YYYY-NNNP */
+      objectId: string | null;
+      /** @enum {string} */
+      type: 'PAY' | 'R/B' | 'DEB' | 'UNK';
+      /**
+       * @description CelesTrak operational status code (celestrak.org/satcat/status.php); null when none is given
+       * @enum {string|null}
+       */
+      status: '+' | '-' | 'P' | 'B' | 'S' | 'X' | 'D' | '?' | null;
+      /** @description SATCAT owner code */
+      owner: string;
+      /** @description UTC calendar date, YYYY-MM-DD */
+      launchDate: string | null;
+      /** @description SATCAT launch-site code */
+      launchSite: string | null;
+      /** @description An LL2 location with that code, from the crosswalk */
+      launchSiteId: number | null;
+      /** @description UTC calendar date, YYYY-MM-DD */
+      decayDate: string | null;
+      periodMin: number | null;
+      inclinationDeg: number | null;
+      /** @description Altitude, as SATCAT gives it */
+      apogeeKm: number | null;
+      perigeeKm: number | null;
+      /** @description Radar cross-section; null when not public */
+      rcsM2: number | null;
+      orbitCenter: string | null;
+      /** @description The LL2 launch matched to this object's launch group, if any */
+      launch: {
+        id: string;
+        name: string;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        net: string;
+        /** @description LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none */
+        netPrecision: {
+          id: number;
+          abbrev: string;
+          name: string;
+        } | null;
+        /** @description LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success */
+        status: {
+          id: number;
+          abbrev: string;
+          name: string;
+        };
+        /** @description Kaksha's matched launch group, if any */
+        designator: string | null;
+        /**
+         * @description A stated rule, not a probability; measured precision in docs/validation/launch-matching.md
+         * @enum {string}
+         */
+        confidence: 'high' | 'medium' | 'low';
+      } | null;
+    };
+    /** @description One launch, with the objects matched to it (spec MAP-05) */
+    LaunchDetail: {
+      /** @enum {string} */
+      source: 'The Space Devs Launch Library 2';
+      /** @description When Kaksha last downloaded this launch record */
+      fetchedAt: string | null;
+      /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+      satcatFetchedAt: string | null;
+      launch: {
+        /** @description LL2 launch id (UUID) */
+        id: string;
+        name: string;
+        /** @description LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success */
+        status: {
+          id: number;
+          abbrev: string;
+          name: string;
+        };
+        /** @description No earlier than: the planned T-0, only as precise as netPrecision says */
+        net: string;
+        /** @description LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none */
+        netPrecision: {
+          id: number;
+          abbrev: string;
+          name: string;
+        } | null;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        windowStart: string | null;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        windowEnd: string | null;
+        provider: string | null;
+        rocket: string | null;
+        /** @description LL2 launcher configuration id; see /v1/vehicles/{id} */
+        vehicleId: number | null;
+        mission: string | null;
+        /** @description LL2 target orbit abbreviation, e.g. LEO, SSO, GTO */
+        orbit: string | null;
+        padName: string | null;
+        /** @description Geodetic latitude as LL2 gives it */
+        padLatDeg: number | null;
+        /** @description Longitude, east positive, as LL2 gives it */
+        padLonDeg: number | null;
+        /** @description LL2 location id; see /v1/launch-sites */
+        siteId: number | null;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        ll2LastUpdated: string;
+        /** @description LL2's own COSPAR launch designator, shown beside Kaksha's match; never an input to it */
+        ll2Designator: string | null;
+        siteName: string | null;
+      };
+      match: components['schemas']['LaunchMatch'] | null;
+      /** @description SATCAT objects in the matched group, by designator */
+      objects: {
+        /** @description Satellite catalogue number */
+        noradId: number;
+        name: string;
+        objectId: string | null;
+        /** @enum {string} */
+        type: 'PAY' | 'R/B' | 'DEB' | 'UNK';
+        /**
+         * @description CelesTrak operational status code (celestrak.org/satcat/status.php); null when none is given
+         * @enum {string|null}
+         */
+        status: '+' | '-' | 'P' | 'B' | 'S' | 'X' | 'D' | '?' | null;
+        /** @description UTC calendar date, YYYY-MM-DD */
+        decayDate: string | null;
+      }[];
+    };
+    /** @description One launch site (spec MAP-05) */
+    SiteDetail: {
+      /** @enum {string} */
+      source: 'The Space Devs Launch Library 2, and CelesTrak SATCAT for catalogue counts';
+      /** @description When the site record was last updated (LL2 download or seed) */
+      fetchedAt: string;
+      /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+      satcatFetchedAt: string | null;
+      site: {
+        /** @description LL2 location id */
+        id: number;
+        name: string;
+        /** @description ISO 3166-1 alpha-3, as LL2 gives it */
+        countryCode: string | null;
+        latDeg: number;
+        lonDeg: number;
+        active: boolean;
+        /** @description CelesTrak SATCAT launch-site code, from the crosswalk */
+        satcatCode: string | null;
+        /**
+         * @description seed: not yet confirmed by an LL2 download
+         * @enum {string}
+         */
+        from: 'seed' | 'll2';
+        timezone: string | null;
+      };
+      /** @description From the current upcoming list, soonest first */
+      upcoming: {
+        id: string;
+        name: string;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        net: string;
+        /** @description LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none */
+        netPrecision: {
+          id: number;
+          abbrev: string;
+          name: string;
+        } | null;
+        /** @description LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success */
+        status: {
+          id: number;
+          abbrev: string;
+          name: string;
+        };
+        /** @description Kaksha's matched launch group, if any */
+        designator: string | null;
+      }[];
+      /** @description Flown launches Kaksha holds, newest first */
+      recent: {
+        id: string;
+        name: string;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        net: string;
+        /** @description LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none */
+        netPrecision: {
+          id: number;
+          abbrev: string;
+          name: string;
+        } | null;
+        /** @description LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success */
+        status: {
+          id: number;
+          abbrev: string;
+          name: string;
+        };
+        /** @description Kaksha's matched launch group, if any */
+        designator: string | null;
+      }[];
+      /** @description Every SATCAT object with this site code, shared by every LL2 location with the same code; null without a code */
+      catalogue: {
+        /** @description SATCAT launch groups with this site code */
+        launches: number;
+        objects: number;
+        onOrbit: number;
+        /** @description UTC calendar date, YYYY-MM-DD */
+        firstLaunch: string | null;
+        /** @description UTC calendar date, YYYY-MM-DD */
+        latestLaunch: string | null;
+      } | null;
+    };
+    /** @description One launch vehicle configuration (spec MAP-05) */
+    VehicleDetail: {
+      /** @enum {string} */
+      source: 'The Space Devs Launch Library 2';
+      /** @description Latest download of either launch list */
+      fetchedAt: string | null;
+      id: number;
+      name: string;
+      providers: string[];
+      /** @description NET of the earliest flown launch Kaksha holds for this vehicle */
+      heldSince: string | null;
+      /** @description Among the flown launches Kaksha holds (about the last 100 of all vehicles), not all time */
+      flown: {
+        total: number;
+        success: number;
+        failure: number;
+        partialFailure: number;
+      };
+      upcoming: {
+        id: string;
+        name: string;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        net: string;
+        /** @description LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none */
+        netPrecision: {
+          id: number;
+          abbrev: string;
+          name: string;
+        } | null;
+        /** @description LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success */
+        status: {
+          id: number;
+          abbrev: string;
+          name: string;
+        };
+        /** @description Kaksha's matched launch group, if any */
+        designator: string | null;
+      }[];
+      recent: {
+        id: string;
+        name: string;
+        /** @description ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z */
+        net: string;
+        /** @description LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none */
+        netPrecision: {
+          id: number;
+          abbrev: string;
+          name: string;
+        } | null;
+        /** @description LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success */
+        status: {
+          id: number;
+          abbrev: string;
+          name: string;
+        };
+        /** @description Kaksha's matched launch group, if any */
+        designator: string | null;
+      }[];
+    };
+    /** @description One SATCAT owner: a country or an organisation (spec MAP-05) */
+    OwnerDetail: {
+      /** @enum {string} */
+      source: 'CelesTrak SATCAT';
+      /** @description When Kaksha downloaded the SATCAT these values come from; null before the first download */
+      fetchedAt: string | null;
+      code: string;
+      /** @description Every object with this owner, decayed ones included */
+      total: number;
+      onOrbit: number;
+      active: number;
+      /** @description In orbit, most first */
+      byType: {
+        /** @enum {string} */
+        type: 'PAY' | 'R/B' | 'DEB' | 'UNK';
+        count: number;
+      }[];
+      /** @description UTC calendar date, YYYY-MM-DD */
+      firstLaunch: string | null;
+      /** @description UTC calendar date, YYYY-MM-DD */
+      latestLaunch: string | null;
+      /** @description Where this owner's objects were launched from, most first */
+      sites: {
+        code: string;
+        launchSiteId: number | null;
+        objects: number;
       }[];
     };
   };

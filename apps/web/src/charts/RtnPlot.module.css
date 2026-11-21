@@ -1,10 +1,10 @@
-/* RTN scatter for conjunctions; tokens live in src/styles/tokens.css */
-.pair { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+/* Hallmark · component styles for RtnPlot; the stamp, critique and tokens live in src/styles/app.css */
+.pair { display: grid; gap: var(--space-xl); grid-template-columns: repeat(auto-fit, minmax(14rem, 20rem)); }
 .figure { margin: 0; min-width: 0; }
-.plot { width: 100%; max-width: 16rem; height: auto; }
-.frame { fill: var(--color-paper-3); stroke: var(--color-rule-2); stroke-width: 1; }
-.axis { stroke: var(--color-rule); stroke-width: 1; }
-.label { fill: var(--color-muted); font-size: 10px; font-family: var(--font-body); }
+.plot { width: 100%; max-width: 20rem; height: auto; }
+.frame { fill: var(--color-paper); stroke: var(--color-rule); stroke-width: 1; rx: 8px; }
+.axis { stroke: var(--color-rule); stroke-width: 1; stroke-dasharray: 2 3; }
+.label { fill: var(--color-muted); font-size: 10px; font-family: var(--font-body); font-weight: 500; }
 .primary { fill: var(--color-ink); }
-.point { fill: var(--color-cool); fill-opacity: 0.75; }
-.cdm { fill: var(--color-accent); stroke: var(--color-ink); stroke-width: 0.5; }
+.point { fill: var(--color-cool); fill-opacity: 0.8; }
+.cdm { fill: var(--color-warn); stroke: var(--color-ink); stroke-width: 0.5; }

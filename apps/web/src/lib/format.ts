@@ -54,3 +54,14 @@ export function km2(km: number): string {
 export function mm(km: number): string {
   return km === 0 ? `0${NBSP}mm` : `${(km * 1e6).toPrecision(2)}${NBSP}mm`;
 }
+
+/**
+ * A value only as precise as its error allows: a decimal place is shown only while the error is
+ * under half a unit in that place, and the text is marked ≈ when any place was dropped.
+ */
+export function withError(value: number, error: number, maxDigits: number): string {
+  let digits = maxDigits;
+  while (digits > 0 && 2 * error > 10 ** -digits) digits--;
+  const text = fixed(value, digits);
+  return 2 * error > 10 ** -maxDigits ? `≈${text}` : text;
+}

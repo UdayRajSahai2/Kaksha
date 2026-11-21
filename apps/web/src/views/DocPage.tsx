@@ -1,15 +1,22 @@
 /**
- * Known limits and Data sources in the app (spec LIM-01, LIM-02), rendered from the
- * repository's docs/known-limits.md and docs/data-sources.md at build time, so the two can
- * never disagree. Relative links point at the files on GitHub.
+ * Known limits, Data sources and Help in the app (spec LIM-01, LIM-02, WEB-14), rendered from
+ * the repository's docs/known-limits.md, docs/data-sources.md and docs/help.md at build time,
+ * so the app and the repository can never disagree. Links starting with / stay in the app;
+ * other relative links point at the files on GitHub.
  */
 import type { ReactNode } from 'react';
+import { Link } from 'react-router';
 import dataSources from '../../../../docs/data-sources.md?raw';
+import help from '../../../../docs/help.md?raw';
 import knownLimits from '../../../../docs/known-limits.md?raw';
 import { type Block, type Inline, type ListItem, parseMarkdown } from '../lib/markdown.ts';
 
 const REPO_DOCS = 'https://github.com/UdayRajSahai2/Kaksha/blob/main/docs/';
-const DOCS = { limits: knownLimits, sources: dataSources } as const;
+const DOCS = {
+  limits: { text: knownLimits, file: 'known-limits.md' },
+  sources: { text: dataSources, file: 'data-sources.md' },
+  help: { text: help, file: 'help.md' },
+} as const;
 
 function href(target: string): string {
   if (/^https?:\/\//.test(target)) return target;
@@ -27,6 +34,13 @@ function inline(nodes: readonly Inline[]): ReactNode[] {
       case 'code':
         return <code key={key}>{n.text}</code>;
       case 'link':
+        if (n.href.startsWith('/')) {
+          return (
+            <Link key={key} to={n.href}>
+              {inline(n.children)}
+            </Link>
+          );
+        }
         return (
           <a key={key} href={href(n.href)} target="_blank" rel="noopener noreferrer">
             {inline(n.children)}
@@ -101,21 +115,20 @@ function block(b: Block, i: number): ReactNode {
 }
 
 export function DocPage({ doc, title }: { readonly doc: keyof typeof DOCS; readonly title: string }) {
-  const blocks = parseMarkdown(DOCS[doc]);
+  const { text, file } = DOCS[doc];
+  const blocks = parseMarkdown(text);
   return (
     <main className="container main doc-page">
-      <h1 className="page-title">{title}</h1>
+      <header className="page-head">
+        <h1 className="page-title">{title}</h1>
+      </header>
       <article className="prose">{blocks.map(block)}</article>
       <footer className="footer">
         <div className="footer__inner">
           <p>
             The same text as{' '}
-            <a
-              href={href(doc === 'limits' ? 'known-limits.md' : 'data-sources.md')}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              docs/{doc === 'limits' ? 'known-limits.md' : 'data-sources.md'}
+            <a href={href(file)} target="_blank" rel="noopener noreferrer">
+              docs/{file}
             </a>{' '}
             in the repository, built into the app.
           </p>

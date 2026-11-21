@@ -7,6 +7,7 @@ import { latitude, longitude } from '../lib/format.ts';
 import type { TrackPoint } from '../lib/groundTrack.ts';
 import type { Mode } from '../lib/useMode.ts';
 import styles from './GroundTrackMap.module.css';
+import { HeadIcon } from './Icon.tsx';
 
 type Props = {
   readonly past: TrackPoint[][];
@@ -51,13 +52,13 @@ export function GroundTrackMap({ past, future, point, periodMin, mode }: Props) 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const colors = {
-      water: token('--color-paper-3'),
-      land: token('--color-rule'),
-      coast: token('--color-rule-2'),
-      grid: token('--color-rule'),
+      water: token('--color-globe-space'),
+      land: token('--color-globe-earth'),
+      coast: token('--color-globe-coast'),
+      grid: token('--color-globe-grid'),
       past: token('--color-muted'),
       future: token('--color-cool'),
-      halo: token('--color-paper-2'),
+      halo: token('--color-globe-space'),
     };
     const projection = geoEquirectangular().fitSize([width, height], sphere);
     const path = geoPath(projection, ctx);
@@ -117,7 +118,10 @@ export function GroundTrackMap({ past, future, point, periodMin, mode }: Props) 
   return (
     <section className="panel" aria-labelledby="map-title">
       <div className="panel__head">
-        <h2 id="map-title">Ground track</h2>
+        <h2 id="map-title">
+          <HeadIcon name="route" />
+          Ground track
+        </h2>
         <span className="panel__meta">
           {periodMin
             ? `Half an orbit back, one orbit ahead (period ${periodMin.toFixed(1)} min)`

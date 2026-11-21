@@ -8,17 +8,28 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import {
   ApiError,
+  CatalogueObjects,
+  CatalogueSummary,
   Conjunctions,
   DecayResponse,
   DerivedHistory,
   ElementHistory,
   Health,
   LatestElements,
+  LaunchDetail,
+  Launches,
+  LaunchSites,
+  LaunchStatusChange,
   OrbitEvents,
+  OwnerDetail,
+  RecentLaunches,
+  SatcatObjectDetail,
   SatelliteDetail,
   SatelliteSearchResult,
+  SiteDetail,
   SpacecraftList,
   SpaceWeather,
+  VehicleDetail,
 } from '@kaksha/shared';
 import { sql } from 'kysely';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
@@ -71,7 +82,7 @@ async function seed(rows: Seed[]) {
 }
 
 beforeEach(async () => {
-  await sql`TRUNCATE ingestion_runs, element_sets, element_set_rejects, tracked_objects, orbit_events, decay_estimates, space_weather, conjunctions, cdms, spacecraft_ephemerides RESTART IDENTITY CASCADE`.execute(
+  await sql`TRUNCATE ingestion_runs, element_sets, element_set_rejects, tracked_objects, orbit_events, decay_estimates, space_weather, conjunctions, cdms, spacecraft_ephemerides, satcat, launch_sites RESTART IDENTITY CASCADE`.execute(
     db,
   );
   const run = await db
@@ -565,6 +576,483 @@ describe('GET /v1/space-weather (ING-07)', () => {
     expect(body.kp.map((k) => k.kp)).toEqual([2.33, 1]);
     expect(body.f107.map((f) => f.fluxSfu)).toEqual([124]);
     expect((await app.inject('/v1/space-weather?days=61')).statusCode).toBe(400);
+  });
+});
+
+describe('catalogue from SATCAT (MAP-01, MAP-02)', () => {
+  async function seedSatcat() {
+    const run = await db
+      .insertInto('ingestion_runs')
+      .values({
+        source: 'celestrak',
+        request: 'SATCAT',
+        status: 'ok',
+        finished_at: new Date().toISOString(),
+        fetched_at: '2026-11-16T05:35:00Z',
+        inserted: 4,
+      })
+      .returning('id')
+      .executeTakeFirstOrThrow();
+    const row = (
+      norad_id: number,
+      object_type: 'PAY' | 'DEB',
+      ops_status_code: '+' | '-' | 'P' | 'D' | null,
+      owner: string,
+      decay_date: string | null,
+    ) => ({
+      norad_id,
+      object_name: `OBJECT ${norad_id}`,
+      object_type,
+      ops_status_code,
+      owner,
+      decay_date,
+      ingestion_run_id: run.id,
+    });
+    await db
+      .insertInto('satcat')
+      .values([
+        row(1, 'PAY', '+', 'US', null),
+        row(2, 'PAY', 'P', 'IND', null),
+        row(3, 'PAY', '+', 'US', null),
+        row(4, 'DEB', null, 'PRC', null),
+        row(5, 'PAY', 'D', 'CIS', '1990-01-01'),
+      ])
+      .execute();
+  }
+
+  it('counts by status, type and active owner, with source and download time', async () => {
+    await seedSatcat();
+    const app = await publicApp();
+    const body = CatalogueSummary.parse((await app.inject('/v1/catalogue/summary')).json());
+    expect(body).toMatchObject({
+      source: 'CelesTrak SATCAT',
+      fetchedAt: '2026-11-16T05:35:00Z',
+      total: 5,
+      onOrbit: 4,
+      active: 3,
+    });
+    expect(body.byStatus).toEqual(
+      expect.arrayContaining([
+        { code: '+', count: 2 },
+        { code: 'P', count: 1 },
+        { code: null, count: 1 },
+        { code: 'D', count: 1 },
+      ]),
+    );
+    expect(body.byType).toEqual([
+      { type: 'PAY', count: 3 },
+      { type: 'DEB', count: 1 },
+    ]);
+    expect(body.activeByOwner).toEqual([
+      { owner: 'US', count: 2 },
+      { owner: 'IND', count: 1 },
+    ]);
+  });
+
+  it('lists objects in orbit as parallel columns and answers 304 to a matching ETag', async () => {
+    await seedSatcat();
+    const app = await publicApp();
+    const first = await app.inject('/v1/catalogue/objects');
+    const body = CatalogueObjects.parse(first.json());
+    expect(body.noradIds).toEqual([1, 2, 3, 4]);
+    expect(body.status).toEqual(['+', 'P', '+', '']);
+    expect(body.owners).toEqual(['US', 'IND', 'US', 'PRC']);
+    const etag = String(first.headers.etag);
+    expect(
+      (await app.inject({ url: '/v1/catalogue/objects', headers: { 'if-none-match': etag } })).statusCode,
+    ).toBe(304);
+  });
+
+  it('says when no SATCAT has been downloaded yet', async () => {
+    const app = await publicApp();
+    const body = CatalogueSummary.parse((await app.inject('/v1/catalogue/summary')).json());
+    expect(body).toMatchObject({ fetchedAt: null, total: 0, byStatus: [] });
+  });
+});
+
+describe('launches from LL2 (MAP-03)', () => {
+  const LAUNCH = '00000000-0000-4000-8000-00000000000a';
+  async function ll2Run(request: string, fetchedAt: string) {
+    const run = await db
+      .insertInto('ingestion_runs')
+      .values({
+        source: 'll2',
+        request,
+        status: 'ok',
+        finished_at: fetchedAt,
+        fetched_at: fetchedAt,
+        inserted: 1,
+      })
+      .returning('id')
+      .executeTakeFirstOrThrow();
+    return run.id;
+  }
+  async function seedLaunch() {
+    const runId = await ll2Run('launches-upcoming', '2026-11-21T10:07:00Z');
+    await db
+      .insertInto('launches')
+      .values({
+        id: LAUNCH,
+        name: 'Test Rocket | Test Payload',
+        status_id: 1,
+        status_abbrev: 'Go',
+        status_name: 'Go for Launch',
+        net: '2026-11-22T10:30:00Z',
+        net_precision_id: 1,
+        net_precision_abbrev: 'MIN',
+        net_precision_name: 'Minute',
+        window_start: null,
+        window_end: null,
+        provider_name: 'Test Launch Co',
+        rocket_name: 'Test Rocket',
+        mission_name: 'Test Payload',
+        orbit_abbrev: 'LEO',
+        pad_name: 'LC-1',
+        pad_lat_deg: 28.5,
+        pad_lon_deg: -80.6,
+        ll2_location_id: 12,
+        ll2_last_updated: '2026-11-21T09:00:00Z',
+        first_seen_run_id: runId,
+        last_seen_run_id: runId,
+      })
+      .execute();
+    return runId;
+  }
+  const addChange = (runId: string, to: { id: number; abbrev: string; name: string }) =>
+    db
+      .insertInto('launch_status_changes')
+      .values({
+        launch_id: LAUNCH,
+        from_status_id: 1,
+        from_status_abbrev: 'Go',
+        to_status_id: to.id,
+        to_status_abbrev: to.abbrev,
+        to_status_name: to.name,
+        ll2_last_updated: '2026-11-22T10:40:00Z',
+        detected_at: new Date().toISOString(),
+        ingestion_run_id: runId,
+      })
+      .returning('id')
+      .executeTakeFirstOrThrow();
+
+  it('lists the latest run with source, download time and recent changes', async () => {
+    const runId = await seedLaunch();
+    await addChange(runId, { id: 6, abbrev: 'In Flight', name: 'Launch in Flight' });
+    const body = Launches.parse((await (await publicApp()).inject('/v1/launches')).json());
+    expect(body).toMatchObject({
+      source: 'The Space Devs Launch Library 2',
+      fetchedAt: '2026-11-21T10:07:00.000Z',
+      lastChangeId: '1',
+    });
+    expect(body.items[0]).toMatchObject({
+      net: '2026-11-22T10:30:00.000Z',
+      netPrecision: { abbrev: 'MIN' },
+      siteId: 12,
+    });
+    expect(body.recentChanges[0]).toMatchObject({
+      launchName: 'Test Rocket | Test Payload',
+      to: { abbrev: 'In Flight' },
+    });
+  });
+
+  it('says when nothing has been downloaded, and launch runs leave the element ETag alone', async () => {
+    const app = await publicApp();
+    const etag = (await app.inject('/v1/elements/latest')).headers.etag;
+    expect(Launches.parse((await app.inject('/v1/launches')).json())).toMatchObject({
+      fetchedAt: null,
+      items: [],
+      lastChangeId: null,
+    });
+    await seedLaunch();
+    expect((await app.inject('/v1/elements/latest')).headers.etag).toBe(etag);
+  });
+
+  it('lists launch sites with their SATCAT code and where each came from', async () => {
+    await db
+      .insertInto('launch_sites')
+      .values({
+        ll2_location_id: 12,
+        name: 'Cape',
+        country_code: 'USA',
+        lat_deg: 28.49,
+        lon_deg: -80.58,
+        active: true,
+        satcat_code: 'AFETR',
+        source: 'seed',
+      })
+      .execute();
+    const body = LaunchSites.parse((await (await publicApp()).inject('/v1/launch-sites')).json());
+    expect(body.fetchedAt).toBeNull();
+    expect(body.items).toEqual([
+      {
+        id: 12,
+        name: 'Cape',
+        countryCode: 'USA',
+        latDeg: 28.49,
+        lonDeg: -80.58,
+        active: true,
+        satcatCode: 'AFETR',
+        from: 'seed',
+      },
+    ]);
+  });
+
+  /** Reads SSE events from a live server until `count` status events arrived. */
+  async function readEvents(
+    url: string,
+    count: number,
+    headers: Record<string, string> = {},
+    onOpen?: () => Promise<unknown>,
+  ) {
+    const abort = new AbortController();
+    const response = await fetch(url, { headers, signal: abort.signal });
+    expect(response.headers.get('content-type')).toMatch(/^text\/event-stream/);
+    const reader = (response.body as ReadableStream<Uint8Array>).getReader();
+    const decoder = new TextDecoder();
+    let text = '';
+    const events: { id: string; data: LaunchStatusChange }[] = [];
+    await onOpen?.();
+    while (events.length < count) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      text += decoder.decode(value, { stream: true });
+      for (let end = text.indexOf('\n\n'); end >= 0; end = text.indexOf('\n\n')) {
+        const block = text.slice(0, end);
+        text = text.slice(end + 2);
+        const fields = Object.fromEntries(
+          block.split('\n').map((l) => [l.slice(0, l.indexOf(':')), l.slice(l.indexOf(':') + 2)]),
+        );
+        if (fields.event === 'status')
+          events.push({ id: fields.id ?? '', data: LaunchStatusChange.parse(JSON.parse(fields.data ?? '')) });
+      }
+    }
+    abort.abort();
+    return events;
+  }
+
+  it('streams a status change to an open page, and replays after Last-Event-ID', async () => {
+    const runId = await seedLaunch();
+    const early = await addChange(runId, { id: 6, abbrev: 'In Flight', name: 'Launch in Flight' });
+    const app = await buildApp({
+      db,
+      localFeatures: false,
+      logger: false,
+      launchStream: { pollMs: 50, heartbeatMs: 1000 },
+    });
+    const address = await app.listen({ host: '127.0.0.1', port: 0 });
+    try {
+      // Opened after the early change: only the change made while it is open arrives.
+      const live = await readEvents(`${address}/v1/launches/stream`, 1, {}, () =>
+        addChange(runId, { id: 3, abbrev: 'Success', name: 'Launch Successful' }),
+      );
+      expect(live.map((e) => e.data.to.abbrev)).toEqual(['Success']);
+      expect(live[0]?.id).toBe('2');
+      const replay = await readEvents(`${address}/v1/launches/stream?after=99`, 2, {
+        'Last-Event-ID': String(Number(early.id) - 1),
+      });
+      expect(replay.map((e) => e.id)).toEqual(['1', '2']);
+      const after = await readEvents(`${address}/v1/launches/stream?after=1`, 1);
+      expect(after.map((e) => e.id)).toEqual(['2']);
+    } finally {
+      await app.close();
+    }
+  });
+
+  it('rejects a malformed cursor with the shared error shape', async () => {
+    const res = await (await publicApp()).inject('/v1/launches/stream?after=abc');
+    expect(res.statusCode).toBe(400);
+    expect(ApiError.parse(res.json()).error.code).toBe('invalid-request');
+  });
+});
+
+describe('launch matches and detail panels (MAP-04, MAP-05)', () => {
+  const FLOWN = '00000000-0000-4000-8000-0000000000f1';
+  const FAILED = '00000000-0000-4000-8000-0000000000f2';
+  const NEXT = '00000000-0000-4000-8000-0000000000f3';
+
+  async function seedWorld() {
+    const run = (source: string, request: string, fetchedAt: string) =>
+      db
+        .insertInto('ingestion_runs')
+        .values({ source, request, status: 'ok', finished_at: fetchedAt, fetched_at: fetchedAt })
+        .returning('id')
+        .executeTakeFirstOrThrow()
+        .then((r) => r.id);
+    const satcatRun = await run('celestrak', 'SATCAT', '2026-11-16T05:35:00Z');
+    const previousRun = await run('ll2', 'launches-previous', '2026-11-21T06:17:00Z');
+    const upcomingRun = await run('ll2', 'launches-upcoming', '2026-11-21T10:07:00Z');
+    const object = (norad_id: number, object_id: string, object_type: 'PAY' | 'R/B', owner: string) => ({
+      norad_id,
+      object_name: `OBJECT ${object_id}`,
+      object_id,
+      object_type,
+      ops_status_code: object_type === 'PAY' ? ('+' as const) : null,
+      owner,
+      launch_date: '2026-11-02',
+      launch_site: 'RLLB',
+      ingestion_run_id: satcatRun,
+    });
+    await db
+      .insertInto('satcat')
+      .values([
+        object(90010, '2026-247AA', 'PAY', 'JPN'),
+        object(90002, '2026-247B', 'PAY', 'JPN'),
+        object(90001, '2026-247A', 'R/B', 'NZ'),
+      ])
+      .execute();
+    await db
+      .insertInto('launch_sites')
+      .values({
+        ll2_location_id: 10,
+        name: 'Rocket Lab Launch Complex 1',
+        country_code: 'NZL',
+        lat_deg: -39.26,
+        lon_deg: 177.86,
+        active: true,
+        satcat_code: 'RLLB',
+        source: 'll2',
+        timezone_name: 'Pacific/Auckland',
+        updated_at: '2026-11-21T04:13:00Z',
+      })
+      .execute();
+    const launch = (id: string, name: string, net: string, status: [number, string], seen: string) => ({
+      id,
+      name,
+      status_id: status[0],
+      status_abbrev: status[1],
+      status_name: status[1],
+      net,
+      provider_name: 'Rocket Lab',
+      rocket_name: 'Electron',
+      rocket_config_id: 26,
+      ll2_location_id: 10,
+      ll2_last_updated: net,
+      fetched_at: '2026-11-21T06:17:00Z',
+      first_seen_run_id: seen,
+      last_seen_run_id: seen,
+    });
+    await db
+      .insertInto('launches')
+      .values([
+        {
+          ...launch(FLOWN, 'Electron | Flew', '2026-11-02T16:41:00Z', [3, 'Success'], previousRun),
+          ll2_designator: '2026-247',
+        },
+        launch(FAILED, 'Electron | Lost', '2026-10-01T00:00:00Z', [4, 'Failure'], previousRun),
+        launch(NEXT, 'Electron | Next', '2030-01-01T00:00:00Z', [1, 'Go'], upcomingRun),
+      ])
+      .execute();
+    const match = (launch_id: string, designator: string | null) => ({
+      launch_id,
+      outcome: designator === null ? ('not_found' as const) : ('matched' as const),
+      launch_designator: designator,
+      confidence: designator === null ? null : ('high' as const),
+      method: designator === null ? null : ('site-date' as const),
+      candidates: designator === null ? 0 : 1,
+      matcher_version: 'launch-match-1',
+      satcat_run_id: satcatRun,
+    });
+    await db
+      .insertInto('launch_matches')
+      .values([match(FLOWN, '2026-247'), match(FAILED, null)])
+      .execute();
+  }
+
+  it('lists flown launches newest first with the match, its version and the object count', async () => {
+    await seedWorld();
+    const body = RecentLaunches.parse((await (await publicApp()).inject('/v1/launches/recent')).json());
+    expect(body).toMatchObject({
+      fetchedAt: '2026-11-21T06:17:00.000Z',
+      satcatFetchedAt: '2026-11-16T05:35:00Z',
+    });
+    expect(body.items.map((i) => [i.name, i.match?.outcome, i.match?.designator, i.objects])).toEqual([
+      ['Electron | Flew', 'matched', '2026-247', 3],
+      ['Electron | Lost', 'not_found', null, 0],
+    ]);
+    expect(body.items[0]).toMatchObject({
+      ll2Designator: '2026-247',
+      match: { confidence: 'high', method: 'site-date', matcherVersion: 'launch-match-1' },
+    });
+  });
+
+  it('gives a launch with its matched objects in designator order, ending with source and time', async () => {
+    await seedWorld();
+    const app = await publicApp();
+    const body = LaunchDetail.parse((await app.inject(`/v1/launches/${FLOWN}`)).json());
+    expect(body).toMatchObject({
+      source: 'The Space Devs Launch Library 2',
+      fetchedAt: '2026-11-21T06:17:00.000Z',
+      launch: { vehicleId: 26, siteName: 'Rocket Lab Launch Complex 1', ll2Designator: '2026-247' },
+      match: { designator: '2026-247' },
+    });
+    expect(body.objects.map((o) => o.objectId)).toEqual(['2026-247A', '2026-247B', '2026-247AA']);
+    expect((await app.inject('/v1/launches/00000000-0000-4000-8000-000000000000')).statusCode).toBe(404);
+    expect((await app.inject('/v1/launches/not-a-uuid')).statusCode).toBe(400);
+  });
+
+  it('gives a site with its launches and the SATCAT counts for its code', async () => {
+    await seedWorld();
+    const app = await publicApp();
+    const body = SiteDetail.parse((await app.inject('/v1/launch-sites/10')).json());
+    expect(body).toMatchObject({
+      fetchedAt: '2026-11-21T04:13:00.000Z',
+      site: { satcatCode: 'RLLB', timezone: 'Pacific/Auckland' },
+      catalogue: {
+        launches: 1,
+        objects: 3,
+        onOrbit: 3,
+        firstLaunch: '2026-11-02',
+        latestLaunch: '2026-11-02',
+      },
+    });
+    expect(body.upcoming.map((l) => l.name)).toEqual(['Electron | Next']);
+    expect(body.recent.map((l) => [l.name, l.designator])).toEqual([
+      ['Electron | Flew', '2026-247'],
+      ['Electron | Lost', null],
+    ]);
+    expect((await app.inject('/v1/launch-sites/99')).statusCode).toBe(404);
+  });
+
+  it('counts a vehicle’s outcomes only among the launches Kaksha holds, and says since when', async () => {
+    await seedWorld();
+    const body = VehicleDetail.parse((await (await publicApp()).inject('/v1/vehicles/26')).json());
+    expect(body).toMatchObject({
+      name: 'Electron',
+      providers: ['Rocket Lab'],
+      heldSince: '2026-10-01T00:00:00.000Z',
+      flown: { total: 2, success: 1, failure: 1, partialFailure: 0 },
+    });
+    expect(body.upcoming).toHaveLength(1);
+  });
+
+  it('gives a catalogued object with the launch matched to its group, and links its site', async () => {
+    await seedWorld();
+    const app = await publicApp();
+    const body = SatcatObjectDetail.parse((await app.inject('/v1/catalogue/objects/90002')).json());
+    expect(body).toMatchObject({
+      source: 'CelesTrak SATCAT',
+      fetchedAt: '2026-11-16T05:35:00Z',
+      objectId: '2026-247B',
+      launchDate: '2026-11-02',
+      launchSiteId: 10,
+      launch: { id: FLOWN, confidence: 'high', designator: '2026-247' },
+    });
+    expect((await app.inject('/v1/catalogue/objects/12345')).statusCode).toBe(404);
+  });
+
+  it('gives an owner its counts and launch sites, and 404 for an owner with no objects', async () => {
+    await seedWorld();
+    const app = await publicApp();
+    const body = OwnerDetail.parse((await app.inject('/v1/catalogue/owners/JPN')).json());
+    expect(body).toMatchObject({
+      total: 2,
+      onOrbit: 2,
+      active: 2,
+      byType: [{ type: 'PAY', count: 2 }],
+      sites: [{ code: 'RLLB', launchSiteId: 10, objects: 2 }],
+    });
+    expect((await app.inject('/v1/catalogue/owners/XX')).statusCode).toBe(404);
+    expect((await app.inject('/v1/catalogue/owners/us')).statusCode).toBe(400);
   });
 });
 

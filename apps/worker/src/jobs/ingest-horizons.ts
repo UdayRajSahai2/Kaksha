@@ -7,7 +7,14 @@
 import { type JulianDateTdb, utcMsFromTdbJulianDate } from '@kaksha/astro';
 import type { Db } from '../db/connection.ts';
 import type { Logger } from '../env.ts';
-import { fetchVectors, HORIZONS, HORIZONS_SPACECRAFT, parseVectors } from '../sources/horizons.ts';
+import {
+  fetchVectors,
+  HORIZONS,
+  HORIZONS_SPACECRAFT,
+  lastEphemerisDay,
+  type ParsedVectors,
+  parseVectors,
+} from '../sources/horizons.ts';
 import { type PoliteClient, SourceStopError } from '../sources/http.ts';
 
 const DAY_MS = 86_400_000;
@@ -36,8 +43,26 @@ export async function ingestHorizons(
       .returning('id')
       .executeTakeFirstOrThrow();
     try {
-      const response = await fetchVectors(client, craft.id, start, stop);
-      const parsed = parseVectors(response.body);
+      let response = await fetchVectors(client, craft.id, start, stop);
+      let parsed: ParsedVectors;
+      try {
+        parsed = parseVectors(response.body);
+      } catch (error) {
+        // A prediction that ends inside the window: ask once more, up to where it ends.
+        const end = error instanceof Error ? lastEphemerisDay(error.message) : null;
+        if (end === null || end <= start || end >= stop) throw error;
+        log.warn(
+          { runId, spacecraft: craft.name, end },
+          'Horizons prediction ends early; asking up to its end',
+        );
+        await db
+          .updateTable('ingestion_runs')
+          .set({ request: `vectors ${craft.id} ${start}..${end}` })
+          .where('id', '=', runId)
+          .execute();
+        response = await fetchVectors(client, craft.id, start, end);
+        parsed = parseVectors(response.body);
+      }
       if (!parsed.targetName.includes(craft.expect)) {
         throw new Error(`Horizons ID ${craft.id} is "${parsed.targetName}", expected ${craft.expect}`);
       }

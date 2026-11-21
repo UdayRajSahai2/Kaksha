@@ -66,7 +66,7 @@ export function CatalogueMap({ engine, classes, classMask, selectedIndex, track,
     ctx.fillRect(0, 0, width, height);
     ctx.beginPath();
     path(graticule);
-    ctx.strokeStyle = tokenCss('--color-rule');
+    ctx.strokeStyle = tokenCss('--color-globe-grid');
     ctx.lineWidth = 0.5;
     ctx.stroke();
     ctx.beginPath();

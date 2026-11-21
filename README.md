@@ -12,7 +12,7 @@ With [Docker](https://docs.docker.com/get-docker/) and nothing else:
 docker compose -f infra/compose.stack.yml -p kaksha-stack up --build
 ```
 
-Then open <http://127.0.0.1:8080>. The first start builds the images and seeds the database from CelesTrak and NOAA SWPC; allow a few minutes. Space-Track is not needed. With [pnpm](https://pnpm.io) installed, `pnpm stack` runs the same command. To run it on a server, see [`docs/deploy.md`](docs/deploy.md).
+Then open <http://127.0.0.1:8080>. The first start builds the images and seeds the database from CelesTrak, NOAA SWPC and Launch Library 2; allow a few minutes. Space-Track is not needed. With [pnpm](https://pnpm.io) installed, `pnpm stack` runs the same command. To run it on a server, see [`docs/deploy.md`](docs/deploy.md).
 
 ## Five-minute tour
 
@@ -24,7 +24,9 @@ Then open <http://127.0.0.1:8080>. The first start builds the images and seeds t
 | **Conjunctions** (`/conjunctions`) | What came close? | Miss distance, relative speed and RTN position at closest approach; no probability of collision without a covariance |
 | **Telemetry** (`/telemetry`) | Is the spacecraft healthy? | A synthetic satellite's CCSDS packets checked by limit, rate, z-score and combined rules; acknowledge alarms |
 | **Beyond Earth** (`/solar`) | Where are the planets and deep-space spacecraft now? | Sun, Moon, planets and 15 spacecraft from JPL Horizons on the same time slider, true or logarithmic scale, light time from Earth; predicted paths dashed |
+| **Space industry** (`/industry`) | How many objects are up there, and whose? | Catalogue counts by status, type and owner from CelesTrak SATCAT, each with its source, definition and download time; an equal-area density map that turns into points when you zoom in or filter; launch sites, and upcoming launches from Launch Library 2 with a countdown no finer than each NET's precision and status changes pushed live (SSE); flown launches matched to the catalogued objects they put in orbit, with a stated confidence; detail panels for each satellite, launch, site, vehicle and owner, each ending with its source and download time |
 | **Known limits** (`/limits`) | What do the models ignore? | Every approximation and its size, mirrored from [`docs/known-limits.md`](docs/known-limits.md) |
+| **Help** (`/help`) | What does this page or button do? | Every view, control, column and term explained, with where each number comes from; mirrored from [`docs/help.md`](docs/help.md) |
 | **Workbench** (`/workbench`) | Is the propagator right? | Paste a TLE or OMM, and re-run the 33 published SGP4 verification cases in the browser |
 
 Every number on screen traces to a source, an epoch and a model.
@@ -42,6 +44,8 @@ Every number on screen traces to a source, an epoch and a model.
 | Position vs element age | A year of the tracked objects' own history | 0.6 km median after 1 day below 500 km | [staleness](docs/validation/staleness.md) |
 | Sun, Moon, planets; ICRF to TEME | JPL DE421 through Skyfield | Within 1 arcmin; frame within 0.1 arcsec | [bodies-crosscheck](docs/validation/bodies-crosscheck.md) |
 | Conjunction screening | Public CDMs of a test day | 22 of 22 events found, TCA within 0.43 s | [conjunctions-cdm](docs/validation/conjunctions-cdm.md) |
+| Launch-to-object matching | LL2's own designators, 246 launches of 2026 | 236 of 236 matches agree; recall 99.2 % | [launch-matching](docs/validation/launch-matching.md) |
+| Deep-space spacecraft | JPL Horizons hourly states at each spacecraft's hardest point | 15 stored; daily interpolation under 4 km on smooth arcs, up to 605,000 km near Juno's perijove, shown with matching precision | [horizons-spacecraft](docs/validation/horizons-spacecraft.md) |
 | Telemetry alarms | Scheduled fault injection | Every fault raises its expected alarms, nothing else | [telemetry-faults](docs/validation/telemetry-faults.md) |
 
 Still open: the frame-time budget on a real GPU ([measurements](docs/validation/performance.md)).
@@ -62,7 +66,7 @@ Backend: PostgreSQL 18 locally, Docker for the telemetry database, and `.env` co
 
 ```bash
 pnpm db:migrate         # create or update the tables
-pnpm seed               # migrations, one CelesTrak and SWPC ingestion, analyses, screening
+pnpm seed               # migrations, one CelesTrak, SWPC and Launch Library 2 ingestion, analyses, screening
 pnpm telemetry:db       # TimescaleDB in Docker, then pnpm telemetry:migrate
 pnpm api                # the API on port 3000; pnpm dev proxies /v1 to it
 pnpm worker             # keep ingesting and analysing on a schedule
@@ -75,4 +79,4 @@ Read [`AGENTS.md`](AGENTS.md) first, then the role guide in [`docs/`](docs/READM
 
 ## Data sources
 
-CelesTrak and NOAA SWPC in the public demo; Space-Track for local-only features. Terms and attribution are in [`docs/data-sources.md`](docs/data-sources.md), also in the app at `/sources`.
+CelesTrak, NOAA SWPC and The Space Devs Launch Library 2 (thespacedevs.com) in the public demo; Space-Track for local-only features. Terms and attribution are in [`docs/data-sources.md`](docs/data-sources.md), also in the app at `/sources`.

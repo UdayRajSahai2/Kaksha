@@ -1,6 +1,6 @@
 # The whole of Kaksha in containers (spec OPS-03, OPS-04): one command for a stranger.
 #   pnpm stack     (or: docker compose -f infra/compose.stack.yml -p kaksha-stack up --build)
-# then open http://127.0.0.1:8080. The first start seeds from CelesTrak and NOAA SWPC (no
+# then open http://127.0.0.1:8080. The first start seeds from CelesTrak, NOAA SWPC and Launch Library 2 (no
 # Space-Track) and takes a few minutes. Defaults suit a laptop; set the variables below in the
 # environment for anything public (docs/deploy.md).
 name: kaksha-stack

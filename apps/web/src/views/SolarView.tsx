@@ -11,8 +11,10 @@ import {
   geocentricIcrfKm,
   type HeliocentricState,
   heliocentricState,
+  type InterpolationError,
   icrfToEcliptic,
   interpolateSamples,
+  interpolationError,
   km,
   lightTime,
   SOLAR_BODIES,
@@ -24,8 +26,9 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useSpacecraft } from '../app/api.ts';
+import { HeadIcon, Icon } from '../components/Icon.tsx';
 import { tokenRgb } from '../lib/cssColor.ts';
-import { fixed, utc } from '../lib/format.ts';
+import { fixed, utc, withError } from '../lib/format.ts';
 import { type Scale, toScene } from '../lib/solarScale.ts';
 import type { Mode } from '../lib/useMode.ts';
 import { type ScenePath, SolarScene } from '../solar/SolarScene.ts';
@@ -55,6 +58,8 @@ type Row = {
   readonly state: HeliocentricState;
   /** Spacecraft only: the view time is after Horizons was asked, so this is a prediction. */
   readonly predicted: boolean;
+  /** Spacecraft only: how far interpolation between daily states may be off at the view time. */
+  readonly error?: InterpolationError;
 };
 
 function bodyRows(tMs: number): Row[] {
@@ -119,6 +124,7 @@ export function SolarView({ mode }: { readonly mode: Mode }) {
           kind: 'spacecraft',
           state: fromSample(s),
           predicted: tMs > track.fetchedMs,
+          error: interpolationError(track.samples, tMs) ?? { posKm: 0, speedKmS: 0 },
         });
     }
     return [...bodyRows(tMs), ...craft];
@@ -210,7 +216,7 @@ export function SolarView({ mode }: { readonly mode: Mode }) {
     const paths: ScenePath[] = [
       ...orbits.map((points) => ({
         points: place(points),
-        color: tokenRgb('--color-rule-2'),
+        color: tokenRgb('--color-rule'),
         dashed: false,
       })),
       ...craftPaths.map((p) => ({
@@ -226,18 +232,26 @@ export function SolarView({ mode }: { readonly mode: Mode }) {
 
   return (
     <main className="container main solar-view">
-      <h1 className="page-title">Beyond Earth</h1>
-      <p className="notice">
-        The Sun, Moon and planets at the view time, from astronomy-engine (about one arcminute), and
-        deep-space spacecraft from JPL Horizons. Markers are not to scale with the bodies; on the logarithmic
-        scale distances from the centre are compressed, directions are kept. Spacecraft paths are dashed where
-        they are predictions.
-      </p>
+      <header className="page-head">
+        <h1 className="page-title">Beyond Earth</h1>
+        <p className="notice">
+          <Icon name="info" />
+          <span>
+            The Sun, Moon and planets at the view time, from astronomy-engine (about one arcminute), and
+            deep-space spacecraft from JPL Horizons. Markers are not to scale with the bodies; on the
+            logarithmic scale distances from the centre are compressed, directions are kept. Spacecraft paths
+            are dashed where they are predictions.
+          </span>
+        </p>
+      </header>
       <div className="globe-layout">
-        <section className="panel globe-layout__scene" aria-label="Solar system">
+        <section className="panel globe-layout__scene solar-stage" aria-label="Solar system">
           <div className="panel__head">
-            <h2>Centred on {origin}</h2>
-            <fieldset className="button-row" aria-label="Scale">
+            <h2>
+              <HeadIcon name="planet" />
+              Centred on {origin}
+            </h2>
+            <fieldset className="segmented" aria-label="Scale">
               {(['true', 'log'] as const).map((s) => (
                 <button
                   key={s}
@@ -266,7 +280,10 @@ export function SolarView({ mode }: { readonly mode: Mode }) {
         </section>
         <section className="panel globe-layout__side" aria-labelledby="bodies-title">
           <div className="panel__head">
-            <h2 id="bodies-title">Objects</h2>
+            <h2 id="bodies-title">
+              <HeadIcon name="table" />
+              Objects
+            </h2>
             <span className="panel__meta">{utc(tMs)}</span>
           </div>
           <div className="table-wrap">
@@ -293,12 +310,19 @@ export function SolarView({ mode }: { readonly mode: Mode }) {
                   const pos = eclipticKm(r.state);
                   const fromEarthKm = Math.hypot(...minus(pos, earthKm));
                   const v = r.state.velIcrfKmS;
+                  const errAu = (r.error?.posKm ?? 0) / AU_KM;
+                  const errSpeed = r.error?.speedKmS ?? 0;
+                  const why =
+                    r.error !== undefined && (errAu > 0 || errSpeed > 0)
+                      ? `Interpolating Horizons' daily states may be off here by up to about ${Math.round(r.error.posKm).toLocaleString('en')} km and ${errSpeed.toFixed(2)} km/s`
+                      : undefined;
+                  const lightSlow = (r.error?.posKm ?? 0) / 299_792.458 >= 0.5 ? '≈' : '';
                   return (
                     <tr key={r.name}>
                       <th scope="row">
                         <button
                           type="button"
-                          className="btn"
+                          className="btn btn--ghost btn--sm"
                           aria-pressed={origin === r.name}
                           onClick={() => setOrigin(r.name)}
                         >
@@ -306,15 +330,23 @@ export function SolarView({ mode }: { readonly mode: Mode }) {
                         </button>
                         {r.predicted ? <span className="panel__meta"> predicted</span> : null}
                       </th>
-                      <td className="num">
-                        {r.name === 'Earth' ? '—' : fixed(fromEarthKm / AU_KM, r.name === 'Moon' ? 5 : 3)}
+                      <td className="num" title={why}>
+                        {r.name === 'Earth'
+                          ? '—'
+                          : withError(fromEarthKm / AU_KM, errAu, r.name === 'Moon' ? 5 : 3)}
                       </td>
-                      <td className="num">
-                        {r.name === 'Earth' ? '—' : formatLightTime(lightTime(km(fromEarthKm)))}
+                      <td className="num" title={why}>
+                        {r.name === 'Earth'
+                          ? '—'
+                          : `${lightSlow}${formatLightTime(lightTime(km(fromEarthKm)))}`}
                       </td>
-                      <td className="num">{r.name === 'Sun' ? '—' : fixed(Math.hypot(...pos) / AU_KM, 3)}</td>
-                      <td className="num">
-                        {r.name === 'Sun' || r.name === 'Moon' ? '—' : fixed(Math.hypot(v.x, v.y, v.z), 2)}
+                      <td className="num" title={why}>
+                        {r.name === 'Sun' ? '—' : withError(Math.hypot(...pos) / AU_KM, errAu, 3)}
+                      </td>
+                      <td className="num" title={why}>
+                        {r.name === 'Sun' || r.name === 'Moon'
+                          ? '—'
+                          : withError(Math.hypot(v.x, v.y, v.z), errSpeed, 2)}
                       </td>
                     </tr>
                   );
@@ -324,7 +356,9 @@ export function SolarView({ mode }: { readonly mode: Mode }) {
           </div>
           <p className="panel__meta">
             Speeds are heliocentric. Light time is one way, from the Earth&rsquo;s centre. Pick an object to
-            centre the view on it.
+            centre the view on it. A spacecraft value marked &asymp; is rounded to what interpolating
+            Horizons&rsquo; daily states supports at this time (a planet orbiter, a flyby or a close pass of
+            the Sun); hover it for the size.
             {tracks.length === 0
               ? ' No spacecraft stored yet: the worker fetches them from JPL Horizons weekly (pnpm horizons; it needs KAKSHA_CONTACT).'
               : ''}

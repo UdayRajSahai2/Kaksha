@@ -196,6 +196,101 @@ export interface SpacecraftEphemeridesTable {
   ingestion_run_id: string;
 }
 
+/**
+ * Dates without a time of day (launch, decay), written as 'YYYY-MM-DD'. node-postgres reads a
+ * `date` as local midnight, which shifts the day east of UTC: select them with to_char instead.
+ */
+type CalendarDate = ColumnType<Date, string, string>;
+
+export interface SatcatTable {
+  norad_id: number;
+  object_name: string;
+  object_id: string | null;
+  object_type: 'PAY' | 'R/B' | 'DEB' | 'UNK';
+  ops_status_code: '+' | '-' | 'P' | 'B' | 'S' | 'X' | 'D' | '?' | null;
+  owner: string;
+  launch_date: CalendarDate | null;
+  launch_site: string | null;
+  decay_date: CalendarDate | null;
+  period_min: number | null;
+  inclination_deg: number | null;
+  apogee_km: number | null;
+  perigee_km: number | null;
+  rcs_m2: number | null;
+  data_status_code: string | null;
+  orbit_center: string | null;
+  orbit_type: string | null;
+  ingestion_run_id: string;
+}
+
+export interface LaunchSitesTable {
+  ll2_location_id: number;
+  name: string;
+  country_code: string | null;
+  lat_deg: number;
+  lon_deg: number;
+  timezone_name: string | null;
+  active: boolean;
+  satcat_code: string | null;
+  source: 'seed' | 'll2';
+  ingestion_run_id: string | null;
+  updated_at: DefaultTimestamp;
+}
+
+export interface LaunchesTable {
+  id: string;
+  name: string;
+  ll2_designator: string | null;
+  status_id: number;
+  status_abbrev: string;
+  status_name: string;
+  net: Timestamp;
+  net_precision_id: number | null;
+  net_precision_abbrev: string | null;
+  net_precision_name: string | null;
+  window_start: Timestamp | null;
+  window_end: Timestamp | null;
+  provider_name: string | null;
+  rocket_config_id: number | null;
+  rocket_name: string | null;
+  mission_name: string | null;
+  orbit_abbrev: string | null;
+  ll2_pad_id: number | null;
+  pad_name: string | null;
+  pad_lat_deg: number | null;
+  pad_lon_deg: number | null;
+  ll2_location_id: number | null;
+  ll2_last_updated: Timestamp;
+  fetched_at: Timestamp | null;
+  first_seen_run_id: string;
+  last_seen_run_id: string;
+}
+
+export interface LaunchStatusChangesTable {
+  id: Generated<string>;
+  launch_id: string;
+  from_status_id: number;
+  from_status_abbrev: string;
+  to_status_id: number;
+  to_status_abbrev: string;
+  to_status_name: string;
+  ll2_last_updated: Timestamp;
+  detected_at: Timestamp;
+  ingestion_run_id: string;
+}
+
+export interface LaunchMatchesTable {
+  launch_id: string;
+  outcome: 'matched' | 'ambiguous' | 'not_found';
+  launch_designator: string | null;
+  confidence: 'high' | 'medium' | 'low' | null;
+  method: 'site-date' | 'site-date-order' | 'site-adjacent-day' | 'date-only' | null;
+  candidates: number;
+  matcher_version: string;
+  satcat_run_id: string;
+  matched_at: DefaultTimestamp;
+}
+
 export interface Database {
   ingestion_runs: IngestionRunsTable;
   element_sets: ElementSetsTable;
@@ -209,6 +304,11 @@ export interface Database {
   conjunctions: ConjunctionsTable;
   cdms: CdmsTable;
   spacecraft_ephemerides: SpacecraftEphemeridesTable;
+  satcat: SatcatTable;
+  launch_sites: LaunchSitesTable;
+  launches: LaunchesTable;
+  launch_status_changes: LaunchStatusChangesTable;
+  launch_matches: LaunchMatchesTable;
 }
 
 /** The telemetry database (infra/telemetry-migrations, TimescaleDB), written by the API only. */

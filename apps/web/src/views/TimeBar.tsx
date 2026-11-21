@@ -2,7 +2,8 @@
  * Time control shared by every view (spec WEB-01, WEB-09). Keyboard: Space plays or pauses,
  * arrows step a minute (Shift: an hour), [ and ] change speed, N jumps to now and plays.
  */
-import { useEffect, useState } from 'react';
+import { type CSSProperties, useEffect, useState } from 'react';
+import { Icon } from '../components/Icon.tsx';
 import { utc } from '../lib/format.ts';
 import { RATES, simTimeMs, useKaksha } from '../state/store.ts';
 
@@ -57,27 +58,49 @@ export function TimeBar() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const offsetMin = Math.round((t - origin) / MINUTE_MS);
+  const minMin = -SLIDER_BACK_MS / MINUTE_MS;
+  const maxMin = SLIDER_AHEAD_MS / MINUTE_MS;
+  const offsetMin = Math.max(minMin, Math.min(maxMin, Math.round((t - origin) / MINUTE_MS)));
+  const progress = `${(((offsetMin - minMin) / (maxMin - minMin)) * 100).toFixed(2)}%`;
   return (
     <section className="timebar" aria-label="Time control">
       <div className="timebar__now">
-        <span className="measured" aria-live="off">
+        <span className="measured timebar__clock" aria-live="off">
           {utc(t)}
         </span>
-        <span className="panel__meta">{playing ? `playing at ${rate}×` : 'paused'}</span>
+        <span className="timebar__state" data-playing={playing}>
+          {playing ? `playing at ${rate}×` : 'paused'}
+        </span>
       </div>
-      <div className="button-row">
-        <button type="button" className="btn" onClick={() => stepTime(-HOUR_MS)} aria-label="Back one hour">
-          −1 h
+      <div className="timebar__controls">
+        <button
+          type="button"
+          className="btn btn--ghost"
+          onClick={() => stepTime(-HOUR_MS)}
+          aria-label="Back one hour"
+        >
+          <Icon name="back" />1 h
         </button>
-        <button type="button" className="btn" onClick={togglePlay} aria-pressed={playing}>
+        <button
+          type="button"
+          className="btn btn--primary timebar__play"
+          onClick={togglePlay}
+          aria-pressed={playing}
+        >
+          <Icon name={playing ? 'pause' : 'play'} />
           {playing ? 'Pause' : 'Play'}
         </button>
-        <button type="button" className="btn" onClick={() => stepTime(HOUR_MS)} aria-label="Forward one hour">
-          +1 h
+        <button
+          type="button"
+          className="btn btn--ghost"
+          onClick={() => stepTime(HOUR_MS)}
+          aria-label="Forward one hour"
+        >
+          1 h<Icon name="forward" />
         </button>
+        <span className="timebar__divider" aria-hidden="true" />
         <label className="timebar__rate">
-          <span className="panel__meta">Speed</span>
+          Speed
           <select
             className="input"
             value={rate}
@@ -91,23 +114,42 @@ export function TimeBar() {
           </select>
         </label>
         <button type="button" className="btn" onClick={goLive}>
+          <Icon name="now" />
           Now
         </button>
       </div>
-      <input
-        className="timebar__slider"
-        type="range"
-        min={-SLIDER_BACK_MS / MINUTE_MS}
-        max={SLIDER_AHEAD_MS / MINUTE_MS}
-        step={1}
-        value={Math.max(-SLIDER_BACK_MS / MINUTE_MS, Math.min(SLIDER_AHEAD_MS / MINUTE_MS, offsetMin))}
-        onChange={(e) => setTime(origin + Number(e.target.value) * MINUTE_MS)}
-        aria-label="Simulation time, minutes from when the page opened"
-        aria-valuetext={utc(t)}
-      />
-      <p className="timebar__keys panel__meta">
-        Keys: Space play or pause · ← → one minute (Shift: one hour) · [ ] speed · N now
-      </p>
+      <div className="timebar__scrub">
+        <input
+          className="timebar__slider"
+          type="range"
+          min={minMin}
+          max={maxMin}
+          step={1}
+          value={offsetMin}
+          style={{ '--progress': progress } as CSSProperties}
+          onChange={(e) => setTime(origin + Number(e.target.value) * MINUTE_MS)}
+          aria-label="Simulation time, minutes from when the page opened"
+          aria-valuetext={utc(t)}
+        />
+        <div className="timebar__range" aria-hidden="true">
+          <span>3 days back</span>
+          <span>7 days ahead</span>
+        </div>
+      </div>
+      <ul className="timebar__keys" aria-label="Keyboard shortcuts">
+        <li>
+          <kbd>Space</kbd> play or pause
+        </li>
+        <li>
+          <kbd>←</kbd> <kbd>→</kbd> one minute, with <kbd>Shift</kbd> one hour
+        </li>
+        <li>
+          <kbd>[</kbd> <kbd>]</kbd> slower or faster
+        </li>
+        <li>
+          <kbd>N</kbd> now
+        </li>
+      </ul>
     </section>
   );
 }

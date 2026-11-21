@@ -31,6 +31,8 @@ export type GlobeColors = {
   readonly space: Rgb;
   readonly earth: Rgb;
   readonly coast: Rgb;
+  /** The 30° latitude and longitude graticule. */
+  readonly grid: Rgb;
   readonly selected: Rgb;
   /** One per orbit class, in ORBIT_CLASSES order. */
   readonly classes: readonly Rgb[];
@@ -48,14 +50,18 @@ const POINTS_VERTEX = /* glsl */ `
   }
 `;
 
+// While an object is selected the rest of the catalogue is dimmed, so the selection's ring and
+// orbit line read against the dense LEO shell; the class colours keep their hue.
 const POINTS_FRAGMENT = /* glsl */ `
+  uniform float dim;
   varying vec3 vColor;
   void main() {
     vec2 c = gl_PointCoord - 0.5;
     if (dot(c, c) > 0.25) discard;
-    gl_FragColor = vec4(vColor, 1.0);
+    gl_FragColor = vec4(vColor * dim, 1.0);
   }
 `;
+const DIMMED = 0.38;
 
 // The selection marker is a ring, so selection is not shown by colour alone (spec WEB-09).
 const RING_FRAGMENT = /* glsl */ `
@@ -66,6 +72,51 @@ const RING_FRAGMENT = /* glsl */ `
     gl_FragColor = vec4(ringColor, 1.0);
   }
 `;
+
+// The Earth is shaded by the angle to the viewer only, darker toward the limb, so it reads as
+// a sphere without implying a sunlit side the scene does not compute.
+const EARTH_VERTEX = /* glsl */ `
+  varying float vFacing;
+  void main() {
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vFacing = max(dot(normalize(normalMatrix * normal), normalize(-mv.xyz)), 0.0);
+    gl_Position = projectionMatrix * mv;
+  }
+`;
+const EARTH_FRAGMENT = /* glsl */ `
+  uniform vec3 earthColor;
+  varying float vFacing;
+  void main() {
+    gl_FragColor = vec4(earthColor * mix(0.55, 1.0, pow(vFacing, 0.6)), 1.0);
+  }
+`;
+
+const GRATICULE_STEP_DEG = 30;
+const GRATICULE_SEGMENTS = 120;
+
+/** Parallels and meridians every 30°, as line-segment pairs on a unit sphere (scene axes). */
+function graticule(): Float32Array {
+  const out: number[] = [];
+  const push = (latDeg: number, lonDeg: number) => {
+    const lat = (latDeg * Math.PI) / 180;
+    const lon = (lonDeg * Math.PI) / 180;
+    // ECEF unit vector, then to scene axes (x, z, -y).
+    out.push(Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon));
+  };
+  for (let lat = -90 + GRATICULE_STEP_DEG; lat < 90; lat += GRATICULE_STEP_DEG) {
+    for (let i = 0; i < GRATICULE_SEGMENTS; i++) {
+      push(lat, (i / GRATICULE_SEGMENTS) * 360);
+      push(lat, ((i + 1) / GRATICULE_SEGMENTS) * 360);
+    }
+  }
+  for (let lon = 0; lon < 360; lon += GRATICULE_STEP_DEG) {
+    for (let i = 0; i < GRATICULE_SEGMENTS / 2; i++) {
+      push(-90 + (i / (GRATICULE_SEGMENTS / 2)) * 180, lon);
+      push(-90 + ((i + 1) / (GRATICULE_SEGMENTS / 2)) * 180, lon);
+    }
+  }
+  return new Float32Array(out);
+}
 
 /** ECEF km to scene units, written at `offset`. */
 function toScene(x: number, y: number, z: number, out: Float32Array, offset: number): void {
@@ -79,8 +130,13 @@ export class GlobeScene {
   private readonly scene = new THREE.Scene();
   private readonly camera: THREE.PerspectiveCamera;
   private readonly controls: OrbitControls;
-  private readonly earthMaterial = new THREE.MeshBasicMaterial();
+  private readonly earthMaterial = new THREE.ShaderMaterial({
+    vertexShader: EARTH_VERTEX,
+    fragmentShader: EARTH_FRAGMENT,
+    uniforms: { earthColor: { value: new THREE.Vector3() } },
+  });
   private readonly coastMaterial = new THREE.LineBasicMaterial();
+  private readonly gridMaterial = new THREE.LineBasicMaterial();
   private readonly pointsMaterial: THREE.ShaderMaterial;
   private readonly ringMaterial: THREE.ShaderMaterial;
   private readonly orbitMaterial = new THREE.LineBasicMaterial();
@@ -108,7 +164,11 @@ export class GlobeScene {
     this.camera = new THREE.PerspectiveCamera(40, 1, 0.1, 2000);
     this.camera.position.set(0, 12, 32);
     this.controls = new OrbitControls(this.camera, canvas);
-    this.controls.enableDamping = false;
+    // Damped camera motion eases a drag to a stop; off when the visitor asks for less motion.
+    this.controls.enableDamping = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.controls.dampingFactor = 0.09;
+    this.controls.rotateSpeed = 0.7;
+    this.controls.zoomSpeed = 0.8;
     this.controls.minDistance = EARTH_RADIUS_UNITS * 1.3;
     this.controls.maxDistance = 400;
     this.controls.addEventListener('change', () => {
@@ -119,6 +179,17 @@ export class GlobeScene {
     const earth = new THREE.Mesh(new THREE.SphereGeometry(EARTH_RADIUS_UNITS, 96, 64), this.earthMaterial);
     earth.scale.set(1, 1 - WGS84_F, 1);
     this.scene.add(earth);
+
+    // Just above the surface, so the graticule is not z-fought by the Earth mesh.
+    const gridGeometry = new THREE.BufferGeometry();
+    gridGeometry.setAttribute('position', new THREE.BufferAttribute(graticule(), 3));
+    const grid = new THREE.LineSegments(gridGeometry, this.gridMaterial);
+    grid.scale.set(
+      EARTH_RADIUS_UNITS * 1.001,
+      EARTH_RADIUS_UNITS * 1.001 * (1 - WGS84_F),
+      EARTH_RADIUS_UNITS * 1.001,
+    );
+    this.scene.add(grid);
 
     const coast = new Float32Array(coastlineEcefKm.length);
     for (let i = 0; i < coast.length; i += 3) {
@@ -137,7 +208,10 @@ export class GlobeScene {
     this.pointsMaterial = new THREE.ShaderMaterial({
       vertexShader: POINTS_VERTEX,
       fragmentShader: POINTS_FRAGMENT,
-      uniforms: { pointSize: { value: POINT_SIZE_PX * this.renderer.getPixelRatio() } },
+      uniforms: {
+        pointSize: { value: POINT_SIZE_PX * this.renderer.getPixelRatio() },
+        dim: { value: 1 },
+      },
     });
     this.ringMaterial = new THREE.ShaderMaterial({
       vertexShader: POINTS_VERTEX,
@@ -169,8 +243,10 @@ export class GlobeScene {
   setColors(colors: GlobeColors): void {
     const srgb = (c: Rgb) => new THREE.Color().setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace);
     this.scene.background = srgb(colors.space);
-    this.earthMaterial.color = srgb(colors.earth);
+    const earthColor = this.earthMaterial.uniforms.earthColor;
+    if (earthColor) (earthColor.value as THREE.Vector3).set(...colors.earth);
     this.coastMaterial.color = srgb(colors.coast);
+    this.gridMaterial.color = srgb(colors.grid);
     this.orbitMaterial.color = srgb(colors.selected);
     this.haloMaterial.color = srgb(colors.selected);
     // Custom shaders write their colour straight out, so these stay sRGB.
@@ -229,6 +305,8 @@ export class GlobeScene {
 
   setSelected(index: number | null): void {
     this.selected = index;
+    const dim = this.pointsMaterial.uniforms.dim;
+    if (dim) dim.value = index === null ? 1 : DIMMED;
     this.dirty = true;
   }
 
@@ -296,6 +374,8 @@ export class GlobeScene {
 
   /** Renders if anything changed since the last frame; returns whether it rendered. */
   renderIfDirty(): boolean {
+    // With damping, the controls keep moving for a moment after a drag and mark the scene dirty.
+    this.controls.update();
     if (!this.dirty) return false;
     this.renderer.render(this.scene, this.camera);
     this.dirty = false;

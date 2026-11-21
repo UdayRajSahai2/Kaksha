@@ -2,24 +2,26 @@
 .figures {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1px;
   margin: 0;
-  border-bottom: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-rule-2);
+  border-bottom: var(--rule-hair) solid var(--color-rule-2);
 }
 .figure {
   display: grid;
   align-content: start;
-  gap: var(--space-2xs);
-  padding: var(--space-md);
-  border-left: var(--rule-hair) solid var(--color-rule);
-  margin-left: -1px;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-lg);
   min-width: 0;
+  background: var(--color-paper-2);
 }
-.figure dt { font-size: var(--text-sm); color: var(--color-muted); white-space: nowrap; }
+.figure dt { font-size: var(--text-xs); color: var(--color-muted); white-space: nowrap; }
 .value {
   margin: 0;
   font-family: var(--font-outlier);
   font-size: var(--text-xl);
   font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: -0.02em;
   color: var(--color-ink);
   overflow-wrap: anywhere;
 }

@@ -4,6 +4,7 @@
  */
 import type { DecayResponse, SpaceWeather } from '@kaksha/shared';
 import { useDecay, useSpaceWeather } from '../app/api.ts';
+import { HeadIcon } from '../components/Icon.tsx';
 import { fixed, utc, withUnit } from '../lib/format.ts';
 
 const DAY_MS = 86_400_000;
@@ -117,12 +118,18 @@ export function DecayPanel({ noradId }: { readonly noradId: number }) {
   return (
     <section className="panel" aria-labelledby="decay-title">
       <div className="panel__head">
-        <h2 id="decay-title">Orbital decay</h2>
+        <h2 id="decay-title">
+          <HeadIcon name="decay" />
+          Orbital decay
+        </h2>
         <span className="panel__meta">Model {decay.data?.modelVersion ?? '—'}</span>
       </div>
       <div className="panel__body">
         {decay.isPending ? (
-          <p className="panel__meta">Loading estimate…</p>
+          <span className="loading-line" role="status">
+            <span className="spinner" aria-hidden="true" />
+            Loading estimate…
+          </span>
         ) : decay.isError ? (
           <p className="field__error">{decay.error.message}</p>
         ) : (

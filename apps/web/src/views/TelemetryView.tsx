@@ -9,6 +9,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { acknowledgeAlarm, useAlarms, useTelemetrySeries } from '../app/api.ts';
 import { TrendChart } from '../charts/TrendChart.tsx';
+import { HeadIcon, Icon } from '../components/Icon.tsx';
 import { fixed, utc } from '../lib/format.ts';
 import { withGaps } from '../lib/series.ts';
 import type { Mode } from '../lib/useMode.ts';
@@ -104,16 +105,29 @@ export function TelemetryView({ mode }: { readonly mode: Mode }) {
 
   return (
     <main className="container main telemetry-view">
-      <h1 className="page-title">Telemetry: {SPACECRAFT}</h1>
-      <p className="notice">
-        <strong>Synthetic spacecraft.</strong> {KAKSHA_SIM_1.description} Its power follows Kaksha&rsquo;s own
-        eclipse model; faults are injected on a schedule to exercise the alarms.
-      </p>
+      <header className="page-head">
+        <h1 className="page-title">Telemetry: {SPACECRAFT}</h1>
+        <p className="notice">
+          <Icon name="info" />
+          <span>
+            <strong>Synthetic spacecraft.</strong> {KAKSHA_SIM_1.description} Its power follows Kaksha&rsquo;s
+            own eclipse model; faults are injected on a schedule to exercise the alarms.
+          </span>
+        </p>
+      </header>
 
       <section className="panel" aria-labelledby="now-title">
         <div className="panel__head">
-          <h2 id="now-title">Now</h2>
-          <span className="panel__meta" role="status">
+          <h2 id="now-title">
+            <HeadIcon name="telemetry" />
+            Now
+          </h2>
+          <span
+            className="live"
+            role="status"
+            data-state={frame === null ? (connected ? 'waiting' : 'off') : stale ? 'stale' : 'live'}
+          >
+            <span className="live__dot" aria-hidden="true" />
             {frame === null
               ? connected
                 ? 'Connected; waiting for telemetry (is pnpm sim running?)'
@@ -151,8 +165,11 @@ export function TelemetryView({ mode }: { readonly mode: Mode }) {
 
       <section className="panel" aria-labelledby="trend-title">
         <div className="panel__head">
-          <h2 id="trend-title">{selected?.description ?? channel}</h2>
-          <fieldset className="button-row" aria-label="Time window">
+          <h2 id="trend-title">
+            <HeadIcon name="trend" />
+            {selected?.description ?? channel}
+          </h2>
+          <fieldset className="segmented" aria-label="Time window">
             {WINDOWS_MIN.map((m) => (
               <button
                 key={m}
@@ -168,9 +185,14 @@ export function TelemetryView({ mode }: { readonly mode: Mode }) {
         </div>
         <div className="panel__body">
           {series.isError ? (
-            <p className="field__error">{series.error.message}</p>
+            <div className="state" role="alert">
+              <p className="state__title">The trend could not be loaded</p>
+              <p className="field__error">{series.error.message}</p>
+            </div>
           ) : (series.data?.points.length ?? 0) < 2 ? (
-            <p className="panel__meta">Not enough data in this window yet.</p>
+            <div className="state">
+              <p className="state__title">Not enough data in this window yet.</p>
+            </div>
           ) : (
             <>
               <TrendChart
@@ -196,11 +218,17 @@ export function TelemetryView({ mode }: { readonly mode: Mode }) {
 
       <section className="panel" aria-labelledby="alarms-title">
         <div className="panel__head">
-          <h2 id="alarms-title">Alarms</h2>
+          <h2 id="alarms-title">
+            <HeadIcon name="alarm" />
+            Alarms
+          </h2>
           <span className="panel__meta">Newest first, last 50</span>
         </div>
         {(alarms.data?.items.length ?? 0) === 0 ? (
           <div className="state">
+            <span className="state__icon" aria-hidden="true">
+              <Icon name="check" size={22} />
+            </span>
             <p className="state__title">No alarms</p>
             <p>Rules: static limits, rate of change, rolling z-score, sequence gaps and one combined rule.</p>
           </div>
@@ -229,7 +257,7 @@ export function TelemetryView({ mode }: { readonly mode: Mode }) {
                       </span>
                     </td>
                     <td>
-                      {a.channel} / {a.rule}
+                      <span className="measured">{a.channel}</span> / {a.rule}
                     </td>
                     <td>{a.message}</td>
                     <td className="measured">
@@ -239,7 +267,7 @@ export function TelemetryView({ mode }: { readonly mode: Mode }) {
                       {a.ackedAt === null ? (
                         <button
                           type="button"
-                          className="btn"
+                          className="btn btn--sm"
                           disabled={ack.isPending}
                           onClick={() => ack.mutate(a.id)}
                         >

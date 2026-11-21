@@ -3,8 +3,17 @@
  * apps/worker). Every query takes the sources it may read, so Space-Track rows cannot leak
  * into a public instance through a forgotten filter.
  */
-import type { Database, ElementSet } from '@kaksha/shared';
+
+import {
+  type Database,
+  type ElementSet,
+  type Launch,
+  type LaunchesTable,
+  type LaunchStatusChange,
+  LL2_RUNS,
+} from '@kaksha/shared';
 import { sameElementSet } from '@kaksha/shared/sql';
+import type { Selectable } from 'kysely';
 import { Kysely, PostgresDialect, sql } from 'kysely';
 import pg from 'pg';
 
@@ -97,11 +106,101 @@ export async function latestElements(db: Db, sources: readonly Source[]): Promis
 }
 
 /** Changes whenever an ingestion run adds rows; used as the bulk endpoint's ETag. */
+const ACTIVE_CODES = ['+', 'P', 'B', 'S', 'X'] as const;
+
+/** When the SATCAT in the table was downloaded: the newest successful SATCAT run. */
+export async function satcatFetchedAt(db: Db): Promise<string | null> {
+  const row = await db
+    .selectFrom('ingestion_runs')
+    .select(sql<string>`to_char(fetched_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"')`.as('at'))
+    .where('source', '=', 'celestrak')
+    .where('request', '=', 'SATCAT')
+    .where('status', '=', 'ok')
+    .orderBy('id', 'desc')
+    .limit(1)
+    .executeTakeFirst();
+  return row?.at ?? null;
+}
+
+/** Catalogue counts (spec MAP-01). SATCAT is CelesTrak data, served on public instances too. */
+export async function catalogueSummary(db: Db) {
+  const [fetchedAt, byStatus, byType, byOwner, totals] = await Promise.all([
+    satcatFetchedAt(db),
+    db
+      .selectFrom('satcat')
+      .select(['ops_status_code as code', (eb) => eb.fn.countAll<string>().as('n')])
+      .groupBy('ops_status_code')
+      .orderBy('n', 'desc')
+      .execute(),
+    db
+      .selectFrom('satcat')
+      .select(['object_type as type', (eb) => eb.fn.countAll<string>().as('n')])
+      .where('decay_date', 'is', null)
+      .groupBy('object_type')
+      .orderBy('n', 'desc')
+      .execute(),
+    db
+      .selectFrom('satcat')
+      .select(['owner', (eb) => eb.fn.countAll<string>().as('n')])
+      .where('ops_status_code', 'in', ACTIVE_CODES)
+      .groupBy('owner')
+      .orderBy('n', 'desc')
+      .orderBy('owner')
+      .execute(),
+    db
+      .selectFrom('satcat')
+      .select([
+        (eb) => eb.fn.countAll<string>().as('total'),
+        sql<string>`count(*) FILTER (WHERE decay_date IS NULL)`.as('on_orbit'),
+        sql<string>`count(*) FILTER (WHERE ops_status_code IN ('+', 'P', 'B', 'S', 'X'))`.as('active'),
+      ])
+      .executeTakeFirstOrThrow(),
+  ]);
+  return {
+    source: 'CelesTrak SATCAT' as const,
+    fetchedAt,
+    total: Number(totals.total),
+    onOrbit: Number(totals.on_orbit),
+    active: Number(totals.active),
+    byStatus: byStatus.map((r) => ({ code: r.code, count: Number(r.n) })),
+    byType: byType.map((r) => ({ type: r.type, count: Number(r.n) })),
+    activeByOwner: byOwner.map((r) => ({ owner: r.owner, count: Number(r.n) })),
+  };
+}
+
+/** Status, type and owner of every object with no decay date, as parallel columns (MAP-02). */
+export async function catalogueObjects(db: Db) {
+  const [fetchedAt, rows] = await Promise.all([
+    satcatFetchedAt(db),
+    db
+      .selectFrom('satcat')
+      .select(['norad_id', 'ops_status_code', 'object_type', 'owner'])
+      .where('decay_date', 'is', null)
+      .orderBy('norad_id')
+      .execute(),
+  ]);
+  return {
+    source: 'CelesTrak SATCAT' as const,
+    fetchedAt,
+    count: rows.length,
+    noradIds: rows.map((r) => r.norad_id),
+    status: rows.map((r) => r.ops_status_code ?? ''),
+    types: rows.map((r) => r.object_type),
+    owners: rows.map((r) => r.owner),
+  };
+}
+
+/**
+ * Bumps when an ingestion stored something. LL2 runs (every 10 minutes) are left out: launches
+ * have their own freshness, and counting them would invalidate the element-set and catalogue
+ * ETags six times an hour.
+ */
 export async function dataVersion(db: Db): Promise<string> {
   const row = await db
     .selectFrom('ingestion_runs')
     .select((eb) => eb.fn.max('id').as('id'))
     .where('status', '=', 'ok')
+    .where('source', '!=', LL2_RUNS.source)
     .where('inserted', '>', 0)
     .executeTakeFirst();
   return String(row?.id ?? 0);
@@ -523,4 +622,155 @@ export async function spacecraftStates(db: Db, fromMs: number, toMs: number): Pr
     items.set(r.spacecraft_id, item);
   }
   return [...items.values()];
+}
+
+export async function latestLl2Run(db: Db, request: string) {
+  return db
+    .selectFrom('ingestion_runs')
+    .select(['id', 'fetched_at'])
+    .where('source', '=', LL2_RUNS.source)
+    .where('request', '=', request)
+    .where('status', '=', 'ok')
+    .orderBy('id', 'desc')
+    .limit(1)
+    .executeTakeFirst();
+}
+
+export const iso = (d: Date | null) => (d === null ? null : d.toISOString());
+
+/** A stored launch row as the API's Launch. */
+export function toLaunch(r: Selectable<LaunchesTable>): Launch {
+  return {
+    id: r.id,
+    name: r.name,
+    status: { id: r.status_id, abbrev: r.status_abbrev, name: r.status_name },
+    net: r.net.toISOString(),
+    netPrecision:
+      r.net_precision_id === null || r.net_precision_abbrev === null || r.net_precision_name === null
+        ? null
+        : { id: r.net_precision_id, abbrev: r.net_precision_abbrev, name: r.net_precision_name },
+    windowStart: iso(r.window_start),
+    windowEnd: iso(r.window_end),
+    provider: r.provider_name,
+    rocket: r.rocket_name,
+    vehicleId: r.rocket_config_id,
+    mission: r.mission_name,
+    orbit: r.orbit_abbrev,
+    padName: r.pad_name,
+    padLatDeg: r.pad_lat_deg,
+    padLonDeg: r.pad_lon_deg,
+    siteId: r.ll2_location_id,
+    ll2LastUpdated: r.ll2_last_updated.toISOString(),
+  };
+}
+
+const CHANGE_COLUMNS = [
+  'c.id',
+  'c.launch_id',
+  'l.name',
+  'c.from_status_id',
+  'c.from_status_abbrev',
+  'c.to_status_id',
+  'c.to_status_abbrev',
+  'c.to_status_name',
+  'c.detected_at',
+  'c.ll2_last_updated',
+] as const;
+
+type ChangeRow = {
+  id: string;
+  launch_id: string;
+  name: string;
+  from_status_id: number;
+  from_status_abbrev: string;
+  to_status_id: number;
+  to_status_abbrev: string;
+  to_status_name: string;
+  detected_at: Date;
+  ll2_last_updated: Date;
+};
+
+function toChange(r: ChangeRow): LaunchStatusChange {
+  return {
+    id: r.id,
+    launchId: r.launch_id,
+    launchName: r.name,
+    from: { id: r.from_status_id, abbrev: r.from_status_abbrev },
+    to: { id: r.to_status_id, abbrev: r.to_status_abbrev, name: r.to_status_name },
+    detectedAt: r.detected_at.toISOString(),
+    ll2LastUpdated: r.ll2_last_updated.toISOString(),
+  };
+}
+
+const RECENT_CHANGES = 50;
+
+/** The upcoming list as the latest LL2 run saw it (spec MAP-03), with the day's status changes. */
+export async function upcomingLaunches(db: Db) {
+  const run = await latestLl2Run(db, LL2_RUNS.launches);
+  const [rows, recent, last] = await Promise.all([
+    run === undefined
+      ? []
+      : db.selectFrom('launches').selectAll().where('last_seen_run_id', '=', run.id).orderBy('net').execute(),
+    db
+      .selectFrom('launch_status_changes as c')
+      .innerJoin('launches as l', 'l.id', 'c.launch_id')
+      .select(CHANGE_COLUMNS)
+      .where('c.detected_at', '>', sql<Date>`now() - interval '24 hours'`)
+      .orderBy('c.id', 'desc')
+      .limit(RECENT_CHANGES)
+      .execute(),
+    db
+      .selectFrom('launch_status_changes')
+      .select((eb) => eb.fn.max('id').as('id'))
+      .executeTakeFirst(),
+  ]);
+  return {
+    source: 'The Space Devs Launch Library 2' as const,
+    fetchedAt: iso(run?.fetched_at ?? null),
+    items: rows.map(toLaunch),
+    recentChanges: recent.map(toChange),
+    lastChangeId: last?.id === undefined || last.id === null ? null : String(last.id),
+  };
+}
+
+/** Status changes after an id, oldest first: what the SSE stream sends. */
+export async function launchChangesAfter(db: Db, afterId: string, limit: number) {
+  const rows = await db
+    .selectFrom('launch_status_changes as c')
+    .innerJoin('launches as l', 'l.id', 'c.launch_id')
+    .select(CHANGE_COLUMNS)
+    .where('c.id', '>', afterId)
+    .orderBy('c.id')
+    .limit(limit)
+    .execute();
+  return rows.map(toChange);
+}
+
+export async function latestLaunchChangeId(db: Db): Promise<string> {
+  const row = await db
+    .selectFrom('launch_status_changes')
+    .select((eb) => eb.fn.max('id').as('id'))
+    .executeTakeFirst();
+  return row?.id === undefined || row.id === null ? '0' : String(row.id);
+}
+
+export async function launchSites(db: Db) {
+  const [run, rows] = await Promise.all([
+    latestLl2Run(db, LL2_RUNS.sites),
+    db.selectFrom('launch_sites').selectAll().orderBy('ll2_location_id').execute(),
+  ]);
+  return {
+    source: "The Space Devs Launch Library 2, with Kaksha's SATCAT crosswalk" as const,
+    fetchedAt: iso(run?.fetched_at ?? null),
+    items: rows.map((r) => ({
+      id: r.ll2_location_id,
+      name: r.name,
+      countryCode: r.country_code,
+      latDeg: r.lat_deg,
+      lonDeg: r.lon_deg,
+      active: r.active,
+      satcatCode: r.satcat_code,
+      from: r.source,
+    })),
+  };
 }

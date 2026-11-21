@@ -10,7 +10,7 @@ import { pino } from 'pino';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import type { Db } from '../db/connection.ts';
 import { freshTestSchema } from '../db/test-database.ts';
-import { horizonsClient, parseVectors, vectorsRequest } from '../sources/horizons.ts';
+import { horizonsClient, lastEphemerisDay, parseVectors, vectorsRequest } from '../sources/horizons.ts';
 import { type PoliteClient, type SourceResponse, SourceStopError } from '../sources/http.ts';
 import { CHUNK_DAYS, ingestHorizons } from './ingest-horizons.ts';
 
@@ -90,6 +90,20 @@ describe('parseVectors', () => {
   });
 });
 
+describe('lastEphemerisDay', () => {
+  it('reads the end of a published prediction and steps back a day', () => {
+    expect(
+      lastEphemerisDay(
+        'Horizons error: No ephemeris for target "Hayabusa 2 (spacecraft)" after A.D. 2027-JAN-29 00:00:00.0000 TDB',
+      ),
+    ).toBe('2027-01-28');
+    expect(lastEphemerisDay('No ephemeris for target "MRO" after A.D. 2027-MAR-01 14:20:00.0000 TDB')).toBe(
+      '2027-02-28',
+    );
+    expect(lastEphemerisDay('Horizons error: Cannot interpret date')).toBeNull();
+  });
+});
+
 describe('the request', () => {
   it('asks for heliocentric ICRF state vectors in km and km/s, geometric, TDB', () => {
     const { url } = vectorsRequest(-31, '2025-11-15', '2027-11-15');
@@ -149,6 +163,37 @@ describe('ingestHorizons', () => {
       0,
     );
     expect(total).toBe(10);
+  });
+
+  it('asks once more up to the end of a prediction that stops inside the window', async () => {
+    const asked: string[] = [];
+    const answers = [
+      {
+        ...answer('x', 0),
+        body: JSON.stringify({
+          error:
+            'No ephemeris for target "MPO-BepiColombo (Spacecraft)" after A.D. 2027-APR-11 00:01:09.1855 TDB',
+        }),
+      },
+      answer('MPO-BepiColombo (Spacecraft) (-121)', 20),
+    ];
+    const client: PoliteClient = {
+      get: async ({ cacheKey }) => {
+        asked.push(cacheKey);
+        const next = answers.shift();
+        if (next === undefined) throw new Error('no scripted answer');
+        return next;
+      },
+    };
+    const bepi = [{ id: -121, name: 'BepiColombo', expect: 'BepiColombo' }];
+    expect(await ingestHorizons({ db, client, log }, NOW, bepi)).toEqual({
+      stored: 1,
+      failed: 0,
+      stopped: false,
+    });
+    expect(asked).toEqual(['vectors_-121_2025-11-15_2027-11-15', 'vectors_-121_2025-11-15_2027-04-10']);
+    const run = await db.selectFrom('ingestion_runs').select(['request', 'status']).executeTakeFirstOrThrow();
+    expect(run).toEqual({ request: 'vectors -121 2025-11-15..2027-04-10', status: 'ok' });
   });
 
   it('stops at a 503 and does not ask for the next spacecraft', async () => {

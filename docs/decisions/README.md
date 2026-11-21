@@ -25,3 +25,4 @@ A superseded record stays in place with a line pointing to the record that repla
 | [0008](ADR-0008-web-client-libraries.md) | React, Zustand, TanStack Query, uPlot + d3, CSS Modules | Accepted |
 | [0009](ADR-0009-python-validation.md) | Python + Skyfield notebooks for independent validation | Accepted |
 | [0010](ADR-0010-telemetry-database-in-docker.md) | Telemetry in its own TimescaleDB container | Accepted |
+| [0011](ADR-0011-caddy-web-server.md) | Caddy serves the web app and proxies the API in the stack | Accepted |

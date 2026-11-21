@@ -8,6 +8,7 @@ import casesText from '@kaksha/astro/fixtures/sgp4-verification/SGP4-VER.TLE?raw
 import referenceText from '@kaksha/astro/fixtures/sgp4-verification/tcppver.out?raw';
 import { useEffect, useState } from 'react';
 import { mm } from '../lib/format.ts';
+import { HeadIcon } from './Icon.tsx';
 import styles from './VerificationPanel.module.css';
 
 type State =
@@ -37,7 +38,10 @@ export function VerificationPanel() {
   return (
     <section className="panel" id="verification" aria-labelledby="verification-title">
       <div className="panel__head">
-        <h2 id="verification-title">SGP4 against the published verification vectors</h2>
+        <h2 id="verification-title">
+          <HeadIcon name="check" />
+          SGP4 against the published verification vectors
+        </h2>
         <span className="panel__meta">
           {state.status === 'done'
             ? `Run in this browser in ${Math.max(1, Math.round(state.ms))} ms`

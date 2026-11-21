@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { isoUtc } from '../lib/format.ts';
 import { parseUtc } from '../lib/parseUtc.ts';
+import { HeadIcon } from './Icon.tsx';
 
 export type TimeChoice =
   | { readonly kind: 'now' }
@@ -40,7 +41,10 @@ export function TimePanel({ choice, tMs, hasEpoch, onChoice }: Props) {
   return (
     <section className="panel" aria-labelledby="time-title">
       <div className="panel__head">
-        <h2 id="time-title">Time</h2>
+        <h2 id="time-title">
+          <HeadIcon name="now" />
+          Time
+        </h2>
         <span className="panel__meta">{choice.kind === 'now' ? 'Following the clock' : 'Fixed'}</span>
       </div>
       <div className="panel__body">

@@ -1,5 +1,6 @@
 import { type EcefState, magnitude, type Rad, radToDeg, type TemeState } from '@kaksha/astro';
 import { fixed } from '../lib/format.ts';
+import { HeadIcon } from './Icon.tsx';
 
 type Props = {
   readonly teme: TemeState | null;
@@ -52,7 +53,10 @@ export function VectorsPanel({ teme, ecef, gmstRad }: Props) {
   return (
     <section className="panel" aria-labelledby="vectors-title">
       <div className="panel__head">
-        <h2 id="vectors-title">State vectors</h2>
+        <h2 id="vectors-title">
+          <HeadIcon name="table" />
+          State vectors
+        </h2>
         <span className="panel__meta">
           {gmstRad === null ? (
             'No state'

@@ -1,58 +1,122 @@
+/* Kaksha tokens: Mission night (dark first) with a designed daylight mode.
+   The palette comes from the brand mark: the ring's teal is the one accent (what you are
+   tracking: selection, the primary action, focus, the selected orbit); the planet's ink is the
+   text; the satellite's amber appears only in the mark, because amber and red are reserved for
+   cautions, alarms and close approaches (kaksha-spec.md section 5).
+   Faces: Host Grotesk for text, Geist Mono for every figure, time and coordinate, Space Grotesk
+   for the wordmark only; all self-hosted through Fontsource (docs/TECH_STACK.md). */
 :root {
   color-scheme: dark;
-  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
-  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
-  --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
-  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+
+  /* Spacing, 4px base */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 32px; --space-2xl: 48px; --space-3xl: 72px; --space-4xl: 112px;
+
+  /* App type scale, fixed sizes (no fluid heads in a working tool) */
+  --text-2xs: 0.75rem; --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem; --text-xl: 1.375rem; --text-2xl: 1.75rem; --text-3xl: 2.25rem;
+  --text-display: var(--text-2xl); --text-section: var(--text-lg); --text-title: var(--text-md); --text-lead: var(--text-md);
+  --text-figure: 1.625rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-in: cubic-bezier(0.64, 0, 0.78, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 200ms; --dur-long: 360ms;
+
+  --container: 1520px; --gutter: 32px; --gap-columns: 20px;
+  --topbar-h: 64px; --control-h: 36px; --control-h-sm: 32px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(17% 0.008 250); --color-paper-2: oklch(21% 0.009 250); --color-paper-3: oklch(13.5% 0.007 250);
-  --color-ink: oklch(95% 0.005 250); --color-ink-2: oklch(83% 0.008 250); --color-muted: oklch(71% 0.01 250);
-  --color-rule: oklch(31% 0.01 250); --color-rule-2: oklch(42% 0.012 250);
-  --color-accent: oklch(82% 0.15 80); --color-accent-ink: oklch(18% 0.04 75); --color-accent-soft: oklch(29% 0.05 80); --color-focus: oklch(82% 0.15 80);
-  --color-cool: oklch(77% 0.12 245); --color-cool-soft: oklch(29% 0.05 245);
-  --color-ok: oklch(76% 0.15 150); --color-ok-soft: oklch(24.5% 0.03 150); --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(24.5% 0.035 25);
-  --font-display: "Host Grotesk", ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display);
-  --font-outlier: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
-  --radius-card: 10px; --radius-pill: 6px; --rule-hair: 1px;
-  --shadow-card: none;
-  --tracking-display: -0.03em; --display-weight: 500;
-  /* Brand mark (docs/brand), on dark */
-  --font-wordmark: "Space Grotesk", var(--font-display);
+
+  /* One radius per nesting level: panel, control inside it, chip inside that */
+  --radius-lg: 16px; --radius-md: 10px; --radius-sm: 6px; --radius-round: 999px;
+  --rule-hair: 1px;
+
+  /* Night: a soft blue-black (hue 240), lifted off black and with ink below pure white so long
+     sessions do not glare; surfaces lighten as they rise toward the viewer */
+  --color-stage: oklch(13.5% 0.024 245);
+  --color-paper: oklch(16.2% 0.022 242);
+  --color-paper-2: oklch(19.6% 0.024 240);
+  --color-paper-3: oklch(23.2% 0.026 238);
+  --color-paper-4: oklch(26.8% 0.028 236);
+  --color-glass: oklch(19.6% 0.024 240 / 0.8);
+  --color-ink: oklch(91.5% 0.012 225);
+  --color-ink-2: oklch(82% 0.016 228);
+  --color-muted: oklch(69.5% 0.022 232);
+  --color-muted-2: oklch(56% 0.024 234);
+  --color-rule: oklch(31% 0.026 238);
+  --color-rule-2: oklch(25.8% 0.024 240);
+  --color-highlight: oklch(100% 0 0 / 0.04);
+
+  /* The brand teal, a little softer than the mark: the selection and the action */
+  --color-accent: oklch(79% 0.095 188);
+  --color-accent-hover: oklch(84% 0.092 188);
+  --color-accent-ink: oklch(20% 0.035 205);
+  --color-accent-soft: oklch(31% 0.05 195);
+  --color-accent-text: oklch(81% 0.095 188);
+  --color-focus: oklch(84% 0.11 186);
+  /* Instrument traces (sky plot, pass curves, telemetry, RTN points) */
+  --color-cool: oklch(79% 0.075 232);
+  --color-cool-soft: oklch(28% 0.04 240);
+
+  /* States, each read with a word and a symbol as well (WEB-09) */
+  --color-ok: oklch(78% 0.11 158); --color-ok-soft: oklch(27% 0.045 160);
+  --color-warn: oklch(83% 0.12 80); --color-warn-soft: oklch(29% 0.05 75);
+  --color-bad: oklch(71% 0.15 25); --color-bad-soft: oklch(28% 0.06 22);
+  --color-error: oklch(76% 0.13 25); --color-success: var(--color-ok);
+
+  --shadow-float: 0 1px 0 0 var(--color-highlight) inset, 0 24px 48px -24px oklch(6% 0.02 245 / 0.7), 0 4px 12px -4px oklch(6% 0.02 245 / 0.45);
+  --shadow-raise: 0 1px 0 0 var(--color-highlight) inset, 0 1px 2px 0 oklch(6% 0.02 245 / 0.4);
+  --shadow-panel: 0 1px 0 0 var(--color-highlight) inset;
+
+  --font-body: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-body);
+  --font-outlier: "Geist Mono", ui-monospace, monospace;
+  --font-wordmark: "Space Grotesk", var(--font-body);
+  --display-weight: 600; --tracking-display: -0.022em;
+
+  /* Brand mark (docs/brand), on dark: as the brand sheet sets it */
   --color-mark-ring: #3DD6D0; --color-mark-planet: #F4F6FA; --color-mark-satellite: #FFB547;
   /* Orbit classes: Okabe-Ito colour-blind-safe palette (Okabe and Ito, "Color Universal Design", 2008).
-     Read by three.js and the map canvas too. Warning and critical colours stay reserved for alarms. */
+     Read by three.js and the map canvas too. */
   --color-orbit-leo: #56B4E9; --color-orbit-meo: #009E73; --color-orbit-geo: #E69F00; --color-orbit-heo: #CC79A7;
-  --color-globe-earth: oklch(24% 0.012 250); --color-globe-coast: oklch(52% 0.02 250); --color-globe-space: oklch(13.5% 0.007 250);
+  /* Globe and map: the Earth a shade above space, coastlines and the 30° graticule as hairlines */
+  --color-globe-space: var(--color-stage);
+  --color-globe-earth: oklch(23% 0.035 240);
+  --color-globe-coast: oklch(62% 0.045 210);
+  --color-globe-grid: oklch(32% 0.03 240);
 }
-/* Console "paper" colourway: same hues and meanings, light ground (dark-mode.md emission, inverted base). */
+
+/* Daylight: the same meanings on a soft sea-glass mist (hue 215) instead of white, with ink a
+   shade under black, so a bright room does not glare. */
 [data-mode="light"] {
   color-scheme: light;
-  --color-paper: oklch(97% 0.006 85); --color-paper-2: oklch(99.2% 0.004 85); --color-paper-3: oklch(94% 0.007 85);
-  --color-ink: oklch(19% 0.01 60); --color-ink-2: oklch(31% 0.01 60); --color-muted: oklch(45% 0.012 60);
-  --color-rule: oklch(87% 0.008 70); --color-rule-2: oklch(74% 0.01 70);
-  --color-accent: oklch(54% 0.14 70); --color-accent-ink: oklch(98.5% 0.005 85); --color-accent-soft: oklch(92% 0.05 80); --color-focus: oklch(54% 0.14 70);
-  --color-cool: oklch(52% 0.14 250); --color-cool-soft: oklch(93% 0.03 245);
-  --color-ok: oklch(50% 0.13 150); --color-ok-soft: oklch(94% 0.03 150); --color-bad: oklch(52% 0.17 25); --color-bad-soft: oklch(94% 0.03 25);
+  --color-stage: oklch(90.5% 0.02 222);
+  --color-paper: oklch(94% 0.014 215);
+  --color-paper-2: oklch(96.8% 0.01 210);
+  --color-paper-3: oklch(92% 0.016 215);
+  --color-paper-4: oklch(89.5% 0.02 215);
+  --color-glass: oklch(96.8% 0.01 210 / 0.86);
+  --color-ink: oklch(28% 0.035 240);
+  --color-ink-2: oklch(38% 0.035 240);
+  --color-muted: oklch(48% 0.03 235);
+  --color-muted-2: oklch(60% 0.025 230);
+  --color-rule: oklch(85.5% 0.02 220);
+  --color-rule-2: oklch(90.5% 0.016 218);
+  --color-highlight: oklch(100% 0 0 / 0.55);
+  --color-accent: oklch(50% 0.09 195);
+  --color-accent-hover: oklch(45% 0.09 197);
+  --color-accent-ink: oklch(98% 0.01 195);
+  --color-accent-soft: oklch(89.5% 0.042 190);
+  --color-accent-text: oklch(44% 0.085 198);
+  --color-focus: oklch(48% 0.1 198);
+  --color-cool: oklch(48% 0.11 245);
+  --color-cool-soft: oklch(91% 0.03 240);
+  --color-ok: oklch(50% 0.12 155); --color-ok-soft: oklch(91% 0.045 155);
+  --color-warn: oklch(62% 0.13 70); --color-warn-soft: oklch(92% 0.05 80);
+  --color-bad: oklch(53% 0.17 27); --color-bad-soft: oklch(92% 0.035 25);
+  --color-error: oklch(50% 0.17 27);
+  --shadow-float: 0 1px 0 0 var(--color-highlight) inset, 0 24px 48px -28px oklch(35% 0.05 235 / 0.3), 0 2px 8px -2px oklch(35% 0.05 235 / 0.12);
+  --shadow-raise: 0 1px 2px 0 oklch(35% 0.05 235 / 0.12);
+  --shadow-panel: 0 1px 0 0 var(--color-highlight) inset, 0 1px 3px 0 oklch(35% 0.05 235 / 0.06);
   --color-mark-ring: #0F8F8A; --color-mark-planet: #0B1020; --color-mark-satellite: #F29E1F;
-  --color-error: oklch(52% 0.17 25); --color-success: oklch(50% 0.13 150);
   --color-orbit-leo: #0072B2; --color-orbit-meo: #009E73; --color-orbit-geo: #B06F00; --color-orbit-heo: #A8508A;
-  --color-globe-earth: oklch(90% 0.01 85); --color-globe-coast: oklch(58% 0.02 60); --color-globe-space: oklch(97% 0.006 85);
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-mode]) {
-    color-scheme: light;
-    --color-paper: oklch(97% 0.006 85); --color-paper-2: oklch(99.2% 0.004 85); --color-paper-3: oklch(94% 0.007 85);
-    --color-ink: oklch(19% 0.01 60); --color-ink-2: oklch(31% 0.01 60); --color-muted: oklch(45% 0.012 60);
-    --color-rule: oklch(87% 0.008 70); --color-rule-2: oklch(74% 0.01 70);
-    --color-accent: oklch(54% 0.14 70); --color-accent-ink: oklch(98.5% 0.005 85); --color-accent-soft: oklch(92% 0.05 80); --color-focus: oklch(54% 0.14 70);
-    --color-cool: oklch(52% 0.14 250); --color-cool-soft: oklch(93% 0.03 245);
-    --color-ok: oklch(50% 0.13 150); --color-ok-soft: oklch(94% 0.03 150); --color-bad: oklch(52% 0.17 25); --color-bad-soft: oklch(94% 0.03 25);
-    --color-mark-ring: #0F8F8A; --color-mark-planet: #0B1020; --color-mark-satellite: #F29E1F;
-    --color-error: oklch(52% 0.17 25); --color-success: oklch(50% 0.13 150);
-  --color-orbit-leo: #0072B2; --color-orbit-meo: #009E73; --color-orbit-geo: #B06F00; --color-orbit-heo: #A8508A;
-  --color-globe-earth: oklch(90% 0.01 85); --color-globe-coast: oklch(58% 0.02 60); --color-globe-space: oklch(97% 0.006 85);
-  }
+  --color-globe-earth: oklch(86% 0.022 215);
+  --color-globe-coast: oklch(50% 0.05 225);
+  --color-globe-grid: oklch(81% 0.02 220);
 }

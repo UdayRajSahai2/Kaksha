@@ -10,10 +10,11 @@ import {
   station,
   utcMs,
 } from '@kaksha/astro';
-import { useMemo, useState } from 'react';
+import { type CSSProperties, useMemo, useState } from 'react';
 import { fixed, utc } from '../lib/format.ts';
 import { passSamples } from '../lib/passSamples.ts';
 import { type Station, useKaksha } from '../state/store.ts';
+import { HeadIcon } from './Icon.tsx';
 import { PassCurves, SkyPlot } from './PassPlots.tsx';
 import { StationForm } from './StationForm.tsx';
 
@@ -65,7 +66,10 @@ export function PassesPanel({
   return (
     <section className="panel" aria-labelledby="passes-title">
       <div className="panel__head">
-        <h2 id="passes-title">Passes over {stationSettings.name}</h2>
+        <h2 id="passes-title">
+          <HeadIcon name="station" />
+          Passes over {stationSettings.name}
+        </h2>
         <span className="panel__meta">Next {windowHours} h from the chosen time</span>
       </div>
       <StationForm />
@@ -102,12 +106,23 @@ export function PassesPanel({
               </thead>
               <tbody>
                 {passes.map((p, i) => (
-                  <tr key={Number(p.rise.t)}>
+                  <tr key={Number(p.rise.t)} className={p === current ? 'is-selected' : undefined}>
                     <th scope="row" className="measured">
                       {p.clippedByWindow && i === 0 ? 'In progress' : utc(p.rise.t)}
                     </th>
                     <td className="num">{azText(p.rise.azimuthRad)}</td>
-                    <td className="num">{fixed(radToDeg(p.culmination.elevationRad), 1)}°</td>
+                    <td className="num">
+                      <span className="bar-figure">
+                        <span className="bar-figure__bar" aria-hidden="true">
+                          <span
+                            style={
+                              { '--fraction': radToDeg(p.culmination.elevationRad) / 90 } as CSSProperties
+                            }
+                          />
+                        </span>
+                        {fixed(radToDeg(p.culmination.elevationRad), 1)}°
+                      </span>
+                    </td>
                     <td className="num">{azText(p.set.azimuthRad)}</td>
                     <td className="num">
                       {fixed(p.durationS / 60, 1)}
@@ -117,7 +132,7 @@ export function PassesPanel({
                     <td>
                       <button
                         type="button"
-                        className="btn"
+                        className="btn btn--sm"
                         aria-pressed={p === current}
                         onClick={() => setSelected(i)}
                       >

@@ -3,8 +3,10 @@
  * The API is reached at /v1 on the same origin; in development Vite proxies it to
  * http://127.0.0.1:3000 (vite.config.ts).
  */
+import { type Launches, LaunchStatusChange } from '@kaksha/shared';
 import { createApiClient } from '@kaksha/shared/client';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useEffect, useState } from 'react';
 
 export const api = createApiClient('');
 
@@ -198,4 +200,196 @@ export function useSpacecraft(tMs: number) {
       return data;
     },
   });
+}
+
+/** SATCAT updates once or twice a day; refetch at most every 30 minutes. */
+const CATALOGUE_STALE_MS = 30 * 60_000;
+
+export function useCatalogueSummary() {
+  return useQuery({
+    queryKey: ['catalogue-summary'],
+    staleTime: CATALOGUE_STALE_MS,
+    queryFn: async () => {
+      const { data, error, response } = await api.GET('/v1/catalogue/summary');
+      if (data === undefined) fail(response, error);
+      return data;
+    },
+  });
+}
+
+export function useCatalogueObjects() {
+  return useQuery({
+    queryKey: ['catalogue-objects'],
+    staleTime: CATALOGUE_STALE_MS,
+    queryFn: async () => {
+      const { data, error, response } = await api.GET('/v1/catalogue/objects');
+      if (data === undefined) fail(response, error);
+      return data;
+    },
+  });
+}
+
+/** The worker downloads the upcoming list every 10 minutes; NET changes arrive by refetch. */
+const LAUNCHES_REFETCH_MS = 5 * 60_000;
+const LAUNCHES_KEY = ['launches'] as const;
+
+export function useLaunches() {
+  return useQuery({
+    queryKey: LAUNCHES_KEY,
+    staleTime: 60_000,
+    refetchInterval: LAUNCHES_REFETCH_MS,
+    queryFn: async () => {
+      const { data, error, response } = await api.GET('/v1/launches');
+      if (data === undefined) fail(response, error);
+      return data;
+    },
+  });
+}
+
+export function useLaunchSites() {
+  return useQuery({
+    queryKey: ['launch-sites'],
+    staleTime: 60 * 60_000,
+    queryFn: async () => {
+      const { data, error, response } = await api.GET('/v1/launch-sites');
+      if (data === undefined) fail(response, error);
+      return data;
+    },
+  });
+}
+
+/** Flown launches with their SATCAT matches (spec MAP-04); the list changes daily. */
+export function useRecentLaunches(enabled: boolean) {
+  return useQuery({
+    queryKey: ['launches', 'recent'],
+    enabled,
+    staleTime: 5 * 60_000,
+    queryFn: async () => {
+      const { data, error, response } = await api.GET('/v1/launches/recent');
+      if (data === undefined) fail(response, error);
+      return data;
+    },
+  });
+}
+
+/** Detail panels (spec MAP-05). Each is one small request, kept a minute. */
+const DETAIL_STALE_MS = 60_000;
+
+export function useLaunchDetail(id: string | null) {
+  return useQuery({
+    queryKey: ['launch', id],
+    enabled: id !== null,
+    staleTime: DETAIL_STALE_MS,
+    queryFn: async () => {
+      const { data, error, response } = await api.GET('/v1/launches/{id}', {
+        params: { path: { id: id ?? '' } },
+      });
+      if (data === undefined) fail(response, error);
+      return data;
+    },
+  });
+}
+
+export function useSiteDetail(id: number | null) {
+  return useQuery({
+    queryKey: ['launch-site', id],
+    enabled: id !== null,
+    staleTime: DETAIL_STALE_MS,
+    queryFn: async () => {
+      const { data, error, response } = await api.GET('/v1/launch-sites/{id}', {
+        params: { path: { id: id ?? 0 } },
+      });
+      if (data === undefined) fail(response, error);
+      return data;
+    },
+  });
+}
+
+export function useVehicleDetail(id: number | null) {
+  return useQuery({
+    queryKey: ['vehicle', id],
+    enabled: id !== null,
+    staleTime: DETAIL_STALE_MS,
+    queryFn: async () => {
+      const { data, error, response } = await api.GET('/v1/vehicles/{id}', {
+        params: { path: { id: id ?? 0 } },
+      });
+      if (data === undefined) fail(response, error);
+      return data;
+    },
+  });
+}
+
+export function useSatcatObject(noradId: number | null) {
+  return useQuery({
+    queryKey: ['satcat-object', noradId],
+    enabled: noradId !== null,
+    staleTime: DETAIL_STALE_MS,
+    queryFn: async () => {
+      const { data, error, response } = await api.GET('/v1/catalogue/objects/{noradId}', {
+        params: { path: { noradId: noradId ?? 0 } },
+      });
+      if (data === undefined) fail(response, error);
+      return data;
+    },
+  });
+}
+
+export function useOwnerDetail(code: string | null) {
+  return useQuery({
+    queryKey: ['owner', code],
+    enabled: code !== null,
+    staleTime: DETAIL_STALE_MS,
+    queryFn: async () => {
+      const { data, error, response } = await api.GET('/v1/catalogue/owners/{code}', {
+        params: { path: { code: code ?? '' } },
+      });
+      if (data === undefined) fail(response, error);
+      return data;
+    },
+  });
+}
+
+export type StreamState = 'connecting' | 'open' | 'retrying';
+
+/** A change applied to the cached list: the launch takes its new status; the change goes on top. */
+export function applyStatusChange(list: Launches, change: LaunchStatusChange): Launches {
+  if (list.recentChanges.some((c) => c.id === change.id)) return list;
+  return {
+    ...list,
+    items: list.items.map((l) => (l.id === change.launchId ? { ...l, status: change.to } : l)),
+    recentChanges: [change, ...list.recentChanges],
+    lastChangeId: change.id,
+  };
+}
+
+/**
+ * Status changes over SSE (GET /v1/launches/stream, spec MAP-03), merged into the cached list
+ * without a reload. Opens once the list has loaded, from its lastChangeId, so nothing between
+ * the list and the stream is missed; the browser reconnects with Last-Event-ID by itself.
+ */
+export function useLaunchStream(): { readonly state: StreamState; readonly lastEventAt: number | null } {
+  const queryClient = useQueryClient();
+  const loaded = useLaunches().data !== undefined;
+  const [state, setState] = useState<StreamState>('connecting');
+  const [lastEventAt, setLastEventAt] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!loaded) return;
+    const after = queryClient.getQueryData<Launches>(LAUNCHES_KEY)?.lastChangeId ?? '0';
+    const source = new EventSource(`/v1/launches/stream?after=${encodeURIComponent(after)}`);
+    source.onopen = () => setState('open');
+    source.onerror = () => setState('retrying');
+    source.addEventListener('status', (event) => {
+      const parsed = LaunchStatusChange.safeParse(JSON.parse((event as MessageEvent<string>).data));
+      if (!parsed.success) return;
+      queryClient.setQueryData<Launches>(LAUNCHES_KEY, (list) =>
+        list === undefined ? list : applyStatusChange(list, parsed.data),
+      );
+      setLastEventAt(Date.now());
+    });
+    return () => source.close();
+  }, [loaded, queryClient]);
+
+  return { state, lastEventAt };
 }

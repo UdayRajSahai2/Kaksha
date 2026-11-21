@@ -1036,6 +1036,1575 @@
         "required": ["source", "citation", "frame", "items"],
         "description": "Deep-space spacecraft states from JPL Horizons (spec BEY-02)"
       },
+      "CatalogueSummaryInput": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["CelesTrak SATCAT"]
+          },
+          "fetchedAt": {
+            "nullable": true,
+            "description": "When Kaksha downloaded the SATCAT these values come from; null before the first download",
+            "type": "string"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Every object in the SATCAT, decayed ones included"
+          },
+          "onOrbit": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Objects with no decay date"
+          },
+          "active": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Objects with status +, P, B, S or X (CelesTrak: active does not require power or communications)"
+          },
+          "byStatus": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "nullable": true,
+                  "description": "CelesTrak operational status code (celestrak.org/satcat/status.php); null when none is given",
+                  "type": "string",
+                  "enum": ["+", "-", "P", "B", "S", "X", "D", "?"]
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["code", "count"]
+            },
+            "description": "Every object by operational status, decayed ones included, most first"
+          },
+          "byType": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["PAY", "R/B", "DEB", "UNK"]
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["type", "count"]
+            },
+            "description": "Objects with no decay date, by object type, most first"
+          },
+          "activeByOwner": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "owner": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["owner", "count"]
+            },
+            "description": "Active objects by SATCAT owner code (celestrak.org/satcat/sources.php), most first"
+          }
+        },
+        "required": [
+          "source",
+          "fetchedAt",
+          "total",
+          "onOrbit",
+          "active",
+          "byStatus",
+          "byType",
+          "activeByOwner"
+        ],
+        "description": "Catalogue counts from CelesTrak SATCAT (spec MAP-01)"
+      },
+      "CatalogueObjectsInput": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["CelesTrak SATCAT"]
+          },
+          "fetchedAt": {
+            "nullable": true,
+            "description": "When Kaksha downloaded the SATCAT these values come from; null before the first download",
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "noradIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Status code per object, \"\" when none is given"
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["PAY", "R/B", "DEB", "UNK"]
+            }
+          },
+          "owners": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "SATCAT owner code per object"
+          }
+        },
+        "required": ["source", "fetchedAt", "count", "noradIds", "status", "types", "owners"],
+        "description": "Status, type and owner of every object with no decay date, as parallel columns, joined with element sets in the browser (spec MAP-01, MAP-02)"
+      },
+      "LaunchStatusChangeInput": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Change id; the SSE event id, ascending"
+          },
+          "launchId": {
+            "type": "string"
+          },
+          "launchName": {
+            "type": "string"
+          },
+          "from": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "abbrev": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "abbrev"]
+          },
+          "to": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "abbrev": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "abbrev", "name"],
+            "description": "LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success"
+          },
+          "detectedAt": {
+            "type": "string",
+            "description": "When Kaksha's download saw the change, not when it happened"
+          },
+          "ll2LastUpdated": {
+            "type": "string",
+            "description": "LL2's last_updated for the record with the new status"
+          }
+        },
+        "required": ["id", "launchId", "launchName", "from", "to", "detectedAt", "ll2LastUpdated"],
+        "description": "A launch status change seen between two LL2 downloads; also the data of each SSE \"status\" event"
+      },
+      "LaunchesInput": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["The Space Devs Launch Library 2"]
+          },
+          "fetchedAt": {
+            "nullable": true,
+            "description": "When Kaksha last downloaded the upcoming list; null before the first download",
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "LL2 launch id (UUID)"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"],
+                  "description": "LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success"
+                },
+                "net": {
+                  "type": "string",
+                  "description": "No earlier than: the planned T-0, only as precise as netPrecision says"
+                },
+                "netPrecision": {
+                  "nullable": true,
+                  "description": "LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"]
+                },
+                "windowStart": {
+                  "nullable": true,
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "windowEnd": {
+                  "nullable": true,
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "provider": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "rocket": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "vehicleId": {
+                  "nullable": true,
+                  "description": "LL2 launcher configuration id; see /v1/vehicles/{id}",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "mission": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "orbit": {
+                  "nullable": true,
+                  "description": "LL2 target orbit abbreviation, e.g. LEO, SSO, GTO",
+                  "type": "string"
+                },
+                "padName": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "padLatDeg": {
+                  "nullable": true,
+                  "description": "Geodetic latitude as LL2 gives it",
+                  "type": "number"
+                },
+                "padLonDeg": {
+                  "nullable": true,
+                  "description": "Longitude, east positive, as LL2 gives it",
+                  "type": "number"
+                },
+                "siteId": {
+                  "nullable": true,
+                  "description": "LL2 location id; see /v1/launch-sites",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "ll2LastUpdated": {
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "status",
+                "net",
+                "netPrecision",
+                "windowStart",
+                "windowEnd",
+                "provider",
+                "rocket",
+                "vehicleId",
+                "mission",
+                "orbit",
+                "padName",
+                "padLatDeg",
+                "padLonDeg",
+                "siteId",
+                "ll2LastUpdated"
+              ]
+            },
+            "description": "The nearest orbital launches by NET, as LL2 listed them"
+          },
+          "recentChanges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LaunchStatusChangeInput"
+            },
+            "description": "Status changes seen in the last 24 hours, newest first"
+          },
+          "lastChangeId": {
+            "nullable": true,
+            "description": "Open /v1/launches/stream?after=<this> to receive only later changes",
+            "type": "string"
+          }
+        },
+        "required": ["source", "fetchedAt", "items", "recentChanges", "lastChangeId"],
+        "description": "Upcoming launches from Launch Library 2 (spec MAP-03)"
+      },
+      "LaunchSitesInput": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["The Space Devs Launch Library 2, with Kaksha's SATCAT crosswalk"]
+          },
+          "fetchedAt": {
+            "nullable": true,
+            "description": "When Kaksha last downloaded LL2 locations; null when only the seed is loaded",
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "LL2 location id"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "countryCode": {
+                  "nullable": true,
+                  "description": "ISO 3166-1 alpha-3, as LL2 gives it",
+                  "type": "string"
+                },
+                "latDeg": {
+                  "type": "number"
+                },
+                "lonDeg": {
+                  "type": "number"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "satcatCode": {
+                  "nullable": true,
+                  "description": "CelesTrak SATCAT launch-site code, from the crosswalk",
+                  "type": "string"
+                },
+                "from": {
+                  "type": "string",
+                  "enum": ["seed", "ll2"],
+                  "description": "seed: not yet confirmed by an LL2 download"
+                }
+              },
+              "required": ["id", "name", "countryCode", "latDeg", "lonDeg", "active", "satcatCode", "from"]
+            }
+          }
+        },
+        "required": ["source", "fetchedAt", "items"],
+        "description": "Launch sites: seed file and LL2 locations (spec MAP-03)"
+      },
+      "LaunchMatchInput": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": ["matched", "ambiguous", "not_found"],
+            "description": "ambiguous: more than one SATCAT launch group fits; not_found: none does yet (not catalogued, or nothing reached orbit)"
+          },
+          "designator": {
+            "nullable": true,
+            "description": "Matched SATCAT launch group, YYYY-NNN: every object whose designator starts with it",
+            "type": "string"
+          },
+          "confidence": {
+            "nullable": true,
+            "type": "string",
+            "enum": ["high", "medium", "low"],
+            "description": "A stated rule, not a probability; measured precision in docs/validation/launch-matching.md"
+          },
+          "method": {
+            "nullable": true,
+            "type": "string",
+            "enum": ["site-date", "site-date-order", "site-adjacent-day", "date-only"]
+          },
+          "candidates": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "SATCAT launch groups the rule looked at"
+          },
+          "matcherVersion": {
+            "type": "string"
+          },
+          "matchedAt": {
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          }
+        },
+        "required": [
+          "outcome",
+          "designator",
+          "confidence",
+          "method",
+          "candidates",
+          "matcherVersion",
+          "matchedAt"
+        ],
+        "description": "Which SATCAT objects came from a launch (spec MAP-04)"
+      },
+      "RecentLaunchesInput": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["The Space Devs Launch Library 2"]
+          },
+          "fetchedAt": {
+            "nullable": true,
+            "description": "When Kaksha last downloaded the flown list",
+            "type": "string"
+          },
+          "satcatFetchedAt": {
+            "nullable": true,
+            "description": "The SATCAT download matches were made against",
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "LL2 launch id (UUID)"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"],
+                  "description": "LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success"
+                },
+                "net": {
+                  "type": "string",
+                  "description": "No earlier than: the planned T-0, only as precise as netPrecision says"
+                },
+                "netPrecision": {
+                  "nullable": true,
+                  "description": "LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"]
+                },
+                "windowStart": {
+                  "nullable": true,
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "windowEnd": {
+                  "nullable": true,
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "provider": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "rocket": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "vehicleId": {
+                  "nullable": true,
+                  "description": "LL2 launcher configuration id; see /v1/vehicles/{id}",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "mission": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "orbit": {
+                  "nullable": true,
+                  "description": "LL2 target orbit abbreviation, e.g. LEO, SSO, GTO",
+                  "type": "string"
+                },
+                "padName": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "padLatDeg": {
+                  "nullable": true,
+                  "description": "Geodetic latitude as LL2 gives it",
+                  "type": "number"
+                },
+                "padLonDeg": {
+                  "nullable": true,
+                  "description": "Longitude, east positive, as LL2 gives it",
+                  "type": "number"
+                },
+                "siteId": {
+                  "nullable": true,
+                  "description": "LL2 location id; see /v1/launch-sites",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "ll2LastUpdated": {
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "ll2Designator": {
+                  "nullable": true,
+                  "description": "LL2's own COSPAR launch designator, shown beside Kaksha's match; never an input to it",
+                  "type": "string"
+                },
+                "match": {
+                  "nullable": true,
+                  "description": "Null until the matcher has run on this launch",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/LaunchMatchInput"
+                    }
+                  ]
+                },
+                "objects": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "SATCAT objects in the matched launch group"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "status",
+                "net",
+                "netPrecision",
+                "windowStart",
+                "windowEnd",
+                "provider",
+                "rocket",
+                "vehicleId",
+                "mission",
+                "orbit",
+                "padName",
+                "padLatDeg",
+                "padLonDeg",
+                "siteId",
+                "ll2LastUpdated",
+                "ll2Designator",
+                "match",
+                "objects"
+              ]
+            },
+            "description": "Flown orbital launches Kaksha holds, newest first"
+          }
+        },
+        "required": ["source", "fetchedAt", "satcatFetchedAt", "items"],
+        "description": "Flown launches with their SATCAT matches (spec MAP-04)"
+      },
+      "SatcatObjectDetailInput": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["CelesTrak SATCAT"]
+          },
+          "fetchedAt": {
+            "nullable": true,
+            "description": "When Kaksha downloaded the SATCAT these values come from; null before the first download",
+            "type": "string"
+          },
+          "noradId": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 999999999,
+            "description": "Satellite catalogue number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "objectId": {
+            "nullable": true,
+            "description": "International designator, YYYY-NNNP",
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["PAY", "R/B", "DEB", "UNK"]
+          },
+          "status": {
+            "nullable": true,
+            "description": "CelesTrak operational status code (celestrak.org/satcat/status.php); null when none is given",
+            "type": "string",
+            "enum": ["+", "-", "P", "B", "S", "X", "D", "?"]
+          },
+          "owner": {
+            "type": "string",
+            "description": "SATCAT owner code"
+          },
+          "launchDate": {
+            "nullable": true,
+            "type": "string",
+            "description": "UTC calendar date, YYYY-MM-DD"
+          },
+          "launchSite": {
+            "nullable": true,
+            "description": "SATCAT launch-site code",
+            "type": "string"
+          },
+          "launchSiteId": {
+            "nullable": true,
+            "description": "An LL2 location with that code, from the crosswalk",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "decayDate": {
+            "nullable": true,
+            "type": "string",
+            "description": "UTC calendar date, YYYY-MM-DD"
+          },
+          "periodMin": {
+            "nullable": true,
+            "type": "number"
+          },
+          "inclinationDeg": {
+            "nullable": true,
+            "type": "number"
+          },
+          "apogeeKm": {
+            "nullable": true,
+            "description": "Altitude, as SATCAT gives it",
+            "type": "number"
+          },
+          "perigeeKm": {
+            "nullable": true,
+            "type": "number"
+          },
+          "rcsM2": {
+            "nullable": true,
+            "description": "Radar cross-section; null when not public",
+            "type": "number"
+          },
+          "orbitCenter": {
+            "nullable": true,
+            "type": "string"
+          },
+          "launch": {
+            "nullable": true,
+            "description": "The LL2 launch matched to this object's launch group, if any",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "net": {
+                "type": "string",
+                "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+              },
+              "netPrecision": {
+                "nullable": true,
+                "description": "LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none",
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "abbrev": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": ["id", "abbrev", "name"]
+              },
+              "status": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "abbrev": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": ["id", "abbrev", "name"],
+                "description": "LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success"
+              },
+              "designator": {
+                "nullable": true,
+                "description": "Kaksha's matched launch group, if any",
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": ["high", "medium", "low"],
+                "description": "A stated rule, not a probability; measured precision in docs/validation/launch-matching.md"
+              }
+            },
+            "required": ["id", "name", "net", "netPrecision", "status", "designator", "confidence"]
+          }
+        },
+        "required": [
+          "source",
+          "fetchedAt",
+          "noradId",
+          "name",
+          "objectId",
+          "type",
+          "status",
+          "owner",
+          "launchDate",
+          "launchSite",
+          "launchSiteId",
+          "decayDate",
+          "periodMin",
+          "inclinationDeg",
+          "apogeeKm",
+          "perigeeKm",
+          "rcsM2",
+          "orbitCenter",
+          "launch"
+        ],
+        "description": "One catalogued object (spec MAP-05)"
+      },
+      "LaunchDetailInput": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["The Space Devs Launch Library 2"]
+          },
+          "fetchedAt": {
+            "nullable": true,
+            "description": "When Kaksha last downloaded this launch record",
+            "type": "string"
+          },
+          "satcatFetchedAt": {
+            "nullable": true,
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "launch": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "LL2 launch id (UUID)"
+              },
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "abbrev": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": ["id", "abbrev", "name"],
+                "description": "LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success"
+              },
+              "net": {
+                "type": "string",
+                "description": "No earlier than: the planned T-0, only as precise as netPrecision says"
+              },
+              "netPrecision": {
+                "nullable": true,
+                "description": "LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none",
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "abbrev": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": ["id", "abbrev", "name"]
+              },
+              "windowStart": {
+                "nullable": true,
+                "type": "string",
+                "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+              },
+              "windowEnd": {
+                "nullable": true,
+                "type": "string",
+                "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+              },
+              "provider": {
+                "nullable": true,
+                "type": "string"
+              },
+              "rocket": {
+                "nullable": true,
+                "type": "string"
+              },
+              "vehicleId": {
+                "nullable": true,
+                "description": "LL2 launcher configuration id; see /v1/vehicles/{id}",
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "mission": {
+                "nullable": true,
+                "type": "string"
+              },
+              "orbit": {
+                "nullable": true,
+                "description": "LL2 target orbit abbreviation, e.g. LEO, SSO, GTO",
+                "type": "string"
+              },
+              "padName": {
+                "nullable": true,
+                "type": "string"
+              },
+              "padLatDeg": {
+                "nullable": true,
+                "description": "Geodetic latitude as LL2 gives it",
+                "type": "number"
+              },
+              "padLonDeg": {
+                "nullable": true,
+                "description": "Longitude, east positive, as LL2 gives it",
+                "type": "number"
+              },
+              "siteId": {
+                "nullable": true,
+                "description": "LL2 location id; see /v1/launch-sites",
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "ll2LastUpdated": {
+                "type": "string",
+                "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+              },
+              "ll2Designator": {
+                "nullable": true,
+                "description": "LL2's own COSPAR launch designator, shown beside Kaksha's match; never an input to it",
+                "type": "string"
+              },
+              "siteName": {
+                "nullable": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "status",
+              "net",
+              "netPrecision",
+              "windowStart",
+              "windowEnd",
+              "provider",
+              "rocket",
+              "vehicleId",
+              "mission",
+              "orbit",
+              "padName",
+              "padLatDeg",
+              "padLonDeg",
+              "siteId",
+              "ll2LastUpdated",
+              "ll2Designator",
+              "siteName"
+            ]
+          },
+          "match": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LaunchMatchInput"
+              }
+            ]
+          },
+          "objects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "noradId": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "exclusiveMinimum": true,
+                  "maximum": 999999999,
+                  "description": "Satellite catalogue number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "objectId": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": ["PAY", "R/B", "DEB", "UNK"]
+                },
+                "status": {
+                  "nullable": true,
+                  "description": "CelesTrak operational status code (celestrak.org/satcat/status.php); null when none is given",
+                  "type": "string",
+                  "enum": ["+", "-", "P", "B", "S", "X", "D", "?"]
+                },
+                "decayDate": {
+                  "nullable": true,
+                  "type": "string",
+                  "description": "UTC calendar date, YYYY-MM-DD"
+                }
+              },
+              "required": ["noradId", "name", "objectId", "type", "status", "decayDate"]
+            },
+            "description": "SATCAT objects in the matched group, by designator"
+          }
+        },
+        "required": ["source", "fetchedAt", "satcatFetchedAt", "launch", "match", "objects"],
+        "description": "One launch, with the objects matched to it (spec MAP-05)"
+      },
+      "SiteDetailInput": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["The Space Devs Launch Library 2, and CelesTrak SATCAT for catalogue counts"]
+          },
+          "fetchedAt": {
+            "type": "string",
+            "description": "When the site record was last updated (LL2 download or seed)"
+          },
+          "satcatFetchedAt": {
+            "nullable": true,
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "site": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "LL2 location id"
+              },
+              "name": {
+                "type": "string"
+              },
+              "countryCode": {
+                "nullable": true,
+                "description": "ISO 3166-1 alpha-3, as LL2 gives it",
+                "type": "string"
+              },
+              "latDeg": {
+                "type": "number"
+              },
+              "lonDeg": {
+                "type": "number"
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "satcatCode": {
+                "nullable": true,
+                "description": "CelesTrak SATCAT launch-site code, from the crosswalk",
+                "type": "string"
+              },
+              "from": {
+                "type": "string",
+                "enum": ["seed", "ll2"],
+                "description": "seed: not yet confirmed by an LL2 download"
+              },
+              "timezone": {
+                "nullable": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "countryCode",
+              "latDeg",
+              "lonDeg",
+              "active",
+              "satcatCode",
+              "from",
+              "timezone"
+            ]
+          },
+          "upcoming": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "net": {
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "netPrecision": {
+                  "nullable": true,
+                  "description": "LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"]
+                },
+                "status": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"],
+                  "description": "LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success"
+                },
+                "designator": {
+                  "nullable": true,
+                  "description": "Kaksha's matched launch group, if any",
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name", "net", "netPrecision", "status", "designator"]
+            },
+            "description": "From the current upcoming list, soonest first"
+          },
+          "recent": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "net": {
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "netPrecision": {
+                  "nullable": true,
+                  "description": "LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"]
+                },
+                "status": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"],
+                  "description": "LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success"
+                },
+                "designator": {
+                  "nullable": true,
+                  "description": "Kaksha's matched launch group, if any",
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name", "net", "netPrecision", "status", "designator"]
+            },
+            "description": "Flown launches Kaksha holds, newest first"
+          },
+          "catalogue": {
+            "nullable": true,
+            "description": "Every SATCAT object with this site code, shared by every LL2 location with the same code; null without a code",
+            "type": "object",
+            "properties": {
+              "launches": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "SATCAT launch groups with this site code"
+              },
+              "objects": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "onOrbit": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "firstLaunch": {
+                "nullable": true,
+                "type": "string",
+                "description": "UTC calendar date, YYYY-MM-DD"
+              },
+              "latestLaunch": {
+                "nullable": true,
+                "type": "string",
+                "description": "UTC calendar date, YYYY-MM-DD"
+              }
+            },
+            "required": ["launches", "objects", "onOrbit", "firstLaunch", "latestLaunch"]
+          }
+        },
+        "required": ["source", "fetchedAt", "satcatFetchedAt", "site", "upcoming", "recent", "catalogue"],
+        "description": "One launch site (spec MAP-05)"
+      },
+      "VehicleDetailInput": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["The Space Devs Launch Library 2"]
+          },
+          "fetchedAt": {
+            "nullable": true,
+            "description": "Latest download of either launch list",
+            "type": "string"
+          },
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string"
+          },
+          "providers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "heldSince": {
+            "nullable": true,
+            "description": "NET of the earliest flown launch Kaksha holds for this vehicle",
+            "type": "string"
+          },
+          "flown": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "success": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "failure": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "partialFailure": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": ["total", "success", "failure", "partialFailure"],
+            "description": "Among the flown launches Kaksha holds (about the last 100 of all vehicles), not all time"
+          },
+          "upcoming": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "net": {
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "netPrecision": {
+                  "nullable": true,
+                  "description": "LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"]
+                },
+                "status": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"],
+                  "description": "LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success"
+                },
+                "designator": {
+                  "nullable": true,
+                  "description": "Kaksha's matched launch group, if any",
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name", "net", "netPrecision", "status", "designator"]
+            }
+          },
+          "recent": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "net": {
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "netPrecision": {
+                  "nullable": true,
+                  "description": "LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"]
+                },
+                "status": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"],
+                  "description": "LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success"
+                },
+                "designator": {
+                  "nullable": true,
+                  "description": "Kaksha's matched launch group, if any",
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name", "net", "netPrecision", "status", "designator"]
+            }
+          }
+        },
+        "required": [
+          "source",
+          "fetchedAt",
+          "id",
+          "name",
+          "providers",
+          "heldSince",
+          "flown",
+          "upcoming",
+          "recent"
+        ],
+        "description": "One launch vehicle configuration (spec MAP-05)"
+      },
+      "OwnerDetailInput": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["CelesTrak SATCAT"]
+          },
+          "fetchedAt": {
+            "nullable": true,
+            "description": "When Kaksha downloaded the SATCAT these values come from; null before the first download",
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Every object with this owner, decayed ones included"
+          },
+          "onOrbit": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "active": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "byType": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["PAY", "R/B", "DEB", "UNK"]
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["type", "count"]
+            },
+            "description": "In orbit, most first"
+          },
+          "firstLaunch": {
+            "nullable": true,
+            "type": "string",
+            "description": "UTC calendar date, YYYY-MM-DD"
+          },
+          "latestLaunch": {
+            "nullable": true,
+            "type": "string",
+            "description": "UTC calendar date, YYYY-MM-DD"
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "launchSiteId": {
+                  "nullable": true,
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "objects": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["code", "launchSiteId", "objects"]
+            },
+            "description": "Where this owner's objects were launched from, most first"
+          }
+        },
+        "required": [
+          "source",
+          "fetchedAt",
+          "code",
+          "total",
+          "onOrbit",
+          "active",
+          "byType",
+          "firstLaunch",
+          "latestLaunch",
+          "sites"
+        ],
+        "description": "One SATCAT owner: a country or an organisation (spec MAP-05)"
+      },
       "ElementSet": {
         "type": "object",
         "properties": {
@@ -2097,6 +3666,1623 @@
         "required": ["source", "citation", "frame", "items"],
         "additionalProperties": false,
         "description": "Deep-space spacecraft states from JPL Horizons (spec BEY-02)"
+      },
+      "CatalogueSummary": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["CelesTrak SATCAT"]
+          },
+          "fetchedAt": {
+            "nullable": true,
+            "description": "When Kaksha downloaded the SATCAT these values come from; null before the first download",
+            "type": "string"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Every object in the SATCAT, decayed ones included"
+          },
+          "onOrbit": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Objects with no decay date"
+          },
+          "active": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Objects with status +, P, B, S or X (CelesTrak: active does not require power or communications)"
+          },
+          "byStatus": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "nullable": true,
+                  "description": "CelesTrak operational status code (celestrak.org/satcat/status.php); null when none is given",
+                  "type": "string",
+                  "enum": ["+", "-", "P", "B", "S", "X", "D", "?"]
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["code", "count"],
+              "additionalProperties": false
+            },
+            "description": "Every object by operational status, decayed ones included, most first"
+          },
+          "byType": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["PAY", "R/B", "DEB", "UNK"]
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["type", "count"],
+              "additionalProperties": false
+            },
+            "description": "Objects with no decay date, by object type, most first"
+          },
+          "activeByOwner": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "owner": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["owner", "count"],
+              "additionalProperties": false
+            },
+            "description": "Active objects by SATCAT owner code (celestrak.org/satcat/sources.php), most first"
+          }
+        },
+        "required": [
+          "source",
+          "fetchedAt",
+          "total",
+          "onOrbit",
+          "active",
+          "byStatus",
+          "byType",
+          "activeByOwner"
+        ],
+        "additionalProperties": false,
+        "description": "Catalogue counts from CelesTrak SATCAT (spec MAP-01)"
+      },
+      "CatalogueObjects": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["CelesTrak SATCAT"]
+          },
+          "fetchedAt": {
+            "nullable": true,
+            "description": "When Kaksha downloaded the SATCAT these values come from; null before the first download",
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "noradIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Status code per object, \"\" when none is given"
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["PAY", "R/B", "DEB", "UNK"]
+            }
+          },
+          "owners": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "SATCAT owner code per object"
+          }
+        },
+        "required": ["source", "fetchedAt", "count", "noradIds", "status", "types", "owners"],
+        "additionalProperties": false,
+        "description": "Status, type and owner of every object with no decay date, as parallel columns, joined with element sets in the browser (spec MAP-01, MAP-02)"
+      },
+      "LaunchStatusChange": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Change id; the SSE event id, ascending"
+          },
+          "launchId": {
+            "type": "string"
+          },
+          "launchName": {
+            "type": "string"
+          },
+          "from": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "abbrev": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "abbrev"],
+            "additionalProperties": false
+          },
+          "to": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "abbrev": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "abbrev", "name"],
+            "additionalProperties": false,
+            "description": "LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success"
+          },
+          "detectedAt": {
+            "type": "string",
+            "description": "When Kaksha's download saw the change, not when it happened"
+          },
+          "ll2LastUpdated": {
+            "type": "string",
+            "description": "LL2's last_updated for the record with the new status"
+          }
+        },
+        "required": ["id", "launchId", "launchName", "from", "to", "detectedAt", "ll2LastUpdated"],
+        "additionalProperties": false,
+        "description": "A launch status change seen between two LL2 downloads; also the data of each SSE \"status\" event"
+      },
+      "Launches": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["The Space Devs Launch Library 2"]
+          },
+          "fetchedAt": {
+            "nullable": true,
+            "description": "When Kaksha last downloaded the upcoming list; null before the first download",
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "LL2 launch id (UUID)"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"],
+                  "additionalProperties": false,
+                  "description": "LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success"
+                },
+                "net": {
+                  "type": "string",
+                  "description": "No earlier than: the planned T-0, only as precise as netPrecision says"
+                },
+                "netPrecision": {
+                  "nullable": true,
+                  "description": "LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"],
+                  "additionalProperties": false
+                },
+                "windowStart": {
+                  "nullable": true,
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "windowEnd": {
+                  "nullable": true,
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "provider": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "rocket": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "vehicleId": {
+                  "nullable": true,
+                  "description": "LL2 launcher configuration id; see /v1/vehicles/{id}",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "mission": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "orbit": {
+                  "nullable": true,
+                  "description": "LL2 target orbit abbreviation, e.g. LEO, SSO, GTO",
+                  "type": "string"
+                },
+                "padName": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "padLatDeg": {
+                  "nullable": true,
+                  "description": "Geodetic latitude as LL2 gives it",
+                  "type": "number"
+                },
+                "padLonDeg": {
+                  "nullable": true,
+                  "description": "Longitude, east positive, as LL2 gives it",
+                  "type": "number"
+                },
+                "siteId": {
+                  "nullable": true,
+                  "description": "LL2 location id; see /v1/launch-sites",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "ll2LastUpdated": {
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "status",
+                "net",
+                "netPrecision",
+                "windowStart",
+                "windowEnd",
+                "provider",
+                "rocket",
+                "vehicleId",
+                "mission",
+                "orbit",
+                "padName",
+                "padLatDeg",
+                "padLonDeg",
+                "siteId",
+                "ll2LastUpdated"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The nearest orbital launches by NET, as LL2 listed them"
+          },
+          "recentChanges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LaunchStatusChange"
+            },
+            "description": "Status changes seen in the last 24 hours, newest first"
+          },
+          "lastChangeId": {
+            "nullable": true,
+            "description": "Open /v1/launches/stream?after=<this> to receive only later changes",
+            "type": "string"
+          }
+        },
+        "required": ["source", "fetchedAt", "items", "recentChanges", "lastChangeId"],
+        "additionalProperties": false,
+        "description": "Upcoming launches from Launch Library 2 (spec MAP-03)"
+      },
+      "LaunchSites": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["The Space Devs Launch Library 2, with Kaksha's SATCAT crosswalk"]
+          },
+          "fetchedAt": {
+            "nullable": true,
+            "description": "When Kaksha last downloaded LL2 locations; null when only the seed is loaded",
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "LL2 location id"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "countryCode": {
+                  "nullable": true,
+                  "description": "ISO 3166-1 alpha-3, as LL2 gives it",
+                  "type": "string"
+                },
+                "latDeg": {
+                  "type": "number"
+                },
+                "lonDeg": {
+                  "type": "number"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "satcatCode": {
+                  "nullable": true,
+                  "description": "CelesTrak SATCAT launch-site code, from the crosswalk",
+                  "type": "string"
+                },
+                "from": {
+                  "type": "string",
+                  "enum": ["seed", "ll2"],
+                  "description": "seed: not yet confirmed by an LL2 download"
+                }
+              },
+              "required": ["id", "name", "countryCode", "latDeg", "lonDeg", "active", "satcatCode", "from"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["source", "fetchedAt", "items"],
+        "additionalProperties": false,
+        "description": "Launch sites: seed file and LL2 locations (spec MAP-03)"
+      },
+      "LaunchMatch": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": ["matched", "ambiguous", "not_found"],
+            "description": "ambiguous: more than one SATCAT launch group fits; not_found: none does yet (not catalogued, or nothing reached orbit)"
+          },
+          "designator": {
+            "nullable": true,
+            "description": "Matched SATCAT launch group, YYYY-NNN: every object whose designator starts with it",
+            "type": "string"
+          },
+          "confidence": {
+            "nullable": true,
+            "type": "string",
+            "enum": ["high", "medium", "low"],
+            "description": "A stated rule, not a probability; measured precision in docs/validation/launch-matching.md"
+          },
+          "method": {
+            "nullable": true,
+            "type": "string",
+            "enum": ["site-date", "site-date-order", "site-adjacent-day", "date-only"]
+          },
+          "candidates": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "SATCAT launch groups the rule looked at"
+          },
+          "matcherVersion": {
+            "type": "string"
+          },
+          "matchedAt": {
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          }
+        },
+        "required": [
+          "outcome",
+          "designator",
+          "confidence",
+          "method",
+          "candidates",
+          "matcherVersion",
+          "matchedAt"
+        ],
+        "additionalProperties": false,
+        "description": "Which SATCAT objects came from a launch (spec MAP-04)"
+      },
+      "RecentLaunches": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["The Space Devs Launch Library 2"]
+          },
+          "fetchedAt": {
+            "nullable": true,
+            "description": "When Kaksha last downloaded the flown list",
+            "type": "string"
+          },
+          "satcatFetchedAt": {
+            "nullable": true,
+            "description": "The SATCAT download matches were made against",
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "LL2 launch id (UUID)"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"],
+                  "additionalProperties": false,
+                  "description": "LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success"
+                },
+                "net": {
+                  "type": "string",
+                  "description": "No earlier than: the planned T-0, only as precise as netPrecision says"
+                },
+                "netPrecision": {
+                  "nullable": true,
+                  "description": "LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"],
+                  "additionalProperties": false
+                },
+                "windowStart": {
+                  "nullable": true,
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "windowEnd": {
+                  "nullable": true,
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "provider": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "rocket": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "vehicleId": {
+                  "nullable": true,
+                  "description": "LL2 launcher configuration id; see /v1/vehicles/{id}",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "mission": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "orbit": {
+                  "nullable": true,
+                  "description": "LL2 target orbit abbreviation, e.g. LEO, SSO, GTO",
+                  "type": "string"
+                },
+                "padName": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "padLatDeg": {
+                  "nullable": true,
+                  "description": "Geodetic latitude as LL2 gives it",
+                  "type": "number"
+                },
+                "padLonDeg": {
+                  "nullable": true,
+                  "description": "Longitude, east positive, as LL2 gives it",
+                  "type": "number"
+                },
+                "siteId": {
+                  "nullable": true,
+                  "description": "LL2 location id; see /v1/launch-sites",
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "ll2LastUpdated": {
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "ll2Designator": {
+                  "nullable": true,
+                  "description": "LL2's own COSPAR launch designator, shown beside Kaksha's match; never an input to it",
+                  "type": "string"
+                },
+                "match": {
+                  "nullable": true,
+                  "description": "Null until the matcher has run on this launch",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/LaunchMatch"
+                    }
+                  ]
+                },
+                "objects": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "SATCAT objects in the matched launch group"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "status",
+                "net",
+                "netPrecision",
+                "windowStart",
+                "windowEnd",
+                "provider",
+                "rocket",
+                "vehicleId",
+                "mission",
+                "orbit",
+                "padName",
+                "padLatDeg",
+                "padLonDeg",
+                "siteId",
+                "ll2LastUpdated",
+                "ll2Designator",
+                "match",
+                "objects"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Flown orbital launches Kaksha holds, newest first"
+          }
+        },
+        "required": ["source", "fetchedAt", "satcatFetchedAt", "items"],
+        "additionalProperties": false,
+        "description": "Flown launches with their SATCAT matches (spec MAP-04)"
+      },
+      "SatcatObjectDetail": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["CelesTrak SATCAT"]
+          },
+          "fetchedAt": {
+            "nullable": true,
+            "description": "When Kaksha downloaded the SATCAT these values come from; null before the first download",
+            "type": "string"
+          },
+          "noradId": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 999999999,
+            "description": "Satellite catalogue number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "objectId": {
+            "nullable": true,
+            "description": "International designator, YYYY-NNNP",
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["PAY", "R/B", "DEB", "UNK"]
+          },
+          "status": {
+            "nullable": true,
+            "description": "CelesTrak operational status code (celestrak.org/satcat/status.php); null when none is given",
+            "type": "string",
+            "enum": ["+", "-", "P", "B", "S", "X", "D", "?"]
+          },
+          "owner": {
+            "type": "string",
+            "description": "SATCAT owner code"
+          },
+          "launchDate": {
+            "nullable": true,
+            "type": "string",
+            "description": "UTC calendar date, YYYY-MM-DD"
+          },
+          "launchSite": {
+            "nullable": true,
+            "description": "SATCAT launch-site code",
+            "type": "string"
+          },
+          "launchSiteId": {
+            "nullable": true,
+            "description": "An LL2 location with that code, from the crosswalk",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "decayDate": {
+            "nullable": true,
+            "type": "string",
+            "description": "UTC calendar date, YYYY-MM-DD"
+          },
+          "periodMin": {
+            "nullable": true,
+            "type": "number"
+          },
+          "inclinationDeg": {
+            "nullable": true,
+            "type": "number"
+          },
+          "apogeeKm": {
+            "nullable": true,
+            "description": "Altitude, as SATCAT gives it",
+            "type": "number"
+          },
+          "perigeeKm": {
+            "nullable": true,
+            "type": "number"
+          },
+          "rcsM2": {
+            "nullable": true,
+            "description": "Radar cross-section; null when not public",
+            "type": "number"
+          },
+          "orbitCenter": {
+            "nullable": true,
+            "type": "string"
+          },
+          "launch": {
+            "nullable": true,
+            "description": "The LL2 launch matched to this object's launch group, if any",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "net": {
+                "type": "string",
+                "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+              },
+              "netPrecision": {
+                "nullable": true,
+                "description": "LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none",
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "abbrev": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": ["id", "abbrev", "name"],
+                "additionalProperties": false
+              },
+              "status": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "abbrev": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": ["id", "abbrev", "name"],
+                "additionalProperties": false,
+                "description": "LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success"
+              },
+              "designator": {
+                "nullable": true,
+                "description": "Kaksha's matched launch group, if any",
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": ["high", "medium", "low"],
+                "description": "A stated rule, not a probability; measured precision in docs/validation/launch-matching.md"
+              }
+            },
+            "required": ["id", "name", "net", "netPrecision", "status", "designator", "confidence"],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "source",
+          "fetchedAt",
+          "noradId",
+          "name",
+          "objectId",
+          "type",
+          "status",
+          "owner",
+          "launchDate",
+          "launchSite",
+          "launchSiteId",
+          "decayDate",
+          "periodMin",
+          "inclinationDeg",
+          "apogeeKm",
+          "perigeeKm",
+          "rcsM2",
+          "orbitCenter",
+          "launch"
+        ],
+        "additionalProperties": false,
+        "description": "One catalogued object (spec MAP-05)"
+      },
+      "LaunchDetail": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["The Space Devs Launch Library 2"]
+          },
+          "fetchedAt": {
+            "nullable": true,
+            "description": "When Kaksha last downloaded this launch record",
+            "type": "string"
+          },
+          "satcatFetchedAt": {
+            "nullable": true,
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "launch": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "LL2 launch id (UUID)"
+              },
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "abbrev": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": ["id", "abbrev", "name"],
+                "additionalProperties": false,
+                "description": "LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success"
+              },
+              "net": {
+                "type": "string",
+                "description": "No earlier than: the planned T-0, only as precise as netPrecision says"
+              },
+              "netPrecision": {
+                "nullable": true,
+                "description": "LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none",
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "abbrev": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": ["id", "abbrev", "name"],
+                "additionalProperties": false
+              },
+              "windowStart": {
+                "nullable": true,
+                "type": "string",
+                "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+              },
+              "windowEnd": {
+                "nullable": true,
+                "type": "string",
+                "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+              },
+              "provider": {
+                "nullable": true,
+                "type": "string"
+              },
+              "rocket": {
+                "nullable": true,
+                "type": "string"
+              },
+              "vehicleId": {
+                "nullable": true,
+                "description": "LL2 launcher configuration id; see /v1/vehicles/{id}",
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "mission": {
+                "nullable": true,
+                "type": "string"
+              },
+              "orbit": {
+                "nullable": true,
+                "description": "LL2 target orbit abbreviation, e.g. LEO, SSO, GTO",
+                "type": "string"
+              },
+              "padName": {
+                "nullable": true,
+                "type": "string"
+              },
+              "padLatDeg": {
+                "nullable": true,
+                "description": "Geodetic latitude as LL2 gives it",
+                "type": "number"
+              },
+              "padLonDeg": {
+                "nullable": true,
+                "description": "Longitude, east positive, as LL2 gives it",
+                "type": "number"
+              },
+              "siteId": {
+                "nullable": true,
+                "description": "LL2 location id; see /v1/launch-sites",
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "ll2LastUpdated": {
+                "type": "string",
+                "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+              },
+              "ll2Designator": {
+                "nullable": true,
+                "description": "LL2's own COSPAR launch designator, shown beside Kaksha's match; never an input to it",
+                "type": "string"
+              },
+              "siteName": {
+                "nullable": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "status",
+              "net",
+              "netPrecision",
+              "windowStart",
+              "windowEnd",
+              "provider",
+              "rocket",
+              "vehicleId",
+              "mission",
+              "orbit",
+              "padName",
+              "padLatDeg",
+              "padLonDeg",
+              "siteId",
+              "ll2LastUpdated",
+              "ll2Designator",
+              "siteName"
+            ],
+            "additionalProperties": false
+          },
+          "match": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LaunchMatch"
+              }
+            ]
+          },
+          "objects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "noradId": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "exclusiveMinimum": true,
+                  "maximum": 999999999,
+                  "description": "Satellite catalogue number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "objectId": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": ["PAY", "R/B", "DEB", "UNK"]
+                },
+                "status": {
+                  "nullable": true,
+                  "description": "CelesTrak operational status code (celestrak.org/satcat/status.php); null when none is given",
+                  "type": "string",
+                  "enum": ["+", "-", "P", "B", "S", "X", "D", "?"]
+                },
+                "decayDate": {
+                  "nullable": true,
+                  "type": "string",
+                  "description": "UTC calendar date, YYYY-MM-DD"
+                }
+              },
+              "required": ["noradId", "name", "objectId", "type", "status", "decayDate"],
+              "additionalProperties": false
+            },
+            "description": "SATCAT objects in the matched group, by designator"
+          }
+        },
+        "required": ["source", "fetchedAt", "satcatFetchedAt", "launch", "match", "objects"],
+        "additionalProperties": false,
+        "description": "One launch, with the objects matched to it (spec MAP-05)"
+      },
+      "SiteDetail": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["The Space Devs Launch Library 2, and CelesTrak SATCAT for catalogue counts"]
+          },
+          "fetchedAt": {
+            "type": "string",
+            "description": "When the site record was last updated (LL2 download or seed)"
+          },
+          "satcatFetchedAt": {
+            "nullable": true,
+            "type": "string",
+            "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+          },
+          "site": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "LL2 location id"
+              },
+              "name": {
+                "type": "string"
+              },
+              "countryCode": {
+                "nullable": true,
+                "description": "ISO 3166-1 alpha-3, as LL2 gives it",
+                "type": "string"
+              },
+              "latDeg": {
+                "type": "number"
+              },
+              "lonDeg": {
+                "type": "number"
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "satcatCode": {
+                "nullable": true,
+                "description": "CelesTrak SATCAT launch-site code, from the crosswalk",
+                "type": "string"
+              },
+              "from": {
+                "type": "string",
+                "enum": ["seed", "ll2"],
+                "description": "seed: not yet confirmed by an LL2 download"
+              },
+              "timezone": {
+                "nullable": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "countryCode",
+              "latDeg",
+              "lonDeg",
+              "active",
+              "satcatCode",
+              "from",
+              "timezone"
+            ],
+            "additionalProperties": false
+          },
+          "upcoming": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "net": {
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "netPrecision": {
+                  "nullable": true,
+                  "description": "LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"],
+                  "additionalProperties": false
+                },
+                "status": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"],
+                  "additionalProperties": false,
+                  "description": "LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success"
+                },
+                "designator": {
+                  "nullable": true,
+                  "description": "Kaksha's matched launch group, if any",
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name", "net", "netPrecision", "status", "designator"],
+              "additionalProperties": false
+            },
+            "description": "From the current upcoming list, soonest first"
+          },
+          "recent": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "net": {
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "netPrecision": {
+                  "nullable": true,
+                  "description": "LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"],
+                  "additionalProperties": false
+                },
+                "status": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"],
+                  "additionalProperties": false,
+                  "description": "LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success"
+                },
+                "designator": {
+                  "nullable": true,
+                  "description": "Kaksha's matched launch group, if any",
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name", "net", "netPrecision", "status", "designator"],
+              "additionalProperties": false
+            },
+            "description": "Flown launches Kaksha holds, newest first"
+          },
+          "catalogue": {
+            "nullable": true,
+            "description": "Every SATCAT object with this site code, shared by every LL2 location with the same code; null without a code",
+            "type": "object",
+            "properties": {
+              "launches": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "SATCAT launch groups with this site code"
+              },
+              "objects": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "onOrbit": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "firstLaunch": {
+                "nullable": true,
+                "type": "string",
+                "description": "UTC calendar date, YYYY-MM-DD"
+              },
+              "latestLaunch": {
+                "nullable": true,
+                "type": "string",
+                "description": "UTC calendar date, YYYY-MM-DD"
+              }
+            },
+            "required": ["launches", "objects", "onOrbit", "firstLaunch", "latestLaunch"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["source", "fetchedAt", "satcatFetchedAt", "site", "upcoming", "recent", "catalogue"],
+        "additionalProperties": false,
+        "description": "One launch site (spec MAP-05)"
+      },
+      "VehicleDetail": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["The Space Devs Launch Library 2"]
+          },
+          "fetchedAt": {
+            "nullable": true,
+            "description": "Latest download of either launch list",
+            "type": "string"
+          },
+          "id": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "name": {
+            "type": "string"
+          },
+          "providers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "heldSince": {
+            "nullable": true,
+            "description": "NET of the earliest flown launch Kaksha holds for this vehicle",
+            "type": "string"
+          },
+          "flown": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "success": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "failure": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "partialFailure": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": ["total", "success", "failure", "partialFailure"],
+            "additionalProperties": false,
+            "description": "Among the flown launches Kaksha holds (about the last 100 of all vehicles), not all time"
+          },
+          "upcoming": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "net": {
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "netPrecision": {
+                  "nullable": true,
+                  "description": "LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"],
+                  "additionalProperties": false
+                },
+                "status": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"],
+                  "additionalProperties": false,
+                  "description": "LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success"
+                },
+                "designator": {
+                  "nullable": true,
+                  "description": "Kaksha's matched launch group, if any",
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name", "net", "netPrecision", "status", "designator"],
+              "additionalProperties": false
+            }
+          },
+          "recent": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "net": {
+                  "type": "string",
+                  "description": "ISO 8601 UTC, e.g. 2026-11-12T04:11:25.732896Z"
+                },
+                "netPrecision": {
+                  "nullable": true,
+                  "description": "LL2 NET precision (config/net_precisions), e.g. MIN, DAY, Q1; null when LL2 gives none",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"],
+                  "additionalProperties": false
+                },
+                "status": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "abbrev": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "abbrev", "name"],
+                  "additionalProperties": false,
+                  "description": "LL2 launch status (config/launch_statuses), e.g. Go, TBD, Success"
+                },
+                "designator": {
+                  "nullable": true,
+                  "description": "Kaksha's matched launch group, if any",
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name", "net", "netPrecision", "status", "designator"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "fetchedAt",
+          "id",
+          "name",
+          "providers",
+          "heldSince",
+          "flown",
+          "upcoming",
+          "recent"
+        ],
+        "additionalProperties": false,
+        "description": "One launch vehicle configuration (spec MAP-05)"
+      },
+      "OwnerDetail": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["CelesTrak SATCAT"]
+          },
+          "fetchedAt": {
+            "nullable": true,
+            "description": "When Kaksha downloaded the SATCAT these values come from; null before the first download",
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Every object with this owner, decayed ones included"
+          },
+          "onOrbit": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "active": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "byType": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["PAY", "R/B", "DEB", "UNK"]
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["type", "count"],
+              "additionalProperties": false
+            },
+            "description": "In orbit, most first"
+          },
+          "firstLaunch": {
+            "nullable": true,
+            "type": "string",
+            "description": "UTC calendar date, YYYY-MM-DD"
+          },
+          "latestLaunch": {
+            "nullable": true,
+            "type": "string",
+            "description": "UTC calendar date, YYYY-MM-DD"
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "launchSiteId": {
+                  "nullable": true,
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "objects": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["code", "launchSiteId", "objects"],
+              "additionalProperties": false
+            },
+            "description": "Where this owner's objects were launched from, most first"
+          }
+        },
+        "required": [
+          "source",
+          "fetchedAt",
+          "code",
+          "total",
+          "onOrbit",
+          "active",
+          "byType",
+          "firstLaunch",
+          "latestLaunch",
+          "sites"
+        ],
+        "additionalProperties": false,
+        "description": "One SATCAT owner: a country or an organisation (spec MAP-05)"
       }
     }
   },
@@ -2667,6 +5853,439 @@
             }
           },
           "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalogue/summary": {
+      "get": {
+        "summary": "Catalogue counts by status, type and owner (CelesTrak SATCAT)",
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueSummary"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified since the ETag in If-None-Match",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Not modified since the ETag in If-None-Match"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalogue/objects": {
+      "get": {
+        "summary": "Status, type and owner of every object in orbit (CelesTrak SATCAT)",
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueObjects"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not modified since the ETag in If-None-Match",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "Not modified since the ETag in If-None-Match"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalogue/objects/{noradId}": {
+      "get": {
+        "summary": "One catalogued object, with the launch matched to it (CelesTrak SATCAT, spec MAP-05)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "maximum": 999999999
+            },
+            "in": "path",
+            "name": "noradId",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SatcatObjectDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalogue/owners/{code}": {
+      "get": {
+        "summary": "One SATCAT owner, a country or an organisation: counts and launch sites (spec MAP-05)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z0-9]{1,6}$"
+            },
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "description": "SATCAT owner code (celestrak.org/satcat/sources.php), e.g. US, PRC, ESA"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/launches": {
+      "get": {
+        "summary": "Upcoming orbital launches (Launch Library 2), with recent status changes",
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Launches"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/launch-sites": {
+      "get": {
+        "summary": "Launch sites: the SATCAT crosswalk seed and Launch Library 2 locations",
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LaunchSites"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/launches/recent": {
+      "get": {
+        "summary": "Flown orbital launches Kaksha holds, with the SATCAT objects matched to each (spec MAP-04)",
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecentLaunches"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/launches/{id}": {
+      "get": {
+        "summary": "One launch, with its SATCAT match and objects (spec MAP-05)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LaunchDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/launch-sites/{id}": {
+      "get": {
+        "summary": "One launch site: its launches, and SATCAT counts for its site code (spec MAP-05)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "maximum": 1000000
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/vehicles/{id}": {
+      "get": {
+        "summary": "One launch vehicle (LL2 launcher configuration) and its launches Kaksha holds (spec MAP-05)",
+        "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "maximum": 1000000
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/launches/stream": {
+      "get": {
+        "summary": "Launch status changes as Server-Sent Events (text/event-stream)",
+        "description": "Each change is an event named \"status\" whose data is a LaunchStatusChange and whose id is the change id. Pass ?after=<lastChangeId from /v1/launches>; on reconnect the browser sends Last-Event-ID, which wins.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,18}$"
+            },
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "description": "Replay changes after this id; a Last-Event-ID header takes precedence"
+          }
+        ],
+        "responses": {
+          "503": {
             "description": "Default Response",
             "content": {
               "application/json": {

@@ -45,17 +45,25 @@ function eventMarkers(events: readonly ChartEvent[]): uPlot.Plugin {
         ctx.save();
         ctx.strokeStyle = tokenCss('--color-accent');
         ctx.fillStyle = tokenCss('--color-ink-2');
-        ctx.lineWidth = 1.5 * dpr;
+        ctx.lineWidth = 1 * dpr;
         ctx.setLineDash([4 * dpr, 3 * dpr]);
         ctx.font = `${11 * dpr}px ${tokenCss('--font-body')}`;
-        for (const e of events) {
+        // Every event gets its line; a label only where it clears the previous one, so dense
+        // histories (the ISS reboosts) stay readable. The events table lists every one in text.
+        let labelEnd = Number.NEGATIVE_INFINITY;
+        for (const e of [...events].sort((a, b) => a.tS - b.tS)) {
           const x = u.valToPos(e.tS, 'x', true);
           if (x < u.bbox.left || x > u.bbox.left + u.bbox.width) continue;
           ctx.beginPath();
           ctx.moveTo(x, u.bbox.top);
           ctx.lineTo(x, u.bbox.top + u.bbox.height);
           ctx.stroke();
-          ctx.fillText(e.label, x + 4 * dpr, u.bbox.top + 12 * dpr);
+          const width = ctx.measureText(e.label).width;
+          const left = x + 4 * dpr;
+          if (left > labelEnd && left + width < u.bbox.left + u.bbox.width) {
+            ctx.fillText(e.label, left, u.bbox.top + 12 * dpr);
+            labelEnd = left + width + 8 * dpr;
+          }
         }
         ctx.restore();
       },

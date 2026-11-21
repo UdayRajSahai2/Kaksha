@@ -1,6 +1,7 @@
 /** Find a satellite by catalogue number or name (API search) and select it. */
 import { useEffect, useId, useState } from 'react';
 import { useSatelliteSearch } from '../app/api.ts';
+import { Icon } from '../components/Icon.tsx';
 import { useKaksha } from '../state/store.ts';
 
 const DEBOUNCE_MS = 250;
@@ -21,15 +22,18 @@ export function SearchBox() {
       <label className="field__label" htmlFor={id}>
         Find a satellite
       </label>
-      <input
-        id={id}
-        className="input"
-        type="search"
-        placeholder="Name or catalogue number, e.g. ISS or 25544"
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        autoComplete="off"
-      />
+      <div className="input-search">
+        <Icon name="search" />
+        <input
+          id={id}
+          className="input"
+          type="search"
+          placeholder="Name or catalogue number, e.g. ISS or 25544"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          autoComplete="off"
+        />
+      </div>
       {q !== '' && (
         <ul className="results" aria-label="Search results">
           {search.isError && <li className="field__error">Search failed: {search.error.message}</li>}

@@ -8,6 +8,7 @@ import { ommFromElementSet } from '@kaksha/shared';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useSatellite } from '../app/api.ts';
+import { Icon } from '../components/Icon.tsx';
 import { PassesPanel } from '../components/PassesPanel.tsx';
 import { age, utc } from '../lib/format.ts';
 import { useKaksha } from '../state/store.ts';
@@ -51,22 +52,27 @@ export function PassesView() {
 
   return (
     <main className="container main passes-view">
-      <h1 className="page-title">Pass planner</h1>
-      <p className="notice">
-        Screening-grade predictions from public element sets with SGP4. Times shift by seconds as elements
-        age; check again close to the pass. Not for operational use.
-      </p>
+      <header className="page-head">
+        <h1 className="page-title">Pass planner</h1>
+        <p className="notice">
+          <Icon name="info" />
+          <span>
+            Screening-grade predictions from public element sets with SGP4. Times shift by seconds as elements
+            age; check again close to the pass. Not for operational use.
+          </span>
+        </p>
+      </header>
       <section className="panel" aria-label="Satellite">
         <div className="panel__body passes-view__pick">
           <SearchBox />
           <div className="field">
             <span className="field__label">Satellite</span>
             {noradId === null ? (
-              <p className="panel__meta">None chosen. Search, or pick one on the globe.</p>
+              <p className="sat-chosen panel__meta">None chosen. Search, or pick one on the globe.</p>
             ) : detail.isError ? (
-              <p className="field__error">{detail.error.message}</p>
+              <p className="sat-chosen field__error">{detail.error.message}</p>
             ) : (
-              <p>
+              <p className="sat-chosen">
                 <strong>{element?.objectName ?? 'Loading…'}</strong>{' '}
                 <span className="measured panel__meta">{noradId}</span>
               </p>
@@ -74,7 +80,7 @@ export function PassesView() {
           </div>
           <fieldset className="fieldset">
             <legend className="field__label">Window</legend>
-            <div className="button-row">
+            <div className="segmented">
               {WINDOWS_H.map((h) => (
                 <button
                   key={h}

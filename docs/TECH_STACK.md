@@ -65,7 +65,8 @@ Installed for this project (11 November 2026): **pnpm 12.18.0**, **PostgreSQL 18
 | Custom plots and map | d3 modules: d3-scale, d3-shape, d3-geo | 4.0.3 / – / 3.1.2 | Sky plot, RTN plot, histograms and the canvas world map; import only the modules used |
 | Styling | CSS Modules + `tokens.css` | | No Tailwind, no component library; tokens shared with three.js |
 | Map data and textures | Natural Earth via world-atlas (land 1:110m), decoded with topojson-client; NASA public-domain imagery later | 2.0.2 / 3.1.0 | No tile server, no licence risk (Natural Earth is public domain; both packages ISC) |
-| Fonts | Host Grotesk and Atkinson Hyperlegible Mono, self-hosted through Fontsource | 5.3.0 | The Console design theme's faces (OFL); self-hosted, so no visitor request goes to a font CDN |
+| Icons | Tabler Icons for React (`@tabler/icons-react`), imported per icon | 3.50.0 | MIT; one consistent 24-grid line set, tree-shaken so only the icons used are bundled; wrapped in `components/Icon.tsx` so call sites name a role, not a glyph |
+| Fonts | Host Grotesk (text), Geist Mono (figures, times, coordinates), Space Grotesk (wordmark only), self-hosted through Fontsource | 5.3.0 | All OFL; Geist Mono replaced Atkinson Hyperlegible Mono in the Mission night design pass for tighter tabular figures; self-hosted, so no visitor request goes to a font CDN |
 
 ### API (`apps/api`)
 
@@ -117,7 +118,7 @@ Installed for this project (11 November 2026): **pnpm 12.18.0**, **PostgreSQL 18
 | Containers | Docker Compose (`infra/docker-compose.yml`) | Week 13: the telemetry database; week 14: the whole stack. Docker Desktop costs RAM, so only what needs it runs there |
 | Secrets | `.env` (gitignored) + `.env.example` | Space-Track credentials never in git |
 | Demo hosting | One VPS running `infra/compose.stack.yml`, chosen and paid for by the operator | Runbook in `docs/deploy.md` |
-| Web server and API proxy in the stack | Caddy, `caddy:2.11.7-alpine` | **Added in week 14, pending approval.** Serves the built web app and proxies `/v1` (with WebSockets) to the API on one origin; a few lines of config. Alternative: nginx |
+| Web server and API proxy in the stack | Caddy, `caddy:2.11.7-alpine` | Approved 21 Nov 2026 ([ADR-0011](decisions/ADR-0011-caddy-web-server.md)). Serves the built web app and proxies `/v1` (with WebSockets) to the API on one origin; a few lines of config. Alternative: nginx |
 | Container base | `node:24.22.1-bookworm-slim`, `postgres:18.6-bookworm` | Node runs the TypeScript sources directly, as in development; Postgres matches the native install |
 
 ---

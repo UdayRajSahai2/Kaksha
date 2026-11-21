@@ -13,3 +13,4 @@ playwright-report/
 test-results/
 .hallmark/shots/
 *.bsp
+.hallmark/

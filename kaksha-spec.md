@@ -54,6 +54,16 @@ If behind, protect in this order: (1) correct core, weeks 1–3; (2) globe and p
 | 13 | Telemetry sim, CCSDS, ingest, TimescaleDB, alarms | Injected faults raise the expected alarms |
 | 14 | CZML, Known limits, README, ADRs, demo deploy, video | A stranger runs it with one command and understands it in five minutes |
 
+### Milestones (phases 2 and 3)
+
+| Week | Focus | Done when |
+| --- | --- | --- |
+| 15–16 | Sun, Moon and planets (astronomy-engine), ICRF ↔ TEME module, Beyond Earth view, Horizons client and job (BEY-01 to BEY-06) | Bodies agree with Skyfield within the stated tolerance |
+| 17 | Close phase 2: fetch Horizons once, check paths and labels on real data | 15 spacecraft stored; past and predicted paths drawn differently; validation note written |
+| 18 | CelesTrak SATCAT ingestion, status counts (MAP-01), Industry view with the d3-geo canvas map, density bins and points (MAP-02, MAP-06) | Every count shows source, definition and time; bins switch to points when zoomed in or filtered |
+| 19 | Launch Library 2 client (terms checked first), launch-site seed, launches with T-minus, SSE status updates (MAP-03) | A status change reaches an open page without a reload; the client stays inside LL2 limits |
+| 20 | Launch-to-object matching with confidence (MAP-04), detail panels (MAP-05) | Matching tested on past launches with stated precision; every panel ends with source and time |
+
 ---
 
 ## 3. Requirements
@@ -111,6 +121,7 @@ If behind, protect in this order: (1) correct core, weeks 1–3; (2) globe and p
 | WEB-11 | Screening-grade notice wherever positions and conjunctions are shown |
 | WEB-12 | Views: globe, map, pass planner, orbit analytics, conjunctions, telemetry, Known limits, Data sources |
 | WEB-13 | Astro workbench: a page that runs `packages/astro` in the browser on a pasted element set (position, vectors, ground track, element age) and re-runs the SGP4 verification set live. Each new astro capability gets a panel here when it lands, so it can be checked by eye before its product view exists |
+| WEB-14 | Help page: what each view shows, what every control does, and where each number comes from; rendered from `docs/help.md` like Known limits, so the app and the repository say the same thing (added 21 Nov 2026 at the user's request) |
 
 ### 3.5 Passes, eclipses, Doppler
 
@@ -209,7 +220,14 @@ Measured on the dev laptop and recorded in the repo. Starting targets; adjust to
 
 ## 5. Design system
 
-Not chosen yet. A design pass happens before week 6 (the first real UI) and writes the tokens here. Fixed constraints for that pass:
+Chosen: **Mission night**, dark first with a designed daylight mode. Tokens live in `apps/web/src/styles/tokens.css`; this is the summary.
+
+- Colour comes from the brand mark. The ring's teal (`--color-accent`) marks what the visitor is tracking: the selection, the selected orbit, the primary action and focus. The planet's ink is the text. Amber (`--color-warn`) and red (`--color-bad`) mean only a caution, an alarm or a close approach; the mark's amber satellite stays in the mark.
+- Surfaces are a blue-black night (hue 258) that lightens as it rises toward the viewer; one containment layer, radii 16 / 10 / 6 px by nesting level.
+- Type: Host Grotesk for text, Geist Mono for every figure, time and coordinate, Space Grotesk for the wordmark.
+- Orbit classes keep the Okabe-Ito palette in both modes.
+
+Fixed constraints the pass kept:
 
 - Reads as an operations console, not a game or a toy
 - Colour-blind-safe categorical palette; warning and critical colours reserved for alarms and close approaches

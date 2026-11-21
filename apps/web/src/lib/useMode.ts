@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 export type Mode = 'light' | 'dark';
 const KEY = 'kaksha-mode';
-const query = () => window.matchMedia('(prefers-color-scheme: light)');
 
 function stored(): Mode | null {
   try {
@@ -13,19 +12,18 @@ function stored(): Mode | null {
   }
 }
 
-/** The colour mode in effect: the visitor's choice if made, else the system's. */
+/**
+ * The colour mode in effect: the visitor's choice if made, else dark. The console is dark
+ * first, like an operations room; daylight is one click away and remembered.
+ */
 export function useMode(): { mode: Mode; toggle: () => void } {
-  const [chosen, setChosen] = useState<Mode | null>(stored);
-  const [system, setSystem] = useState<Mode>(() => (query().matches ? 'light' : 'dark'));
+  const [chosen, setChosen] = useState<Mode | null>(() => {
+    const s = stored();
+    if (s !== null) document.documentElement.dataset.mode = s;
+    return s;
+  });
+  const mode = chosen ?? 'dark';
 
-  useEffect(() => {
-    const mq = query();
-    const onChange = () => setSystem(mq.matches ? 'light' : 'dark');
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-
-  const mode = chosen ?? system;
   const toggle = useCallback(() => {
     const next: Mode = mode === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.mode = next;

@@ -8,6 +8,7 @@ import { useMemo } from 'react';
 import { Link, useParams } from 'react-router';
 import { useDerivedHistory, useOrbitEvents, useSatellite } from '../app/api.ts';
 import { type ChartEvent, TrendChart } from '../charts/TrendChart.tsx';
+import { HeadIcon, Icon } from '../components/Icon.tsx';
 import { fixed, utc } from '../lib/format.ts';
 import { withGaps } from '../lib/series.ts';
 import type { Mode } from '../lib/useMode.ts';
@@ -51,17 +52,39 @@ export function OrbitHistoryView({ mode }: { readonly mode: Mode }) {
 
   return (
     <main className="container main history-view">
-      <h1 className="page-title">Orbit history: {name}</h1>
-      <p className="notice">
-        Mean elements derived from each published element set, and manoeuvres found by a statistical detector.
-        Detections can be wrong; each shows its confidence and the element sets it falls between.
-      </p>
+      <header className="page-head">
+        <h1 className="page-title">Orbit history: {name}</h1>
+        <p className="notice">
+          <Icon name="info" />
+          <span>
+            Mean elements derived from each published element set, and manoeuvres found by a statistical
+            detector. Detections can be wrong; each shows its confidence and the element sets it falls
+            between.
+          </span>
+        </p>
+      </header>
       {noradId === null ? (
-        <p className="field__error">The address needs a catalogue number, such as /sat/25544.</p>
+        <section className="panel">
+          <div className="state" role="alert">
+            <p className="field__error">The address needs a catalogue number, such as /sat/25544.</p>
+          </div>
+        </section>
       ) : loading ? (
-        <p className="panel__meta">Loading history…</p>
+        <section className="panel" aria-label="Loading">
+          <div className="state" role="status">
+            <span className="loading-line">
+              <span className="spinner" aria-hidden="true" />
+              Loading history…
+            </span>
+          </div>
+        </section>
       ) : derived.isError || detail.isError ? (
-        <p className="field__error">{(derived.error ?? detail.error)?.message}</p>
+        <section className="panel">
+          <div className="state" role="alert">
+            <p className="state__title">The history could not be loaded</p>
+            <p className="field__error">{(derived.error ?? detail.error)?.message}</p>
+          </div>
+        </section>
       ) : items.length < MIN_POINTS ? (
         <section className="panel">
           <div className="state">
@@ -77,7 +100,10 @@ export function OrbitHistoryView({ mode }: { readonly mode: Mode }) {
         <>
           <section className="panel" aria-label="Trends">
             <div className="panel__head">
-              <h2>Trends</h2>
+              <h2>
+                <HeadIcon name="trend" />
+                Trends
+              </h2>
               <span className="panel__meta">
                 {items.length.toLocaleString('en')} element sets, {utc(Date.parse(items[0]?.epoch ?? ''))} to{' '}
                 {utc(Date.parse(items.at(-1)?.epoch ?? ''))}
@@ -128,7 +154,10 @@ export function OrbitHistoryView({ mode }: { readonly mode: Mode }) {
           {noradId !== null ? <DecayPanel noradId={noradId} /> : null}
           <section className="panel" aria-labelledby="events-title">
             <div className="panel__head">
-              <h2 id="events-title">Detected manoeuvres</h2>
+              <h2 id="events-title">
+                <HeadIcon name="history" />
+                Detected manoeuvres
+              </h2>
               <span className="panel__meta">Detector {events.data?.detectorVersion ?? '—'}</span>
             </div>
             {(events.data?.items.length ?? 0) === 0 ? (
@@ -147,7 +176,7 @@ export function OrbitHistoryView({ mode }: { readonly mode: Mode }) {
                         Step
                       </th>
                       <th scope="col" className="num">
-                        Robust z
+                        Step / noise
                       </th>
                       <th scope="col">Confidence</th>
                     </tr>
@@ -183,7 +212,10 @@ export function OrbitHistoryView({ mode }: { readonly mode: Mode }) {
             {items.some((i) => i.source === 'spacetrack')
               ? ' and Space-Track history (this local instance only)'
               : ''}
-            . <Link to={noradId === null ? '/' : `/passes?sat=${noradId}`}>Passes</Link> ·{' '}
+            .
+          </p>
+          <p className="footer__links">
+            <Link to={noradId === null ? '/' : `/passes?sat=${noradId}`}>Passes</Link>
             <Link to="/limits">Known limits</Link>
           </p>
         </div>

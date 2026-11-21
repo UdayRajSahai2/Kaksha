@@ -27,6 +27,8 @@
     "screen": "pnpm --filter @kaksha/worker screen",
     "spacetrack:snapshot": "pnpm --filter @kaksha/worker spacetrack:snapshot",
     "validate:conjunctions": "pnpm --filter @kaksha/worker validate:conjunctions",
+    "validate:launch-matching": "pnpm --filter @kaksha/worker validate:launch-matching",
+    "validate:horizons": "pnpm --filter @kaksha/worker validate:horizons",
     "sim": "pnpm --filter @kaksha/telemetry-sim start",
     "telemetry:db": "docker compose -f infra/docker-compose.yml --env-file .env up -d --wait telemetry-db",
     "telemetry:migrate": "pnpm --filter @kaksha/api telemetry:migrate",

@@ -17,8 +17,10 @@ import {
   type ZodTypeProvider,
 } from 'fastify-type-provider-zod';
 import type { Db, Source } from './db/queries.ts';
+import { catalogueRoutes } from './routes/catalogue.ts';
 import { elementRoutes } from './routes/elements.ts';
 import { healthRoutes } from './routes/health.ts';
+import { type LaunchRouteOptions, launchRoutes } from './routes/launches.ts';
 import { satelliteRoutes } from './routes/satellites.ts';
 import { spaceWeatherRoutes } from './routes/space-weather.ts';
 import { spacecraftRoutes } from './routes/spacecraft.ts';
@@ -37,6 +39,8 @@ export type AppOptions = {
   readonly trustProxy?: boolean;
   /** Telemetry routes are registered only when a telemetry database is configured. */
   readonly telemetry?: TelemetryContext;
+  /** Poll and heartbeat intervals of the launch stream; tests shorten them. */
+  readonly launchStream?: LaunchRouteOptions;
 };
 
 export type AppContext = { readonly db: Db; readonly sources: readonly Source[] };
@@ -109,6 +113,8 @@ export async function buildApp(options: AppOptions) {
   await app.register(elementRoutes(context), { prefix: '/v1' });
   await app.register(spaceWeatherRoutes(context), { prefix: '/v1' });
   await app.register(spacecraftRoutes(context), { prefix: '/v1' });
+  await app.register(catalogueRoutes(context), { prefix: '/v1' });
+  await app.register(launchRoutes(context, options.launchStream), { prefix: '/v1' });
   if (options.telemetry !== undefined) {
     await app.register(websocket);
     await app.register(telemetryRoutes(options.telemetry), { prefix: '/v1' });

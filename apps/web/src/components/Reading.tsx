@@ -1,6 +1,7 @@
 import type { EclipseInterval, Geodetic } from '@kaksha/astro';
 import { radToDeg } from '@kaksha/astro';
 import { age, latitude, longitude, utc, withUnit } from '../lib/format.ts';
+import { HeadIcon } from './Icon.tsx';
 import styles from './Reading.module.css';
 
 type Props = {
@@ -22,7 +23,10 @@ export function Reading({ title, geodetic, error, tMs, epochMs, sunlit, nextShad
   return (
     <section className="panel" aria-labelledby="reading-title">
       <div className="panel__head">
-        <h2 id="reading-title">Sub-satellite point</h2>
+        <h2 id="reading-title">
+          <HeadIcon name="target" />
+          Sub-satellite point
+        </h2>
         <span className="panel__meta">{title}</span>
       </div>
       {geodetic ? (

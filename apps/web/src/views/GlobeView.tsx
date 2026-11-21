@@ -16,21 +16,19 @@ import { ommFromElementSet } from '@kaksha/shared';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { useLatestElements } from '../app/api.ts';
+import { HeadIcon, Icon } from '../components/Icon.tsx';
 import { type FrameStats, Globe } from '../globe/Globe.tsx';
 import { utc } from '../lib/format.ts';
 import { groundTrack, type TrackPoint } from '../lib/groundTrack.ts';
 import { orbitLineEcefKm } from '../lib/orbitLine.ts';
 import type { Mode } from '../lib/useMode.ts';
 import { CatalogueMap } from '../map/CatalogueMap.tsx';
-import { simTimeMs, useKaksha } from '../state/store.ts';
-import { SnapshotEngine } from '../workers/engine.ts';
-import { PropagationPool } from '../workers/pool.ts';
+import { useKaksha } from '../state/store.ts';
+import { useCatalogue } from '../workers/useCatalogue.ts';
 import { SearchBox } from './SearchBox.tsx';
 import { SelectionPanel } from './SelectionPanel.tsx';
 import { TimeBar, useSimTime } from './TimeBar.tsx';
 
-/** Propagation rate: 10 Hz (spec WEB-04). */
-const PROPAGATE_EVERY_MS = 100;
 /** The selected object's orbit line and ground track are redrawn when time moves this far. */
 const PATH_REFRESH_SIM_MS = 20_000;
 const ORBIT_LINE_SAMPLES = 240;
@@ -41,51 +39,6 @@ const CLASS_LABEL: Record<OrbitClass, string> = {
   GEO: 'GEO, 35,786 ± 200 km',
   HEO: 'HEO, e ≥ 0.25',
 };
-
-type Catalogue = {
-  readonly engine: SnapshotEngine;
-  readonly classes: Uint8Array;
-  readonly workerCount: number;
-};
-
-function useCatalogue(items: readonly ElementSet[] | undefined): Catalogue | null {
-  const [catalogue, setCatalogue] = useState<Catalogue | null>(null);
-  useEffect(() => {
-    if (items === undefined) return;
-    let pool: PropagationPool | null = null;
-    let cancelled = false;
-    void PropagationPool.start(items).then((started) => {
-      pool = started.pool;
-      if (cancelled) {
-        pool.stop();
-        return;
-      }
-      setCatalogue({
-        engine: new SnapshotEngine(started.pool),
-        classes: started.classes,
-        workerCount: started.pool.workers,
-      });
-    });
-    return () => {
-      cancelled = true;
-      pool?.stop();
-      setCatalogue(null);
-    };
-  }, [items]);
-
-  // Keep a snapshot just ahead of the drawn time while playing, so the globe interpolates
-  // between two real ones instead of extrapolating.
-  useEffect(() => {
-    if (catalogue === null) return;
-    const id = window.setInterval(() => {
-      const s = useKaksha.getState();
-      const ahead = s.playing ? PROPAGATE_EVERY_MS : 0;
-      catalogue.engine.request(Math.round(simTimeMs(s, Date.now() + ahead)));
-    }, PROPAGATE_EVERY_MS);
-    return () => window.clearInterval(id);
-  }, [catalogue]);
-  return catalogue;
-}
 
 function epochSummary(items: readonly ElementSet[]) {
   const epochs = items.map((e) => Date.parse(e.epoch)).sort((a, b) => a - b);
@@ -173,88 +126,107 @@ export function GlobeView({ mode }: { readonly mode: Mode }) {
 
   return (
     <main className="container main globe-view">
-      <p className="notice">
-        Screening-grade positions from public element sets with SGP4, typically good to about a kilometre at
-        epoch and worse as the elements age. Not for operational use.
-      </p>
+      <header className="page-head">
+        <h1 className="visually-hidden">Globe</h1>
+        <p className="notice">
+          <Icon name="info" />
+          <span>
+            Screening-grade positions from public element sets with SGP4, typically good to about a kilometre
+            at epoch and worse as the elements age. Not for operational use.
+          </span>
+        </p>
+      </header>
       <div className="globe-layout">
         <div className="globe-layout__scene">
-          <section className="panel globe-panel" aria-label="Globe">
-            {catalogue === null ? (
-              <div className="state">
-                <p className="state__title">
-                  {latest.isPending ? 'Loading element sets…' : 'Starting propagation workers…'}
-                </p>
-              </div>
-            ) : (
-              <Globe
-                engine={catalogue.engine}
-                classes={catalogue.classes}
-                classMask={classMask}
-                selectedIndex={selectedIndex}
-                orbitLine={paths.orbit}
-                uncertaintyKm={staleness?.uncertainty?.p95Km ?? null}
-                mode={mode}
-                onPick={pick}
-                onStats={setStats}
-              />
-            )}
-          </section>
-          <section className="panel" aria-label="Map">
-            <div className="panel__head">
-              <h2>Map</h2>
-              <span className="panel__meta">Equirectangular · same positions as the globe</span>
+          <section className="stage" aria-label="Globe">
+            <div className="globe-panel">
+              {catalogue === null ? (
+                <div className="state state--center" role="status">
+                  <span className="spinner" aria-hidden="true" />
+                  <p className="state__title">
+                    {latest.isPending ? 'Loading element sets…' : 'Starting propagation workers…'}
+                  </p>
+                </div>
+              ) : (
+                <Globe
+                  engine={catalogue.engine}
+                  classes={catalogue.classes}
+                  classMask={classMask}
+                  selectedIndex={selectedIndex}
+                  orbitLine={paths.orbit}
+                  uncertaintyKm={staleness?.uncertainty?.p95Km ?? null}
+                  mode={mode}
+                  onPick={pick}
+                  onStats={setStats}
+                />
+              )}
             </div>
-            {catalogue && (
-              <CatalogueMap
-                engine={catalogue.engine}
-                classes={catalogue.classes}
-                classMask={classMask}
-                selectedIndex={selectedIndex}
-                track={paths.track}
-                mode={mode}
-                onPick={pick}
-              />
-            )}
-          </section>
-        </div>
-        <aside className="globe-layout__side">
-          <section className="panel" aria-label="Find and filter">
-            <div className="panel__body">
-              <SearchBox />
-              <fieldset className="fieldset">
-                <legend className="field__label">Orbit classes shown</legend>
+            <div className="stage__hud stage__hud--top">
+              <fieldset className="class-filters">
+                <legend className="visually-hidden">Orbit classes shown</legend>
                 {ORBIT_CLASSES.map((c, i) => (
-                  <label key={c} className="legend-row">
+                  <label key={c} className="class-filter">
                     <input type="checkbox" checked={visibleClasses.has(c)} onChange={() => toggleClass(c)} />
                     <span className={`swatch swatch--${c.toLowerCase()}`} aria-hidden="true" />
                     <span>{CLASS_LABEL[c]}</span>
-                    <span className="measured panel__meta">{(counts[i] ?? 0).toLocaleString('en')}</span>
+                    <span className="measured class-filter__count">
+                      {(counts[i] ?? 0).toLocaleString('en')}
+                    </span>
                   </label>
                 ))}
               </fieldset>
             </div>
-          </section>
-          <SelectionPanel element={selectedElement} satellite={selectedSatellite} tMs={tMs} />
-          <section className="panel" aria-label="Performance">
-            <div className="panel__body">
-              <p className="panel__meta measured">
+            <section className="stage__hud stage__hud--foot" aria-label="Performance">
+              <span className="measured">
                 {catalogue
-                  ? `${catalogue.classes.length.toLocaleString('en')} objects · ${catalogue.workerCount} workers`
+                  ? `${catalogue.classes.length.toLocaleString('en')} objects on ${catalogue.workerCount} workers`
                   : '—'}
-                <br />
+              </span>
+              <span className="measured">
                 Propagation {propagationMs === null ? '—' : `${propagationMs.toFixed(1)} ms`} per snapshot
                 <br />
                 Frame{' '}
                 {stats
-                  ? `${stats.frameCpuMs.toFixed(1)} ms CPU · ${stats.fps.toFixed(0)} fps`
+                  ? `${stats.frameCpuMs.toFixed(1)} ms CPU per frame, ${stats.fps.toFixed(0)} fps`
                   : 'idle (still)'}
-              </p>
+              </span>
+            </section>
+          </section>
+        </div>
+        <aside className="globe-layout__side">
+          <section className="panel" aria-label="Find a satellite">
+            <div className="panel__body">
+              <SearchBox />
             </div>
           </section>
+          <SelectionPanel element={selectedElement} satellite={selectedSatellite} tMs={tMs} />
         </aside>
       </div>
       <TimeBar />
+      <section className="panel" aria-label="Map">
+        <div className="panel__head">
+          <h2>
+            <HeadIcon name="map" />
+            Map
+          </h2>
+          <span className="panel__meta">Equirectangular, the same positions as the globe</span>
+        </div>
+        {catalogue ? (
+          <CatalogueMap
+            engine={catalogue.engine}
+            classes={catalogue.classes}
+            classMask={classMask}
+            selectedIndex={selectedIndex}
+            track={paths.track}
+            mode={mode}
+            onPick={pick}
+          />
+        ) : (
+          <div className="state">
+            <p className="state__title">The map draws once the propagation workers start</p>
+          </div>
+        )}
+      </section>
       <footer className="footer">
         <div className="footer__inner">
           <p>
@@ -265,8 +237,8 @@ export function GlobeView({ mode }: { readonly mode: Mode }) {
             . Model: SGP4 (satellite.js 7.1.0); Earth-fixed frame by GMST rotation only. Coastlines: Natural
             Earth. Orbit classes follow the IADC protected regions.
           </p>
-          <p>
-            <Link to="/limits">Known limits</Link> ·{' '}
+          <p className="footer__links">
+            <Link to="/limits">Known limits</Link>
             <a href={DATA_SOURCES} target="_blank" rel="noopener noreferrer">
               Data sources
             </a>

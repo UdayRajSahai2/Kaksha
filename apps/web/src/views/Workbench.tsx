@@ -110,9 +110,10 @@ export function Workbench({ mode }: { readonly mode: Mode }) {
 
   return (
     <>
-      <h1 className="container page-title">Astro workbench</h1>
-
       <main className="container main">
+        <header className="page-head">
+          <h1 className="page-title">Astro workbench</h1>
+        </header>
         <div className="workspace">
           <div className="column">
             <ElementSetPanel text={text} parsed={parsed} onText={setText} />
