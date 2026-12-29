@@ -12,20 +12,21 @@ import { bisect } from './roots.ts';
 import { propagateTeme, type Sgp4Satellite } from './sgp4.ts';
 import { sunPositionTemeKm } from './sun.ts';
 import { type UtcMs, utcMs } from './time.ts';
-import type { Vec3 } from './vectors.ts';
+import type { Frame, Vec3 } from './vectors.ts';
 
 /**
  * Positive when sunlit, negative in shadow, zero on the shadow boundary; continuous, so its
  * sign changes can be bracketed. Behind the Earth it is the distance from the shadow axis
  * minus the shadow radius; on the day side, the distance from the Earth's centre minus it.
+ * Any Earth-centred frame will do, as long as both vectors are in it.
  */
-export function shadowMarginKm(posTemeKm: Vec3<'teme', 'km'>, sunTemeKm: Vec3<'teme', 'km'>): number {
-  const sunNorm = Math.hypot(sunTemeKm.x, sunTemeKm.y, sunTemeKm.z);
-  const sx = sunTemeKm.x / sunNorm;
-  const sy = sunTemeKm.y / sunNorm;
-  const sz = sunTemeKm.z / sunNorm;
-  const along = posTemeKm.x * sx + posTemeKm.y * sy + posTemeKm.z * sz;
-  const r = Math.hypot(posTemeKm.x, posTemeKm.y, posTemeKm.z);
+export function shadowMarginKm<F extends Frame>(posKm: Vec3<F, 'km'>, sunKm: Vec3<F, 'km'>): number {
+  const sunNorm = Math.hypot(sunKm.x, sunKm.y, sunKm.z);
+  const sx = sunKm.x / sunNorm;
+  const sy = sunKm.y / sunNorm;
+  const sz = sunKm.z / sunNorm;
+  const along = posKm.x * sx + posKm.y * sy + posKm.z * sz;
+  const r = Math.hypot(posKm.x, posKm.y, posKm.z);
   if (along >= 0) return r - WGS84_A_KM;
   const fromAxis = Math.sqrt(Math.max(0, r * r - along * along));
   return fromAxis - WGS84_A_KM;

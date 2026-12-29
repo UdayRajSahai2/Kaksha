@@ -6,8 +6,6 @@
    Faces: Host Grotesk for text, Geist Mono for every figure, time and coordinate, Space Grotesk
    for the wordmark only; all self-hosted through Fontsource (docs/TECH_STACK.md). */
 :root {
-  color-scheme: dark;
-
   /* Spacing, 4px base */
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 32px; --space-2xl: 48px; --space-3xl: 72px; --space-4xl: 112px;
 
@@ -26,6 +24,18 @@
   /* One radius per nesting level: panel, control inside it, chip inside that */
   --radius-lg: 16px; --radius-md: 10px; --radius-sm: 6px; --radius-round: 999px;
   --rule-hair: 1px;
+
+  --font-body: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-body);
+  --font-outlier: "Geist Mono", ui-monospace, monospace;
+  --font-wordmark: "Space Grotesk", var(--font-body);
+  --display-weight: 600; --tracking-display: -0.022em;
+}
+
+/* Colour, scoped: the page is night unless the visitor picks daylight, and a stage that shows space
+   (the globe, the sky, the solar system) carries data-mode="dark" so space stays dark in both. */
+:root, [data-mode="dark"] {
+  color-scheme: dark;
 
   /* Night: a soft blue-black (hue 240), lifted off black and with ink below pure white so long
      sessions do not glare; surfaces lighten as they rise toward the viewer */
@@ -64,22 +74,25 @@
   --shadow-raise: 0 1px 0 0 var(--color-highlight) inset, 0 1px 2px 0 oklch(6% 0.02 245 / 0.4);
   --shadow-panel: 0 1px 0 0 var(--color-highlight) inset;
 
-  --font-body: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-body);
-  --font-outlier: "Geist Mono", ui-monospace, monospace;
-  --font-wordmark: "Space Grotesk", var(--font-body);
-  --display-weight: 600; --tracking-display: -0.022em;
-
   /* Brand mark (docs/brand), on dark: as the brand sheet sets it */
   --color-mark-ring: #3DD6D0; --color-mark-planet: #F4F6FA; --color-mark-satellite: #FFB547;
   /* Orbit classes: Okabe-Ito colour-blind-safe palette (Okabe and Ito, "Color Universal Design", 2008).
      Read by three.js and the map canvas too. */
   --color-orbit-leo: #56B4E9; --color-orbit-meo: #009E73; --color-orbit-geo: #E69F00; --color-orbit-heo: #CC79A7;
   /* Globe and map: the Earth a shade above space, coastlines and the 30° graticule as hairlines */
-  --color-globe-space: var(--color-stage);
+  --color-globe-space: oklch(8.5% 0.018 262);
   --color-globe-earth: oklch(23% 0.035 240);
   --color-globe-coast: oklch(62% 0.045 210);
-  --color-globe-grid: oklch(32% 0.03 240);
+  --color-globe-grid: oklch(62% 0.03 240);
+  /* The air at the Earth's limb and the Moon's grey, as seen from space */
+  --color-globe-air: oklch(70% 0.12 245);
+  --color-globe-moon: oklch(78% 0.008 80);
+  /* The sky from the ground: overhead and at the horizon, by day, in twilight and at night */
+  --color-sky-day: oklch(52% 0.11 250); --color-sky-day-low: oklch(76% 0.06 235);
+  --color-sky-dusk: oklch(27% 0.07 268); --color-sky-dusk-low: oklch(56% 0.1 55);
+  --color-sky-night: oklch(11% 0.03 265); --color-sky-night-low: oklch(19% 0.035 250);
+  --color-sky-sun: oklch(95% 0.07 95);
+  --color-sky-ground: oklch(9% 0.012 240);
 }
 
 /* Daylight: the same meanings on a soft sea-glass mist (hue 215) instead of white, with ink a
@@ -119,4 +132,5 @@
   --color-globe-earth: oklch(86% 0.022 215);
   --color-globe-coast: oklch(50% 0.05 225);
   --color-globe-grid: oklch(81% 0.02 220);
+  --color-globe-space: var(--color-stage);
 }

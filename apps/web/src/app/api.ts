@@ -30,11 +30,14 @@ function fail(response: Response, error: unknown): never {
 
 /** Element sets change every 2 hours at most; refetch at most every 5 minutes. */
 const ELEMENTS_STALE_MS = 5 * 60_000;
+/** An open page asks again this often; the answer is a bodyless 304 until ingestion adds rows. */
+const OPEN_PAGE_REFETCH_MS = 30 * 60_000;
 
 export function useLatestElements() {
   return useQuery({
     queryKey: ['elements', 'latest'],
     staleTime: ELEMENTS_STALE_MS,
+    refetchInterval: OPEN_PAGE_REFETCH_MS,
     queryFn: async () => {
       const { data, error, response } = await api.GET('/v1/elements/latest');
       if (data === undefined) fail(response, error);
@@ -117,6 +120,7 @@ export function useConjunctions(noradId: number | null) {
   return useQuery({
     queryKey: ['conjunctions', noradId],
     enabled: noradId !== null,
+    refetchInterval: OPEN_PAGE_REFETCH_MS,
     queryFn: async () => {
       const { data, error, response } = await api.GET('/v1/satellites/{noradId}/conjunctions', {
         params: { path: { noradId: noradId ?? 0 } },
@@ -209,6 +213,7 @@ export function useCatalogueSummary() {
   return useQuery({
     queryKey: ['catalogue-summary'],
     staleTime: CATALOGUE_STALE_MS,
+    refetchInterval: OPEN_PAGE_REFETCH_MS,
     queryFn: async () => {
       const { data, error, response } = await api.GET('/v1/catalogue/summary');
       if (data === undefined) fail(response, error);
@@ -221,6 +226,7 @@ export function useCatalogueObjects() {
   return useQuery({
     queryKey: ['catalogue-objects'],
     staleTime: CATALOGUE_STALE_MS,
+    refetchInterval: OPEN_PAGE_REFETCH_MS,
     queryFn: async () => {
       const { data, error, response } = await api.GET('/v1/catalogue/objects');
       if (data === undefined) fail(response, error);
@@ -263,6 +269,7 @@ export function useRecentLaunches(enabled: boolean) {
   return useQuery({
     queryKey: ['launches', 'recent'],
     enabled,
+    refetchInterval: OPEN_PAGE_REFETCH_MS,
     staleTime: 5 * 60_000,
     queryFn: async () => {
       const { data, error, response } = await api.GET('/v1/launches/recent');

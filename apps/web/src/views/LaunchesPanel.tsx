@@ -16,11 +16,12 @@ import {
 } from '../app/api.ts';
 import { HeadIcon, Icon } from '../components/Icon.tsx';
 import { utc } from '../lib/format.ts';
-import { netDisplay } from '../lib/tminus.ts';
+import { netDisplay, netHasPassed } from '../lib/tminus.ts';
 import { DetailButton } from './DetailPanel.tsx';
 
 const SHOWN = 12;
 const CHANGES_SHOWN = 5;
+const DAY_MS = 86_400_000;
 type Tab = 'upcoming' | 'recent';
 
 function useNow(periodMs: number): number {
@@ -189,7 +190,11 @@ export function LaunchesPanel() {
   const data = launches.data;
   const siteName = new Map(sites.data?.items.map((s) => [s.id, s.name]) ?? []);
   const changed = new Map(data?.recentChanges.map((c) => [c.launchId, c] as const).reverse() ?? []);
-  const items = data?.items ?? [];
+  const listed = data?.items ?? [];
+  // A flown or slipped launch lingers in an old list; a day of grace keeps one just flown in view.
+  const items = listed.filter((l) => !netHasPassed(l.net, l.netPrecision?.abbrev ?? null, now - DAY_MS));
+  const passed = listed.length - items.length;
+  const listAgeDays = data?.fetchedAt == null ? 0 : (now - Date.parse(data.fetchedAt)) / DAY_MS;
   const shown = all ? items : items.slice(0, SHOWN);
 
   return (
@@ -253,6 +258,20 @@ export function LaunchesPanel() {
         </div>
       ) : (
         <>
+          {listAgeDays > 1 ? (
+            <div className="panel__body">
+              <p className="notice notice--warn" role="status">
+                <Icon name="limits" />
+                <span>
+                  <strong>Old list. </strong>
+                  Downloaded {Math.round(listAgeDays)} days ago, so dates may have moved since.
+                  {passed > 0
+                    ? ` ${passed} launch${passed === 1 ? '' : 'es'} whose time has passed ${passed === 1 ? 'is' : 'are'} left out.`
+                    : ''}
+                </span>
+              </p>
+            </div>
+          ) : null}
           {data.recentChanges.length > 0 ? (
             <div className="panel__body">
               <h3 className="launch-changes__title">Status changes, last 24 hours</h3>
@@ -319,7 +338,7 @@ export function LaunchesPanel() {
             </div>
           ) : null}
           <p className="panel__foot">
-            {LL2_SOURCE}, the nearest {items.length || 100} orbital launches by NET, downloaded{' '}
+            {LL2_SOURCE}, the nearest {listed.length || 100} orbital launches by NET, downloaded{' '}
             {data?.fetchedAt ? utc(Date.parse(data.fetchedAt)) : 'not yet'}; Kaksha checks every 10 minutes. A
             countdown appears only when LL2 gives the NET to the hour or better; coarser NETs show their day,
             month or period. Times UTC; countdown on this device&rsquo;s clock.

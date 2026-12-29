@@ -1,6 +1,6 @@
 import { NET_PRECISIONS } from '@kaksha/shared';
 import { describe, expect, it } from 'vitest';
-import { netDisplay } from './tminus.ts';
+import { netDisplay, netHasPassed } from './tminus.ts';
 
 const NOW = Date.parse('2026-11-21T10:00:00Z');
 
@@ -59,5 +59,22 @@ describe('netDisplay', () => {
     for (const abbrev of Object.keys(NET_PRECISIONS)) {
       expect(netDisplay('2026-12-31T00:00:00Z', abbrev, NOW).unit).not.toBe('unknown');
     }
+  });
+});
+
+describe('netHasPassed', () => {
+  const at = Date.parse('2026-12-29T12:00:00Z');
+  it('compares a NET good to the day or better with the clock', () => {
+    expect(netHasPassed('2026-12-29T11:59:00Z', 'MIN', at)).toBe(true);
+    expect(netHasPassed('2026-12-29T12:01:00Z', 'MIN', at)).toBe(false);
+    expect(netHasPassed('2026-12-01T00:00:00Z', 'DAY', at)).toBe(true);
+  });
+  it('waits for the end of the month when only the month is given', () => {
+    expect(netHasPassed('2026-11-30T00:00:00Z', 'M', at)).toBe(true);
+    expect(netHasPassed('2026-12-01T00:00:00Z', 'M', at)).toBe(false);
+  });
+  it('says nothing about a quarter, a year or an unknown precision', () => {
+    expect(netHasPassed('2026-01-31T00:00:00Z', 'Q1', at)).toBe(false);
+    expect(netHasPassed('2020-01-01T00:00:00Z', null, at)).toBe(false);
   });
 });

@@ -10,6 +10,8 @@
  */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { type StarPoints, starPoints } from '../sky/starPoints.ts';
+import type { StarField } from '../sky/stars.ts';
 
 export type Rgb = readonly [number, number, number];
 
@@ -22,6 +24,10 @@ export type ScenePath = {
 };
 
 const MARKER_PX = 7;
+/** Behind every orbit, inside the camera's far plane. */
+const STAR_SPHERE_UNITS = 3000;
+/** Obliquity of the ecliptic at J2000, 84381.448 arcsec (IAU 1976), as astronomy-engine uses. */
+const OBLIQUITY_RAD = ((84_381.448 / 3600) * Math.PI) / 180;
 
 const MARKER_VERTEX = /* glsl */ `
   attribute vec3 color;
@@ -52,6 +58,8 @@ export class SolarScene {
   private readonly markers: THREE.Points;
   private readonly markerMaterial: THREE.ShaderMaterial;
   private paths: THREE.Line[] = [];
+  private stars: StarPoints | null = null;
+  private readonly starRotation = new THREE.Matrix4();
   private dirty = true;
 
   constructor(canvas: HTMLCanvasElement) {
@@ -75,6 +83,25 @@ export class SolarScene {
     this.markers = new THREE.Points(new THREE.BufferGeometry(), this.markerMaterial);
     this.markers.renderOrder = 2;
     this.scene.add(this.markers);
+    // ICRF to the ecliptic (a turn about x), then to scene axes (x, z, -y).
+    const c = Math.cos(OBLIQUITY_RAD);
+    const s = Math.sin(OBLIQUITY_RAD);
+    this.starRotation.set(1, 0, 0, 0, 0, -s, c, 0, 0, -c, -s, 0, 0, 0, 0, 1);
+  }
+
+  /** The catalogue stars, in their true directions; far enough that the log scale does not apply. */
+  setStars(stars: StarField): void {
+    if (this.stars !== null) return;
+    this.stars = starPoints(stars, STAR_SPHERE_UNITS, this.renderer.getPixelRatio());
+    this.scene.add(this.stars);
+    this.dirty = true;
+  }
+
+  /** Where a marker position falls on the canvas, as fractions of its size; null when off it. */
+  onCanvas(position: readonly [number, number, number]): { x: number; y: number } | null {
+    const v = new THREE.Vector3(...toThree(position)).project(this.camera);
+    if (v.z > 1 || Math.abs(v.x) > 1 || Math.abs(v.y) > 1) return null;
+    return { x: (v.x + 1) / 2, y: (1 - v.y) / 2 };
   }
 
   setBackground(color: Rgb): void {
@@ -122,16 +149,24 @@ export class SolarScene {
     this.dirty = true;
   }
 
-  renderIfDirty(): void {
-    if (!this.dirty) return;
+  /** Renders if anything changed since the last frame; returns whether it rendered. */
+  renderIfDirty(): boolean {
+    if (!this.dirty) return false;
+    if (this.stars !== null) {
+      this.stars.matrix.copy(this.starRotation).setPosition(this.camera.position);
+      this.stars.matrixWorldNeedsUpdate = true;
+    }
     this.renderer.render(this.scene, this.camera);
     this.dirty = false;
+    return true;
   }
 
   dispose(): void {
     this.controls.dispose();
     this.markers.geometry.dispose();
     this.markerMaterial.dispose();
+    this.stars?.geometry.dispose();
+    this.stars?.material.dispose();
     for (const line of this.paths) {
       line.geometry.dispose();
       (line.material as THREE.Material).dispose();

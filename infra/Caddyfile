@@ -1,8 +1,21 @@
 # Serves the web app and proxies the API on one origin, so the browser needs no CORS.
+{
+	servers {
+		# The proxy in front (cloudflared, or a TLS proxy on the host) arrives from a private address.
+		# Only then are its headers believed; anyone else is known by their own address.
+		trusted_proxies static private_ranges
+		trusted_proxies_strict
+		client_ip_headers Cf-Connecting-Ip X-Forwarded-For
+	}
+}
+
 :8080 {
 	encode gzip
 	handle /v1/* {
-		reverse_proxy api:3000
+		reverse_proxy api:3000 {
+			# One address, the visitor's: the API's rate limit is per address.
+			header_up X-Forwarded-For {client_ip}
+		}
 	}
 	handle {
 		root * /srv

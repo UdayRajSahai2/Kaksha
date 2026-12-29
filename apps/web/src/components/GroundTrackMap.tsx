@@ -1,10 +1,8 @@
 import { geoEquirectangular, geoGraticule, geoPath } from 'd3-geo';
 import { useEffect, useRef, useState } from 'react';
-import { feature } from 'topojson-client';
-import type { GeometryCollection, Topology } from 'topojson-specification';
-import landTopology from 'world-atlas/land-110m.json';
 import { latitude, longitude } from '../lib/format.ts';
 import type { TrackPoint } from '../lib/groundTrack.ts';
+import { land } from '../lib/land.ts';
 import type { Mode } from '../lib/useMode.ts';
 import styles from './GroundTrackMap.module.css';
 import { HeadIcon } from './Icon.tsx';
@@ -17,8 +15,6 @@ type Props = {
   readonly mode: Mode;
 };
 
-const topology = landTopology as unknown as Topology<{ land: GeometryCollection }>;
-const land = feature(topology, topology.objects.land);
 const graticule = geoGraticule().step([30, 30])();
 const sphere = { type: 'Sphere' } as const;
 

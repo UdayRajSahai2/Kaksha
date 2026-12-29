@@ -4,11 +4,13 @@
  * detected events marked, the events as a table (the charts' text alternative), and the
  * decay range.
  */
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useDerivedHistory, useOrbitEvents, useSatellite } from '../app/api.ts';
 import { type ChartEvent, TrendChart } from '../charts/TrendChart.tsx';
-import { HeadIcon, Icon } from '../components/Icon.tsx';
+import { HeadIcon } from '../components/Icon.tsx';
+import { PageHead } from '../components/PageHead.tsx';
+import { Term } from '../components/Term.tsx';
 import { fixed, utc } from '../lib/format.ts';
 import { withGaps } from '../lib/series.ts';
 import type { Mode } from '../lib/useMode.ts';
@@ -16,7 +18,13 @@ import { DecayPanel } from './DecayPanel.tsx';
 
 /** Fewer element sets than this make no trend worth drawing. */
 const MIN_POINTS = 3;
+const EVENTS_SHOWN = 10;
 const KIND_LABEL = { raise: 'Raise', lower: 'Lower', 'plane-change': 'Plane change' } as const;
+const KIND_SENTENCE = {
+  raise: 'orbit raised',
+  lower: 'orbit lowered',
+  'plane-change': 'orbit plane turned',
+} as const;
 
 export function OrbitHistoryView({ mode }: { readonly mode: Mode }) {
   const params = useParams();
@@ -46,23 +54,29 @@ export function OrbitHistoryView({ mode }: { readonly mode: Mode }) {
     [events.data],
   );
 
+  const newestFirst = useMemo(
+    () => [...(events.data?.items ?? [])].sort((a, b) => Date.parse(b.afterEpoch) - Date.parse(a.afterEpoch)),
+    [events.data],
+  );
+  const [allEvents, setAllEvents] = useState(false);
+  const last = newestFirst[0];
   const name = detail.data?.objectName ?? (noradId === null ? 'Unknown object' : `Catalogue ${noradId}`);
   const tracked = detail.data?.tracked ?? false;
   const loading = derived.isPending || detail.isPending;
 
   return (
-    <main className="container main history-view">
-      <header className="page-head">
-        <h1 className="page-title">Orbit history: {name}</h1>
-        <p className="notice">
-          <Icon name="info" />
-          <span>
-            Mean elements derived from each published element set, and manoeuvres found by a statistical
-            detector. Detections can be wrong; each shows its confidence and the element sets it falls
-            between.
-          </span>
-        </p>
-      </header>
+    <main id="main" className="container main history-view">
+      <PageHead
+        title={name}
+        lead="How this orbit has changed: when it fired its thrusters, and how fast it is coming down."
+        notice={
+          <>
+            Mean elements from each published <Term term="element set">element set</Term>, and{' '}
+            <Term term="manoeuvre">manoeuvres</Term> found by a statistical detector. Detections can be wrong;
+            each shows its confidence and the element sets it falls between.
+          </>
+        }
+      />
       {noradId === null ? (
         <section className="panel">
           <div className="state" role="alert">
@@ -98,6 +112,25 @@ export function OrbitHistoryView({ mode }: { readonly mode: Mode }) {
         </section>
       ) : (
         <>
+          {events.data === undefined ? null : (
+            <div className="answer">
+              <p className="answer__main">
+                {last === undefined ? (
+                  'No manoeuvre detected in this history'
+                ) : (
+                  <>
+                    Last detected manoeuvre: {KIND_SENTENCE[last.kind]}, by{' '}
+                    <span className="nowrap">{utc(Date.parse(last.afterEpoch))}</span>
+                  </>
+                )}
+              </p>
+              <p className="answer__more">
+                {last === undefined
+                  ? 'Either it has not fired its thrusters, or the steps are too small to tell from the noise.'
+                  : `${last.confidence[0]?.toUpperCase()}${last.confidence.slice(1)} confidence. ${newestFirst.length.toLocaleString('en')} found since ${utc(Date.parse(items[0]?.epoch ?? '')).slice(0, 10)}.`}
+              </p>
+            </div>
+          )}
           <section className="panel" aria-label="Trends">
             <div className="panel__head">
               <h2>
@@ -182,7 +215,7 @@ export function OrbitHistoryView({ mode }: { readonly mode: Mode }) {
                     </tr>
                   </thead>
                   <tbody>
-                    {events.data?.items.map((e) => (
+                    {(allEvents ? newestFirst : newestFirst.slice(0, EVENTS_SHOWN)).map((e) => (
                       <tr key={`${e.kind}-${e.afterEpoch}`}>
                         <th scope="row">{KIND_LABEL[e.kind]}</th>
                         <td className="measured">
@@ -201,6 +234,17 @@ export function OrbitHistoryView({ mode }: { readonly mode: Mode }) {
                 </table>
               </div>
             )}
+            {newestFirst.length > EVENTS_SHOWN ? (
+              <div className="panel__body industry-more">
+                <button
+                  type="button"
+                  className="btn btn--ghost btn--sm"
+                  onClick={() => setAllEvents((v) => !v)}
+                >
+                  {allEvents ? `Show the latest ${EVENTS_SHOWN}` : `Show all ${newestFirst.length}`}
+                </button>
+              </div>
+            ) : null}
           </section>
         </>
       )}

@@ -6,7 +6,8 @@ import { useKaksha } from '../state/store.ts';
 
 const DEBOUNCE_MS = 250;
 
-export function SearchBox() {
+/** `onSelect` replaces plain selection, for a view that also moves its camera. */
+export function SearchBox({ onSelect }: { readonly onSelect?: (noradId: number) => void }) {
   const id = useId();
   const [text, setText] = useState('');
   const [q, setQ] = useState('');
@@ -28,7 +29,7 @@ export function SearchBox() {
           id={id}
           className="input"
           type="search"
-          placeholder="Name or catalogue number, e.g. ISS or 25544"
+          placeholder="Name or number, e.g. ISS or 25544"
           value={text}
           onChange={(e) => setText(e.target.value)}
           autoComplete="off"
@@ -46,7 +47,7 @@ export function SearchBox() {
                 type="button"
                 className="results__item"
                 onClick={() => {
-                  select(item.noradId);
+                  (onSelect ?? select)(item.noradId);
                   setText('');
                 }}
               >

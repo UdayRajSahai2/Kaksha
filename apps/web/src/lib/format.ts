@@ -24,6 +24,18 @@ export function utc(ms: number): string {
   return `${new Date(ms).toISOString().slice(0, 19).replace('T', ' ')}${NBSP}UTC`;
 }
 
+/**
+ * The same instant on this device's clock, "18:12 GMT+5:30", always beside a UTC time and never
+ * instead of one: UTC is what every calculation and table uses (spec CORE-02, EXP-02).
+ */
+export function localClock(ms: number): string {
+  return new Intl.DateTimeFormat('en-GB', {
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZoneName: 'shortOffset',
+  }).format(ms);
+}
+
 /** Whole-second ISO form, the value the time field accepts. */
 export function isoUtc(ms: number): string {
   return `${new Date(ms).toISOString().slice(0, 19)}Z`;

@@ -24,7 +24,8 @@ from pathlib import Path
 
 import numpy as np
 from sgp4.api import Satrec
-from skyfield.api import load, wgs84
+from skyfield import almanac
+from skyfield.api import Star, load, wgs84
 from skyfield.searchlib import find_discrete
 from skyfield.framelib import itrs
 from skyfield.sgp4lib import TEME, EarthSatellite, TEME_to_ITRF
@@ -37,6 +38,7 @@ OUT = FIXTURES / "skyfield" / "skyfield-reference.json"
 PASSES_OUT = FIXTURES / "skyfield" / "skyfield-passes.json"
 ECLIPSES_OUT = FIXTURES / "skyfield" / "skyfield-eclipses.json"
 BODIES_OUT = FIXTURES / "skyfield" / "skyfield-bodies.json"
+SKY_OUT = FIXTURES / "skyfield" / "skyfield-sky.json"
 # Stations for the pass check (WGS-84 geodetic, km). Mask 10 deg, geometric elevation.
 STATIONS = {
     "Bengaluru": (12.9716, 77.5946, 0.92),
@@ -222,10 +224,52 @@ def bodies(ts):
     print(f"wrote {len(out)} body positions to {BODIES_OUT.relative_to(ROOT)}")
 
 
+def sky(ts):
+    """Apparent places above a station's horizon, no refraction (spec SKY-01 to SKY-03).
+
+    Topocentric Sun, Moon, Venus, Mars and Jupiter, and four J2000 star directions without
+    proper motion, the Moon's lit fraction, and when the Sun crosses 6 deg below the horizon.
+    """
+    eph = load("de421.bsp")
+    earth, sun = eph["earth"], eph["sun"]
+    targets = {"Sun": sun, "Moon": eph["moon"], "Venus": eph["venus"],
+               "Mars": eph["mars barycenter"], "Jupiter": eph["jupiter barycenter"]}
+    # ICRS directions in degrees, chosen to cover the sphere; not catalogue entries.
+    directions = [(101.3, -16.7), (37.9, 89.3), (219.9, -60.8), (279.2, 38.8)]
+    places, phases, twilights = [], [], []
+    for year in (2024, 2026, 2028):
+        for month in (1, 4, 7, 10):
+            t = ts.utc(year, month, 11, 17, 45, 0)
+            t_ms = round(t.utc_datetime().timestamp() * 1000)
+            phases.append({"tUtcMs": t_ms, "illuminated": float(almanac.fraction_illuminated(eph, "moon", t))})
+            for name, (lat, lon, h) in STATIONS.items():
+                site = wgs84.latlon(lat, lon, elevation_m=h * 1000)
+                observer = earth + site
+                at = {"station": name, "latDeg": lat, "lonDeg": lon, "heightKm": h, "tUtcMs": t_ms}
+                for body, target in targets.items():
+                    alt, az, _ = observer.at(t).observe(target).apparent().altaz()
+                    places.append({**at, "body": body, "azimuthDeg": az.degrees, "elevationDeg": alt.degrees})
+                for ra, dec in directions:
+                    alt, az, _ = observer.at(t).observe(Star(ra_hours=ra / 15, dec_degrees=dec)).apparent().altaz()
+                    places.append({**at, "raDeg": ra, "decDeg": dec, "azimuthDeg": az.degrees, "elevationDeg": alt.degrees})
+
+                def dark(at_t, observer=observer):
+                    return observer.at(at_t).observe(sun).apparent().altaz()[0].degrees < -6.0
+
+                dark.step_days = 1 / 144
+                times, values = find_discrete(t, ts.tt_jd(t.tt + 2), dark)
+                twilights.append({**at, "darkAtStart": bool(dark(t)), "crossings": [
+                    {"kind": "dark" if v else "light", "tUtcMs": x.utc_datetime().timestamp() * 1000}
+                    for x, v in zip(times, values)]})
+    SKY_OUT.write_text(json.dumps({"ephemeris": "de421", "places": places, "moonPhases": phases,
+                                   "twilights": twilights}, indent=1) + "\n")
+    print(f"wrote {len(places)} sky places to {SKY_OUT.relative_to(ROOT)}")
+
+
 if __name__ == "__main__":
     import sys
 
-    steps = sys.argv[1:] or ["states", "passes", "eclipses", "bodies"]
+    steps = sys.argv[1:] or ["states", "passes", "eclipses", "bodies", "sky"]
     if "states" in steps:
         main()
     if "passes" in steps:
@@ -234,3 +278,5 @@ if __name__ == "__main__":
         eclipses(load.timescale(builtin=True))
     if "bodies" in steps:
         bodies(load.timescale(builtin=True))
+    if "sky" in steps:
+        sky(load.timescale(builtin=True))

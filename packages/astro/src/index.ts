@@ -11,6 +11,7 @@ export * from './manoeuvres.ts';
 export * from './passes.ts';
 export * from './roots.ts';
 export * from './sgp4.ts';
+export * from './sky.ts';
 export * from './staleness.ts';
 export * from './stats.ts';
 export * from './sun.ts';

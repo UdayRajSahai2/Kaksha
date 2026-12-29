@@ -64,7 +64,7 @@ Installed for this project (11 November 2026): **pnpm 12.18.0**, **PostgreSQL 18
 | Time-series charts | uPlot | 1.6.32 | Very fast for long series (element history, telemetry); about 50 KB |
 | Custom plots and map | d3 modules: d3-scale, d3-shape, d3-geo | 4.0.3 / – / 3.1.2 | Sky plot, RTN plot, histograms and the canvas world map; import only the modules used |
 | Styling | CSS Modules + `tokens.css` | | No Tailwind, no component library; tokens shared with three.js |
-| Map data and textures | Natural Earth via world-atlas (land 1:110m), decoded with topojson-client; NASA public-domain imagery later | 2.0.2 / 3.1.0 | No tile server, no licence risk (Natural Earth is public domain; both packages ISC) |
+| Map data and textures | Natural Earth via world-atlas (land 1:110m), decoded with topojson-client; NASA GIBS day and night images, served as static files | 2.0.2 / 3.1.0 | No tile server, no licence risk (Natural Earth is public domain; both packages ISC) |
 | Icons | Tabler Icons for React (`@tabler/icons-react`), imported per icon | 3.50.0 | MIT; one consistent 24-grid line set, tree-shaken so only the icons used are bundled; wrapped in `components/Icon.tsx` so call sites name a role, not a glyph |
 | Fonts | Host Grotesk (text), Geist Mono (figures, times, coordinates), Space Grotesk (wordmark only), self-hosted through Fontsource | 5.3.0 | All OFL; Geist Mono replaced Atkinson Hyperlegible Mono in the Mission night design pass for tighter tabular figures; self-hosted, so no visitor request goes to a font CDN |
 

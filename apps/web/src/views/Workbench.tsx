@@ -13,6 +13,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { ElementSetPanel } from '../components/ElementSetPanel.tsx';
 import { GroundTrackMap } from '../components/GroundTrackMap.tsx';
+import { PageHead } from '../components/PageHead.tsx';
 import { PassesPanel } from '../components/PassesPanel.tsx';
 import { Reading } from '../components/Reading.tsx';
 import { type TimeChoice, TimePanel } from '../components/TimePanel.tsx';
@@ -110,10 +111,11 @@ export function Workbench({ mode }: { readonly mode: Mode }) {
 
   return (
     <>
-      <main className="container main">
-        <header className="page-head">
-          <h1 className="page-title">Astro workbench</h1>
-        </header>
+      <main id="main" className="container main">
+        <PageHead
+          title="Astro workbench"
+          lead="The orbit code, laid open: put in an element set, read every vector, and compare with the reference."
+        />
         <div className="workspace">
           <div className="column">
             <ElementSetPanel text={text} parsed={parsed} onText={setText} />

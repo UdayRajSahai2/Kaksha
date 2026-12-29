@@ -66,7 +66,8 @@ function Estimate({ data, nowMs }: { readonly data: DecayResponse; readonly nowM
   return (
     <>
       <p className="decay-range">
-        Reentry expected between <span className="measured">{when(earliestMs, short)}</span> and{' '}
+        {e.sinceManoeuvre === null ? 'Reentry expected' : 'If it never manoeuvres again, reentry'} between{' '}
+        <span className="measured">{when(earliestMs, short)}</span> and{' '}
         <span className="measured">{when(latestMs, short)}</span> UTC
       </p>
       {latestMs < nowMs ? (

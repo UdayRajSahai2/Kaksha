@@ -9,13 +9,22 @@ import { Link } from 'react-router';
 import dataSources from '../../../../docs/data-sources.md?raw';
 import help from '../../../../docs/help.md?raw';
 import knownLimits from '../../../../docs/known-limits.md?raw';
+import { PageHead } from '../components/PageHead.tsx';
 import { type Block, type Inline, type ListItem, parseMarkdown } from '../lib/markdown.ts';
 
 const REPO_DOCS = 'https://github.com/UdayRajSahai2/Kaksha/blob/main/docs/';
 const DOCS = {
-  limits: { text: knownLimits, file: 'known-limits.md' },
-  sources: { text: dataSources, file: 'data-sources.md' },
-  help: { text: help, file: 'help.md' },
+  limits: {
+    text: knownLimits,
+    file: 'known-limits.md',
+    lead: 'Everything Kaksha leaves out or simplifies, and how large the error is.',
+  },
+  sources: {
+    text: dataSources,
+    file: 'data-sources.md',
+    lead: 'Where every number and picture comes from, and on what terms.',
+  },
+  help: { text: help, file: 'help.md', lead: 'What each page answers, and how to read it.' },
 } as const;
 
 function href(target: string): string {
@@ -115,13 +124,11 @@ function block(b: Block, i: number): ReactNode {
 }
 
 export function DocPage({ doc, title }: { readonly doc: keyof typeof DOCS; readonly title: string }) {
-  const { text, file } = DOCS[doc];
+  const { text, file, lead } = DOCS[doc];
   const blocks = parseMarkdown(text);
   return (
-    <main className="container main doc-page">
-      <header className="page-head">
-        <h1 className="page-title">{title}</h1>
-      </header>
+    <main id="main" className="container main doc-page">
+      <PageHead title={title} lead={lead} />
       <article className="prose">{blocks.map(block)}</article>
       <footer className="footer">
         <div className="footer__inner">

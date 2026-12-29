@@ -33,6 +33,21 @@ What Kaksha's models ignore, how large the resulting errors are, and how element
 - The orbit line shows one period of the orbit as it lies in space at the view time; the map's ground track shows the path over the rotating Earth.
 - Performance targets are not yet shown to be met: see [validation/performance.md](validation/performance.md).
 
+- The Earth's surface and city lights are NASA composites (Blue Marble, and Black Marble 2016), not live images: no clouds, no weather, no seasons. The night image's faint blue land is removed and its lights are brightened for the screen.
+- The day and night sides follow the Sun's computed direction, blended over 6° either side of the horizon. The drawn brightness is illustrative.
+- The images are laid on the ellipsoid by parametric latitude, up to 0.1° (11 km) from geodetic at mid latitudes. Satellite positions are not affected.
+- The Moon is drawn at its true size and distance. Points for satellites and the station are far larger than the objects.
+- "Above the horizon" counts use elevation above 0° with no terrain and no refraction.
+
+## Your sky
+
+- Directions are geometric: no refraction, which lifts objects near the horizon by about 0.5°, no annual aberration (up to 20.5 arcseconds), and UT1 taken as UTC (up to 13.5 arcseconds). Against Skyfield the Sun, Moon and planets are within 0.007° and stars within 0.006°: see [validation/sky-crosscheck.md](validation/sky-crosscheck.md).
+- Stars: the Yale Bright Star Catalogue to magnitude 5.5 (2,887 stars), with proper motion applied to mid-2026 and then fixed. The error grows by a few arcseconds a year for the fastest of them.
+- Star sizes, star colours and the colour of the sky are illustrative. Moonlight, city light and weather are not modelled, so a real sky usually shows fewer stars.
+- The Sun and Moon are drawn larger than life. Constellation lines are a drawing aid, not a catalogue.
+- "Dark" means the Sun is 6° or more below the horizon, the same rule as visible passes. The faintest stars need 12° to 18°.
+- Every satellite above the horizon can be drawn, whatever its brightness; most cannot be seen by eye.
+
 ## Passes
 
 - Passes are computed in the browser (the same `packages/astro` code the API would run), so a visitor's station never reaches the server. A 7-day prediction for the ISS takes about 40 ms.
@@ -66,7 +81,7 @@ Frame transforms are checked against independent values: GMST against Vallado's 
 - Passes: 30 s coarse step, events refined to 1 ms; passes too short to show at a sample are caught by searching each local elevation maximum. Checked against Skyfield's `find_events`: rise and set within 0.17 s, peak elevation within 0.013 deg ([`validation/passes-crosscheck.md`](validation/passes-crosscheck.md)).
 - Sun position: the Astronomical Almanac low-precision series (0.01 deg, 1950 to 2050), returned as TEME; nutation (up to 17 arcseconds) and TT - UTC (69 s) are inside that.
 - Eclipses: cylindrical shadow of the equatorial radius; no penumbra and no Earth flattening, so entry and exit are sharp where reality spreads them over 10 to 20 s in LEO. Checked against the closed-form shadow duration to 30 s.
-- Visible to the eye means sunlit while the Sun is 6 deg or more below the station's horizon; brightness and weather are not considered.
+- Visible to the eye means sunlit while the Sun is 6 deg or more below the station's horizon; brightness and weather are not considered. When a pass is not visible, the reason given (bright sky or shadow) is the one at its highest point.
 - Doppler is first order (-f0 * range rate / c); the relativistic term (about 1e-10 of f0) is ignored.
 
 ## Beyond Earth

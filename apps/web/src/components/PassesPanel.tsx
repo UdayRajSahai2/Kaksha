@@ -1,30 +1,27 @@
 import {
+  compassPoint,
   deg,
-  degToRad,
-  km,
   type Pass,
   predictPasses,
   type Rad,
   radToDeg,
   type Sgp4Satellite,
-  station,
   utcMs,
 } from '@kaksha/astro';
 import { type CSSProperties, useMemo, useState } from 'react';
-import { fixed, utc } from '../lib/format.ts';
+import { fixed, localClock, utc } from '../lib/format.ts';
 import { passSamples } from '../lib/passSamples.ts';
-import { type Station, useKaksha } from '../state/store.ts';
+import { LIGHT_LABEL, passLight, passSentence } from '../lib/passStory.ts';
+import { siteOf } from '../lib/station.ts';
+import { useKaksha } from '../state/store.ts';
 import { HeadIcon } from './Icon.tsx';
 import { PassCurves, SkyPlot } from './PassPlots.tsx';
 import { StationForm } from './StationForm.tsx';
+import { Term } from './Term.tsx';
 
 const HOUR_MS = 3_600_000;
 
-function site(s: Station) {
-  return station({ latRad: degToRad(deg(s.latDeg)), lonRad: degToRad(deg(s.lonDeg)), altKm: km(s.heightKm) });
-}
-
-const azText = (angle: Rad) => `${fixed(radToDeg(angle), 0)}°`;
+const azText = (angle: Rad) => `${compassPoint(angle)} ${fixed(radToDeg(angle), 0)}°`;
 
 /**
  * Passes of one satellite over the store's ground station (spec PASS-01 to PASS-03, DOP-01),
@@ -43,7 +40,7 @@ export function PassesPanel({
   const [frequencyMhz, setFrequencyMhz] = useState('437');
   const [selected, setSelected] = useState(0);
   const windowStart = Math.floor(tMs / 60_000) * 60_000;
-  const observer = useMemo(() => site(stationSettings), [stationSettings]);
+  const observer = useMemo(() => siteOf(stationSettings), [stationSettings]);
   const maskDeg = stationSettings.maskDeg;
 
   const passes: Pass[] = useMemo(() => {
@@ -62,6 +59,7 @@ export function PassesPanel({
   const current = passes[selected] ?? passes[0];
   const samples = satellite && current ? passSamples(satellite, observer, current) : [];
   const freq = Number(frequencyMhz);
+  const next = passes[0];
 
   return (
     <section className="panel" aria-labelledby="passes-title">
@@ -72,13 +70,33 @@ export function PassesPanel({
         </h2>
         <span className="panel__meta">Next {windowHours} h from the chosen time</span>
       </div>
+      {next === undefined ? null : (
+        <div className="panel__body answer" role="status">
+          <p className="answer__main">
+            {next.clippedByWindow && next.rise.t <= windowStart ? (
+              <>
+                In view now, until <span className="nowrap">{utc(next.set.t)}</span>
+              </>
+            ) : (
+              <>
+                Next pass: <span className="nowrap">{utc(next.rise.t)}</span>{' '}
+                <span className="answer__aside">({localClock(next.rise.t)})</span>
+              </>
+            )}
+          </p>
+          <p className="answer__more">{passSentence(next, passLight(next, observer))}</p>
+        </div>
+      )}
       <StationForm />
       {!satellite ? null : passes.length === 0 ? (
         <div className="state" role="status">
           <p className="state__title">
             No passes above {maskDeg}° in the next {windowHours} hours
           </p>
-          <p>Lower the mask, or check the orbit: a geostationary satellite never rises or sets.</p>
+          <p>
+            Lower the <Term term="elevation mask">mask</Term>, or check the orbit: a geostationary satellite
+            never rises or sets.
+          </p>
         </div>
       ) : (
         <>
@@ -89,13 +107,13 @@ export function PassesPanel({
                 <tr>
                   <th scope="col">Rise (UTC)</th>
                   <th scope="col" className="num">
-                    Rise az
+                    Rises in
                   </th>
                   <th scope="col" className="num">
-                    Max elevation
+                    <Term term="elevation">Max elevation</Term>
                   </th>
                   <th scope="col" className="num">
-                    Set az
+                    Sets in
                   </th>
                   <th scope="col" className="num">
                     Duration
@@ -128,7 +146,13 @@ export function PassesPanel({
                       {fixed(p.durationS / 60, 1)}
                       {' '}min
                     </td>
-                    <td>{p.visible ? <span className="chip chip--ok">Yes</span> : 'No'}</td>
+                    <td>
+                      {p.visible ? (
+                        <span className="chip chip--ok">{LIGHT_LABEL.visible}</span>
+                      ) : (
+                        <span className="panel__meta">{LIGHT_LABEL[passLight(p, observer)]}</span>
+                      )}
+                    </td>
                     <td>
                       <button
                         type="button"

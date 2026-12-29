@@ -93,6 +93,7 @@ apps/
       app/                # routes, layout, providers (when a second view lands)
       state/              # the one Zustand store (time, selection, filters, station)
       globe/              # three.js scene, instanced points, picking, orbit lines
+      sky/                # the visitor's sky: star catalogue, projection, canvas
       map/                # d3-geo canvas map, ground tracks, density bins
       workers/            # propagation worker pool (imports packages/astro)
       views/              # pass planner, analytics, conjunctions, telemetry, known limits, data sources

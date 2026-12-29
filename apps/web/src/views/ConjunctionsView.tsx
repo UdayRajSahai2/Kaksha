@@ -9,6 +9,8 @@ import { Link, useSearchParams } from 'react-router';
 import { useConjunctions } from '../app/api.ts';
 import { RtnPlot } from '../charts/RtnPlot.tsx';
 import { HeadIcon, Icon } from '../components/Icon.tsx';
+import { PageHead } from '../components/PageHead.tsx';
+import { Term } from '../components/Term.tsx';
 import { fixed, utc } from '../lib/format.ts';
 
 const DEFAULT_PRIMARY = 25544;
@@ -23,36 +25,38 @@ export function ConjunctionsView() {
   const data = result.data;
   const items = data?.items ?? [];
   const local = items.some((i) => i.cdm !== null || i.secondarySource === 'spacetrack');
+  const closest = [...items].sort((a, b) => a.missKm - b.missKm)[0];
+  const windowEnd = data?.screenedTo == null ? null : Date.parse(data.screenedTo);
+  const past = windowEnd !== null && windowEnd < Date.now();
   const named = SCREENED_PRIMARIES.find((p) => p.noradId === primaryId)?.name;
 
   return (
-    <main className="container main conjunctions-view">
-      <header className="page-head">
-        <div className="page-head__row">
-          <h1 className="page-title">Conjunctions: {named ?? `catalogue ${primaryId}`}</h1>
-          <nav className="segmented" aria-label="Primary">
-            {SCREENED_PRIMARIES.map((p) => (
-              <Link
-                key={p.noradId}
-                className="btn"
-                to={`/conjunctions?sat=${p.noradId}`}
-                aria-current={p.noradId === primaryId ? 'page' : undefined}
-              >
-                {p.name}
-              </Link>
-            ))}
-          </nav>
-        </div>
-        <p className="notice">
-          <Icon name="info" />
-          <span>
-            Close approaches predicted from public element sets with SGP4. Positions are off by a kilometre or
-            more and the error grows with element age, so a miss distance here is a screening result, not a
-            collision risk. Kaksha gives no probability of collision: that needs a real covariance. Not for
-            operational use.
-          </span>
-        </p>
-      </header>
+    <main id="main" className="container main conjunctions-view">
+      <PageHead
+        title="Close approaches"
+        lead={`What passes near ${named ?? `catalogue ${primaryId}`} in orbit, how near, and how fast.`}
+        notice={
+          <>
+            Positions from public <Term term="element set">element sets</Term> are off by a kilometre or more,
+            so a miss distance here is a <Term term="screening-grade">screening result</Term>, not a collision
+            risk. Kaksha gives no probability of collision: that needs a real{' '}
+            <Term term="covariance">covariance</Term>. Not for operational use.
+          </>
+        }
+      >
+        <nav className="segmented" aria-label="Primary">
+          {SCREENED_PRIMARIES.map((p) => (
+            <Link
+              key={p.noradId}
+              className="btn"
+              to={`/conjunctions?sat=${p.noradId}`}
+              aria-current={p.noradId === primaryId ? 'page' : undefined}
+            >
+              {p.name}
+            </Link>
+          ))}
+        </nav>
+      </PageHead>
       {result.isPending ? (
         <section className="panel">
           <div className="state" role="status">
@@ -81,6 +85,36 @@ export function ConjunctionsView() {
         </section>
       ) : (
         <>
+          {past ? (
+            <p className="notice notice--warn" role="status">
+              <Icon name="limits" />
+              <span>
+                <strong>Past screening. </strong>
+                This one ended {utc(windowEnd)}; nothing after that has been checked. The worker screens again
+                once new orbit data is in.
+              </span>
+            </p>
+          ) : null}
+          {closest === undefined ? null : (
+            <div className="answer">
+              <p className="answer__main">
+                Closest: {closest.secondaryName ?? `catalogue ${closest.secondaryId}`},{' '}
+                <span className="nowrap">{fixed(closest.missKm, 1)} km</span> away
+              </p>
+              <p className="answer__more">
+                At {utc(Date.parse(closest.tca))}, with the two closing at {fixed(closest.relSpeedKmS, 1)}{' '}
+                km/s. The prediction rests on orbit data up to{' '}
+                {fixed(
+                  Math.max(
+                    ageDays(closest.primaryEpoch, closest.tca),
+                    ageDays(closest.secondaryEpoch, closest.tca),
+                  ),
+                  1,
+                )}{' '}
+                days old by then.
+              </p>
+            </div>
+          )}
           <section className="panel" aria-labelledby="rtn-title">
             <div className="panel__head">
               <h2 id="rtn-title">
@@ -123,7 +157,9 @@ export function ConjunctionsView() {
                 <table className="table">
                   <thead>
                     <tr>
-                      <th scope="col">TCA (UTC)</th>
+                      <th scope="col">
+                        <Term term="TCA">TCA</Term> (UTC)
+                      </th>
                       <th scope="col">Secondary</th>
                       <th scope="col" className="num">
                         Miss, km
@@ -132,10 +168,10 @@ export function ConjunctionsView() {
                         Speed, km/s
                       </th>
                       <th scope="col" className="num">
-                        R / T / N, km
+                        <Term term="RTN">R / T / N</Term>, km
                       </th>
                       <th scope="col" className="num">
-                        Element age, d
+                        <Term term="epoch">Element age</Term>, d
                       </th>
                       {local ? <th scope="col">Public CDM (local)</th> : null}
                     </tr>

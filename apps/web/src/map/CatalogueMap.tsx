@@ -5,17 +5,13 @@
  */
 import { geoEquirectangular, geoGraticule, geoPath } from 'd3-geo';
 import { useEffect, useRef, useState } from 'react';
-import { feature } from 'topojson-client';
-import type { GeometryCollection, Topology } from 'topojson-specification';
-import landTopology from 'world-atlas/land-110m.json';
 import { tokenCss } from '../lib/cssColor.ts';
 import type { TrackPoint } from '../lib/groundTrack.ts';
+import { land } from '../lib/land.ts';
 import { pickNearest } from '../lib/picking.ts';
 import type { Mode } from '../lib/useMode.ts';
 import type { SnapshotEngine } from '../workers/engine.ts';
 
-const topology = landTopology as unknown as Topology<{ land: GeometryCollection }>;
-const land = feature(topology, topology.objects.land);
 const graticule = geoGraticule().step([30, 30])();
 const sphere = { type: 'Sphere' } as const;
 const CLASS_TOKENS = ['--color-orbit-leo', '--color-orbit-meo', '--color-orbit-geo', '--color-orbit-heo'];

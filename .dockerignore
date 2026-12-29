@@ -3,6 +3,7 @@
 .env
 .env.*
 !.env.example
+deploy.env
 data
 **/dist
 notebooks/.venv

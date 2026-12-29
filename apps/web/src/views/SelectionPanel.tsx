@@ -6,6 +6,8 @@
 import {
   derivedElements,
   ecefToGeodetic,
+  isSunlit,
+  magnitude,
   orbitClass,
   propagateTeme,
   radToDeg,
@@ -17,28 +19,29 @@ import {
 } from '@kaksha/astro';
 import type { ElementSet } from '@kaksha/shared';
 import { ommFromElementSet } from '@kaksha/shared';
+import { geoContains } from 'd3-geo';
 import { Link } from 'react-router';
 import { Icon } from '../components/Icon.tsx';
+import { Term } from '../components/Term.tsx';
 import { age, fixed, km2, latitude, longitude, utc, withUnit } from '../lib/format.ts';
+import { land } from '../lib/land.ts';
+import { motionText, NOTABLE, type OrbitFacts, whereText } from '../lib/story.ts';
 import { useKaksha } from '../state/store.ts';
 
 type Props = {
-  readonly element: ElementSet | null;
+  readonly element: ElementSet;
   readonly satellite: Sgp4Satellite | null;
   readonly tMs: number;
 };
 
 export function SelectionPanel({ element, satellite, tMs }: Props) {
   const select = useKaksha((s) => s.select);
-  if (element === null || satellite === null) {
+  if (satellite === null) {
     return (
       <section className="panel" aria-label="Selected satellite">
-        <div className="state state--center">
-          <span className="state__icon" aria-hidden="true">
-            <Icon name="satellite" size={22} />
-          </span>
-          <p className="state__title">No satellite selected</p>
-          <p>Click a point on the globe or map, or search by name or catalogue number.</p>
+        <div className="state">
+          <p className="state__title">{element.objectName ?? `Catalogue ${element.noradId}`}</p>
+          <p>SGP4 cannot load this element set, so its position is unknown.</p>
         </div>
       </section>
     );
@@ -52,6 +55,18 @@ export function SelectionPanel({ element, satellite, tMs }: Props) {
   const d = derivedElements(satellite);
   const staleness = satelliteStaleness(satellite, t);
   const u = staleness.uncertainty;
+  const facts: OrbitFacts | null =
+    result.ok && geo !== null
+      ? {
+          orbitClass: orbitClass(d),
+          altKm: geo.altKm,
+          speedKmS: magnitude(result.state.velTemeKmS),
+          periodMin: d.periodMin,
+          sunlit: isSunlit(result.state.posTemeKm, t),
+          overLand: geoContains(land, [radToDeg(geo.lonRad), radToDeg(geo.latRad)]),
+        }
+      : null;
+  const note = NOTABLE.find((n) => n.noradId === element.noradId)?.note;
   const workbench = `/workbench?${new URLSearchParams({
     elements: JSON.stringify(ommFromElementSet(element)),
     t: new Date(tMs).toISOString(),
@@ -88,6 +103,12 @@ export function SelectionPanel({ element, satellite, tMs }: Props) {
             </div>
           </dl>
         </header>
+        {note === undefined ? null : <p className="sat-note">{note}</p>}
+        {facts === null ? null : (
+          <p className="sat-story">
+            <strong>{whereText(facts)}</strong> {motionText(facts)}
+          </p>
+        )}
         <dl className="readout">
           {geo ? (
             <>
@@ -113,22 +134,29 @@ export function SelectionPanel({ element, satellite, tMs }: Props) {
             </div>
           )}
           <div className="readout__wide">
-            <dt>Perigee × apogee (mean)</dt>
+            <dt>
+              Lowest × highest point (<Term term="perigee">perigee</Term> × <Term term="apogee">apogee</Term>,
+              mean)
+            </dt>
             <dd>
               {fixed(d.perigeeAltKm, 0)} × {withUnit(d.apogeeAltKm, 0, 'km')}
             </dd>
           </div>
           <div>
-            <dt>Inclination</dt>
+            <dt>
+              <Term term="inclination">Inclination</Term>
+            </dt>
             <dd>{fixed(d.inclinationDeg, 2)}°</dd>
           </div>
           <div>
-            <dt>Period</dt>
+            <dt>
+              <Term term="period">Period</Term>
+            </dt>
             <dd>{withUnit(d.periodMin, 1, 'min')}</dd>
           </div>
         </dl>
         <div className="sat-uncertainty">
-          <span className="sat-uncertainty__label">Position uncertainty at this age</span>
+          <span className="sat-uncertainty__label">How far off it may be, at this data age</span>
           <span>
             {u !== null ? (
               <>
@@ -144,17 +172,17 @@ export function SelectionPanel({ element, satellite, tMs }: Props) {
         </div>
         <div className="sat-actions">
           <Link className="btn" to={`/passes?sat=${element.noradId}`}>
-            Passes
+            When can I see it?
           </Link>
           <Link className="btn" to={`/sat/${element.noradId}`}>
-            Orbit history
+            Has it moved orbit?
           </Link>
           <Link className="btn" to={workbench}>
-            Workbench
+            Check the maths
           </Link>
           <a className="btn" href={`/v1/satellites/${element.noradId}/czml`} download>
             <Icon name="download" />
-            CZML for Cesium
+            Export CZML
           </a>
         </div>
       </div>

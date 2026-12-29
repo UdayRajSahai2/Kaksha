@@ -6,22 +6,24 @@ Kaksha predicts where satellites are from **public orbit data** (element sets) w
 
 ## The bar on every page
 
-- **Pages** across the top: Globe, Passes, Conjunctions, Telemetry, Beyond Earth, Industry and Workbench, described below.
-- **Known limits** and **Data sources**: what the numbers ignore, and where they come from.
+- **Pages** across the top: Globe, Your sky, Passes, Close approaches, Beyond Earth and Launches, described below.
+- **More**: this Help page, Known limits (what the numbers ignore), Data sources (where they come from), the Workbench and Telemetry.
+- **Dotted underline**: tap or click the word to see what it means.
+- **Amber note**: the data behind the page is old. It says how old, and what that does to the numbers.
 - **Sun / moon button**: switches between light and dark colours. Kaksha remembers the choice in this browser.
 
 ## Time control: Play, Pause and the slider
 
-The Globe, Passes and Beyond Earth pages have a time bar at the bottom. Kaksha has one **view time** (a simulation clock) that every page shares. Everything drawn or listed for "now" is computed for the view time, not for your wall clock.
+The Globe, Your sky, Passes and Beyond Earth pages have a time bar at the bottom. Kaksha has one **view time** (a simulation clock) that every page shares. Everything drawn or listed for "now" is computed for the view time, not for your wall clock.
 
-- **The clock** on the left is the view time, in UTC. Beside it: "playing at 60×" or "paused".
-- **Play / Pause**: starts or stops the view time. While playing, it runs at the chosen speed.
+- **The clock** is the view time, in UTC. Under it: the same moment on your device's own clock, with its offset, and whether time is playing or paused.
+- **Play / Pause** (the large button): starts or stops the view time. While playing, it runs at the chosen speed.
 - **1 h back / 1 h forward**: steps the view time by an hour.
 - **Speed**: 1×, 10×, 60×, 600× or 3600× real time. At 60× a minute passes every second, so you can watch a satellite move along its orbit.
 - **Now**: jumps back to the current time and plays at 1×.
 - **The slider**: drag to any time from 3 days before to 7 days after the moment the page opened.
 
-Keyboard, anywhere outside a text field:
+Keyboard, anywhere outside a text field (the keyboard button on the bar lists these too):
 
 | Key | Does |
 | --- | --- |
@@ -31,17 +33,23 @@ Keyboard, anywhere outside a text field:
 | `[` and `]` | Slower / faster |
 | N | Now |
 
-The Industry map also draws positions at the view time ("Positions at …" above the map), but has no time bar of its own: it shows whatever time you last set on another page.
+The map on the Launches page also draws positions at the view time ("Positions at …" above the map), but has no time bar of its own: it shows whatever time you last set on another page.
 
 Positions further from an element set's epoch are less accurate. The selected satellite's panel shows how much.
 
 ## Globe
 
-The front page: every object with a current public element set, on a 3D globe and a flat map that show the same positions.
+The front page: every object with a public element set, on a 3D globe and, further down, a flat map that shows the same positions.
+
+- **Take the one-minute tour**: six steps that explain what you are looking at. It uses the same filters and camera you have, and you can leave it at any step.
+- **Space Station, Tiangong, Hubble …**: well-known satellites, one click away.
+- **Day and night** are computed from the Sun's direction at the view time. The Earth's surface and city lights are NASA images made from many days of data, not a live picture.
+- **The stars** are real ones in their real directions. **The Moon** is at its true size and distance; zoom far out to see it.
+- **The ringed dot** on the ground is your station.
 
 - **Drag** the globe to turn it; **scroll** to zoom. **Click a point** to select that satellite. Its orbit line is drawn only once it is selected.
 - **Find a satellite**: type a catalogue number (25544) or part of a name (ISS) and pick a result.
-- **Orbit class checkboxes**: show or hide each class. The numbers are how many objects are in each.
+- **Orbit class buttons** (Low orbit, Medium and other, Geostationary, Long ovals): show or hide each class. The numbers are how many objects are in each.
   - **LEO**: below 2,000 km altitude.
   - **MEO and other**: everything that is not one of the other three.
   - **GEO**: within 200 km of the geostationary altitude, 35,786 km.
@@ -50,31 +58,45 @@ The front page: every object with a current public element set, on a 3D globe an
 - **Map**: the same positions on a flat (equirectangular) map, with the selected satellite's ground track.
 - **Performance** (bottom of the globe): how long one propagation of all objects took, and the frame rate. These show how the browser is coping; they are not data.
 
-**Selected satellite** panel:
+**Selected satellite** panel, which starts with a sentence saying where it is and how it moves:
 
 - **Catalogue number** (NORAD ID), **international designator** (launch year, launch number, piece) and **orbit class**.
 - **Height above WGS-84**, **sub-satellite point** and **position**: where it is at the view time.
 - **Perigee × apogee (mean)**, **inclination** and **period**: the shape of its orbit.
-- **Position uncertainty at this age**: the measured typical error for an element set this old, from Kaksha's own history. It is a typical value, not a guarantee. On the globe it is the sphere drawn around the satellite (95 % radius). A manoeuvre after the epoch is not included.
+- **How far off it may be, at this data age**: the measured typical error for an element set this old, from Kaksha's own history. It is a typical value, not a guarantee. On the globe it is the sphere drawn around the satellite (95 % radius). A manoeuvre after the epoch is not included.
 - At the bottom: who published the element set, its epoch, and how far the view time is from it.
-- **Passes**, **Orbit history** and **Workbench** buttons open those pages for this satellite. **Clear** deselects it.
+- The buttons open its passes, orbit history and workbench. The **×** deselects it.
 
 Sources: CelesTrak GP element sets, refreshed every 2 hours.
+
+## Your sky
+
+What stands above your own horizon at the view time.
+
+- **Drag** to look around, or use the arrow keys once the sky has focus. Compass points run along the horizon.
+- **Change place**: pick a city or enter coordinates. The place is kept in this browser only and never sent to the server.
+- **Constellations** and **Satellites**: show or hide them. A satellite is bright while it is in sunlight and faint in the Earth's shadow. Most satellites are too dim to see by eye.
+- **Go to tonight**: appears while the Sun is up, and moves the view time to your next dark sky.
+- **Moon and planets**: which are up, how high, and in which direction. Pick one to face it.
+- **Worth going outside for**: when the Space Station, Tiangong or Hubble will cross your dark sky while still in sunlight. Weather is not considered. With orbit data more than 30 days old nothing is listed, because the times would be guesses.
+
+Stars come from the Yale Bright Star Catalogue. The places of the planets agree with the independent Skyfield library to 0.007°.
 
 ## Passes
 
 When does a satellite pass over your ground station?
 
+- **Next pass**, at the top: when it is, where to look, and whether you could see it.
 - **Satellite**: search for one, or arrive here from the Globe with one selected.
 - **Ground station**: pick a city, or **Custom coordinates…** and enter a name, latitude (north positive), longitude (east positive) and height. The station is kept in this browser only and never sent to the server.
 - **Elevation mask (°)**: how high above the horizon a satellite must be to count, from 0 to 60. Raise it if hills or buildings block your low sky.
 - **Window**: the next 24 hours, 3 days or 7 days from the view time.
 - **Passes table**: each row is one pass.
   - **Rise (UTC)**: when it comes above the elevation mask.
-  - **Rise az** and **Set az**: compass bearings (azimuth) of rise and set.
+  - **Rises in** and **Sets in**: the compass direction of rise and set, as a name and in degrees (azimuth).
   - **Max elevation**: the highest point in the sky, in degrees; 90° is straight overhead.
   - **Duration**: how long it stays above the mask.
-  - **Visible to the eye**: the satellite is in sunlight while your sky is dark enough to see it.
+  - **Visible to the eye**: yes when the satellite is in sunlight while your sky is dark. If not, it says which one fails.
   - **Show**: opens that pass below the table.
     - A **sky plot**: the path across your sky, with compass directions around the edge and elevation increasing inward.
     - **Elevation over time**.
@@ -82,10 +104,11 @@ When does a satellite pass over your ground station?
 
 Passes are found on a 30-second grid, then rise, set and peak are refined; they agree with the independent Skyfield library to 0.17 s. Passes are computed in your browser.
 
-## Conjunctions
+## Close approaches
 
-Close approaches to three primaries: the **ISS**, **Tiangong** and the **Hubble Space Telescope**. Pick one with the buttons at the top.
+Close approaches (conjunctions) to three primaries: the **ISS**, **Tiangong** and the **Hubble Space Telescope**. Pick one with the buttons at the top.
 
+- **Closest**, at the top: the nearest approach in the window. If the window is already over, an amber note says so.
 - **Where they pass**: each mark is another object (a secondary) at its time of closest approach, drawn relative to the primary in its RTN frame:
   - **R** (radial) is up, away from the Earth;
   - **T** (transverse) is along the direction of travel;
@@ -126,19 +149,20 @@ Rules include limits, rate-of-change, statistical outliers, and a combined rule:
 
 Open it from a selected satellite (**Orbit history**). It answers two questions: did it manoeuvre recently, and when will it come down?
 
+- **Last detected manoeuvre**, at the top: the newest one, and how sure the detector is.
 - **Trends**: charts of the orbit's mean elements over time.
   - **Perigee and apogee height**: the lowest and highest altitude, km.
   - **Inclination**: the tilt of the orbit plane, degrees.
   - **Eccentricity**: how far from circular the orbit is.
   - **Right ascension of the ascending node (RAAN)**: where the orbit crosses the equator going north.
   - Detected manoeuvres are marked on the charts.
-- **Detected manoeuvres**: one row per jump in the elements that is too large to be noise.
+- **Detected manoeuvres**: newest first, one row per jump in the elements that is too large to be noise.
   - **Between (UTC)**: the two element sets it falls between.
   - **Kind**: which element jumped.
   - **Step**: the size of the jump.
   - **Step / noise**: how many times the normal scatter it is.
   - **Confidence**: high or low.
-- **Orbital decay**: for low objects, a **range** of dates for reentry, never a single date, with the space weather (solar activity) it assumed.
+- **Orbital decay**: for low objects, a **range** of dates for reentry, never a single date, with the space weather (solar activity) it assumed. It assumes no further manoeuvre: the Space Station, for one, is raised several times a year.
 
 History is kept only for a tracked subset (about 200 objects). Others show "Not enough history yet".
 
@@ -146,7 +170,8 @@ History is kept only for a tracked subset (about 200 objects). Others show "Not 
 
 The Sun, the Moon, the planets and deep-space spacecraft at the view time.
 
-- **Drag** to rotate and **scroll** to zoom.
+- **Light times**, at the top: how long light takes to reach the Earth from the Moon, the Sun, Mars and the farthest object listed.
+- **Drag** to rotate and **scroll** to zoom. A name is hidden where it would cover another.
 - **True scale / Logarithmic**: true scale shows real distances, where the inner planets crowd the Sun. Logarithmic compresses distance so that everything fits.
 - **Objects table**: click a row to centre the view on that object. For each one:
   - **From Earth, au** and **From Sun, au** (1 au is the Earth–Sun distance, 149.6 million km);
@@ -157,20 +182,20 @@ The Sun, the Moon, the planets and deep-space spacecraft at the view time.
 
 Bodies come from the astronomy-engine library, checked against JPL ephemerides through Skyfield to within 1 arcminute. Spacecraft come from JPL Horizons, downloaded weekly (first on 21 November 2026).
 
-## Industry
+## Launches
 
 How many objects are in orbit, whose they are, and what is launching.
 
 - **Catalogued objects**, **In orbit** and **Active**: totals from CelesTrak's satellite catalogue (SATCAT). Each has its definition underneath. "Active" is CelesTrak's status code, which does not require power or communications.
 - **Where they are**: an equal-area map of objects at the view time.
-  - Zoomed out, it shows **density cells**: darker means more objects.
+  - Zoomed out, it shows **density cells**: a stronger colour means more objects.
   - Zoom in, or set a filter, and it shows **points**.
   - **Filters**: All in orbit, Active or Not active; an object type; an owner.
   - **Zoom buttons** (+, −, whole Earth), **drag** to pan, **Ctrl or Cmd + wheel** or **double-click** to zoom.
   - **Triangles** are launch sites: filled if a launch in the upcoming list uses the site, hollow otherwise.
   - **Click** a triangle or a point to open its details.
 - **Launches**:
-  - **Upcoming**: the next 100 orbital launches.
+  - **Upcoming**: the next 100 orbital launches. Any whose time passed more than a day ago is left out, and a note says when the list is old.
     - **When**: a countdown (T−), but only when the launch time is known to the hour or better. Otherwise it shows the day, month or quarter that is known, plus the "no earlier than" (NET) time and its precision.
     - **Launch**: mission name, provider, vehicle and target orbit.
     - **Site**: where it launches from.
@@ -216,7 +241,7 @@ A page for checking the orbit mathematics by eye. Everything runs in your browse
 
 - **Element set (TLE / OMM)**: a satellite's published orbit at one moment (its **epoch**), in the form SGP4 needs.
 - **SGP4**: the standard model that predicts a position from an element set.
-- **UTC**: every time in Kaksha is UTC, never local time.
+- **UTC**: every time in Kaksha is UTC. Where your local time is shown as well, it stands beside the UTC time with its offset, such as GMT+5:30.
 - **NORAD ID / catalogue number**: a satellite's number in the US catalogue, for example 25544 for the ISS.
 - **International designator (COSPAR ID)**: launch year, launch number and piece, for example 1998-067A.
 - **NET**: "no earlier than", a launch's planned time.

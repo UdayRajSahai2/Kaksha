@@ -80,3 +80,15 @@ export function netDisplay(netIso: string, precisionAbbrev: string | null, nowMs
       return { countdown: null, when: `${utcDate(net)} (precision not given)`, unit: 'unknown' };
   }
 }
+
+/**
+ * Whether a launch's time is behind `atMs`: its NET when that is good to the day or better, the end
+ * of its UTC month when only the month is given. A coarser NET says nothing, so it never counts.
+ */
+export function netHasPassed(netIso: string, precisionAbbrev: string | null, atMs: number): boolean {
+  const unit = precisionAbbrev === null ? undefined : NET_PRECISIONS[precisionAbbrev]?.unit;
+  const net = new Date(netIso);
+  if (unit === 'month') return Date.UTC(net.getUTCFullYear(), net.getUTCMonth() + 1) <= atMs;
+  const precise = unit === 'second' || unit === 'minute' || unit === 'hour' || unit === 'day';
+  return precise && net.getTime() < atMs;
+}

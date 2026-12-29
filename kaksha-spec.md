@@ -119,9 +119,27 @@ If behind, protect in this order: (1) correct core, weeks 1–3; (2) globe and p
 | WEB-09 | Keyboard time control; colour-blind-safe palette; status not by colour alone |
 | WEB-10 | Mobile layout shows at least the pass planner |
 | WEB-11 | Screening-grade notice wherever positions and conjunctions are shown |
-| WEB-12 | Views: globe, map, pass planner, orbit analytics, conjunctions, telemetry, Known limits, Data sources |
+| WEB-12 | Views: globe, map, your sky, pass planner, orbit analytics, conjunctions, telemetry, Known limits, Data sources |
 | WEB-13 | Astro workbench: a page that runs `packages/astro` in the browser on a pasted element set (position, vectors, ground track, element age) and re-runs the SGP4 verification set live. Each new astro capability gets a panel here when it lands, so it can be checked by eye before its product view exists |
 | WEB-14 | Help page: what each view shows, what every control does, and where each number comes from; rendered from `docs/help.md` like Known limits, so the app and the repository say the same thing (added 21 Nov 2026 at the user's request) |
+
+#### Exploring and explaining (added 29 Dec 2026, from the user's request for a console newcomers can follow too)
+
+| ID | Requirement |
+| --- | --- |
+| EXP-01 | The globe's look is computed, not decorated: the day and night sides from the Sun's direction, catalogue stars in their true directions, the Moon at its true size and distance |
+| EXP-02 | Plain language beside the technical figure, never instead of it: each view opens with the question it answers, results are also given as a sentence, and terms explain themselves where they stand. This device's local time may be shown beside UTC, labelled with its offset |
+| EXP-03 | A guided tour of the globe that sets the real filters, selection and camera; it can be left at any step |
+| EXP-04 | Old data says so in words, in bands taken from the measured staleness (HIST-05); what is too old to predict is not listed as something to go and see |
+
+#### Your sky (added 29 Dec 2026, same request)
+
+| ID | Requirement |
+| --- | --- |
+| SKY-01 | Azimuth and elevation of the Sun, Moon and planets from the visitor's station at the view time, checked against Skyfield |
+| SKY-02 | Bright stars from a published catalogue, with the main constellation figures as a drawing aid |
+| SKY-03 | The Moon's phase, and when the station's sky is dark |
+| SKY-04 | The satellites above the horizon in the same frame, and the next visible passes of the crewed stations and Hubble; the station never leaves the browser |
 
 ### 3.5 Passes, eclipses, Doppler
 
@@ -226,6 +244,7 @@ Chosen: **Mission night**, dark first with a designed daylight mode. Tokens live
 - Surfaces are a blue-black night (hue 258) that lightens as it rises toward the viewer; one containment layer, radii 16 / 10 / 6 px by nesting level.
 - Type: Host Grotesk for text, Geist Mono for every figure, time and coordinate, Space Grotesk for the wordmark.
 - Orbit classes keep the Okabe-Ito palette in both modes.
+- Views of space (the globe, the sky, the solar system) stay dark in daylight mode, because space is; the page around them follows the mode.
 
 Fixed constraints the pass kept:
 

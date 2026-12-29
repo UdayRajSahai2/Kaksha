@@ -37,7 +37,8 @@ export type PassOptions = {
   readonly stepS?: number;
 };
 
-const CIVIL_TWILIGHT = degToRad(deg(-6));
+/** The Sun this far below the horizon counts as dark (the end of civil twilight). */
+export const CIVIL_TWILIGHT_RAD = degToRad(deg(-6));
 const VISIBILITY_STEP_MS = 10_000;
 const TOLERANCE_MS = 1;
 
@@ -127,7 +128,7 @@ export function predictPasses(
 function isVisible(satellite: Sgp4Satellite, site: Station, rise: number, set: number): boolean {
   for (let t = rise; t <= set; t += VISIBILITY_STEP_MS) {
     const at = utcMs(t);
-    if (sunElevationRad(site, at) > CIVIL_TWILIGHT) continue;
+    if (sunElevationRad(site, at) > CIVIL_TWILIGHT_RAD) continue;
     const s = propagateTeme(satellite, at);
     if (s.ok && isSunlit(s.state.posTemeKm, at)) return true;
   }

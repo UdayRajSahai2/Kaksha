@@ -26,11 +26,14 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useSpacecraft } from '../app/api.ts';
-import { HeadIcon, Icon } from '../components/Icon.tsx';
+import { HeadIcon } from '../components/Icon.tsx';
+import { PageHead } from '../components/PageHead.tsx';
+import { Term } from '../components/Term.tsx';
 import { tokenRgb } from '../lib/cssColor.ts';
 import { fixed, utc, withError } from '../lib/format.ts';
 import { type Scale, toScene } from '../lib/solarScale.ts';
 import type { Mode } from '../lib/useMode.ts';
+import { loadStarField } from '../sky/stars.ts';
 import { type ScenePath, SolarScene } from '../solar/SolarScene.ts';
 import { TimeBar, useSimTime } from './TimeBar.tsx';
 
@@ -99,6 +102,8 @@ export function SolarView({ mode }: { readonly mode: Mode }) {
   const [origin, setOrigin] = useState('Sun');
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<SolarScene | null>(null);
+  const labelsRef = useRef<HTMLDivElement>(null);
+  const placesRef = useRef<readonly Triple[]>([]);
   const [failed, setFailed] = useState(false);
   const spacecraft = useSpacecraft(tMs);
 
@@ -175,12 +180,18 @@ export function SolarView({ mode }: { readonly mode: Mode }) {
       return;
     }
     sceneRef.current = scene;
+    loadStarField().then(
+      (stars) => {
+        if (sceneRef.current === scene) scene.setStars(stars);
+      },
+      () => undefined, // The stars are a backdrop: without them every object is still there.
+    );
     const resize = new ResizeObserver(([entry]) => {
       if (entry) scene.resize(Math.floor(entry.contentRect.width), Math.floor(entry.contentRect.height));
     });
     resize.observe(canvas);
     let frame = requestAnimationFrame(function loop() {
-      scene.renderIfDirty();
+      if (scene.renderIfDirty()) placeLabels(scene, canvas, labelsRef.current, placesRef.current);
       frame = requestAnimationFrame(loop);
     });
     return () => {
@@ -194,10 +205,12 @@ export function SolarView({ mode }: { readonly mode: Mode }) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: mode is not read, but it changes the tokens.
   useEffect(() => {
     const scene = sceneRef.current;
-    if (scene === null) return;
-    scene.setBackground(tokenRgb('--color-globe-space'));
+    const canvas = canvasRef.current;
+    if (scene === null || canvas === null) return;
+    const token = (name: string) => tokenRgb(name, canvas);
+    scene.setBackground(token('--color-globe-space'));
     const color = (r: Row) =>
-      tokenRgb(
+      token(
         r.kind === 'spacecraft'
           ? '--color-cool'
           : r.name === 'Sun'
@@ -216,36 +229,36 @@ export function SolarView({ mode }: { readonly mode: Mode }) {
     const paths: ScenePath[] = [
       ...orbits.map((points) => ({
         points: place(points),
-        color: tokenRgb('--color-rule'),
+        color: token('--color-rule'),
         dashed: false,
       })),
       ...craftPaths.map((p) => ({
         points: place(p.points),
-        color: tokenRgb('--color-cool'),
+        color: token('--color-cool'),
         dashed: p.dashed,
       })),
     ];
+    placesRef.current = markers.map((m) => m.position);
     scene.setScene(markers, paths);
   }, [rows, orbits, craftPaths, originKm, scale, mode]);
 
   const earthKm = eclipticKm(earth.state);
 
   return (
-    <main className="container main solar-view">
-      <header className="page-head">
-        <h1 className="page-title">Beyond Earth</h1>
-        <p className="notice">
-          <Icon name="info" />
-          <span>
-            The Sun, Moon and planets at the view time, from astronomy-engine (about one arcminute), and
-            deep-space spacecraft from JPL Horizons. Markers are not to scale with the bodies; on the
-            logarithmic scale distances from the centre are compressed, directions are kept. Spacecraft paths
-            are dashed where they are predictions.
-          </span>
-        </p>
-      </header>
-      <div className="globe-layout">
-        <section className="panel globe-layout__scene solar-stage" aria-label="Solar system">
+    <main id="main" className="container main solar-view">
+      <PageHead
+        title="Beyond Earth"
+        lead="Where the planets and our farthest spacecraft are at the time shown, and how long light takes to cross the gap."
+        notice={
+          <>
+            Markers are not the size of the bodies. The logarithmic view squeezes distances so everything
+            fits, and keeps directions; true scale shows how empty it really is. Dashed paths are predictions.
+          </>
+        }
+      />
+      <LightTimes rows={rows} earthKm={earthKm} />
+      <div className="solar-layout">
+        <section className="panel solar-stage" data-mode="dark" aria-label="Solar system">
           <div className="panel__head">
             <h2>
               <HeadIcon name="planet" />
@@ -271,14 +284,23 @@ export function SolarView({ mode }: { readonly mode: Mode }) {
               <p>The table lists every object with its distances.</p>
             </div>
           ) : (
-            <canvas
-              ref={canvasRef}
-              className="globe-canvas"
-              aria-label={`Sun, Moon, planets and spacecraft centred on ${origin}. Drag to rotate, scroll to zoom; the table has the same data.`}
-            />
+            <div className="solar-stage__scene">
+              <canvas
+                ref={canvasRef}
+                className="globe-canvas"
+                aria-label={`Sun, Moon, planets and spacecraft centred on ${origin}. Drag to rotate, scroll to zoom; the table has the same data.`}
+              />
+              <div ref={labelsRef} aria-hidden="true">
+                {rows.map((r) => (
+                  <span key={r.name} className="globe-label solar-label" data-kind={r.kind}>
+                    {r.name}
+                  </span>
+                ))}
+              </div>
+            </div>
           )}
         </section>
-        <section className="panel globe-layout__side" aria-labelledby="bodies-title">
+        <section className="panel" aria-labelledby="bodies-title">
           <div className="panel__head">
             <h2 id="bodies-title">
               <HeadIcon name="table" />
@@ -292,10 +314,10 @@ export function SolarView({ mode }: { readonly mode: Mode }) {
                 <tr>
                   <th scope="col">Object</th>
                   <th scope="col" className="num">
-                    From Earth, au
+                    From Earth, <Term term="au">au</Term>
                   </th>
                   <th scope="col" className="num">
-                    Light time
+                    <Term term="light time">Light time</Term>
                   </th>
                   <th scope="col" className="num">
                     From Sun, au
@@ -354,7 +376,7 @@ export function SolarView({ mode }: { readonly mode: Mode }) {
               </tbody>
             </table>
           </div>
-          <p className="panel__meta">
+          <p className="panel__foot">
             Speeds are heliocentric. Light time is one way, from the Earth&rsquo;s centre. Pick an object to
             centre the view on it. A spacecraft value marked &asymp; is rounded to what interpolating
             Horizons&rsquo; daily states supports at this time (a planet orbiter, a flyby or a close pass of
@@ -377,6 +399,67 @@ export function SolarView({ mode }: { readonly mode: Mode }) {
         </div>
       </footer>
     </main>
+  );
+}
+
+const LABEL_GAP_PX = 4;
+
+/** Puts each name beside its marker, and hides one that would cover a name already placed. */
+function placeLabels(
+  scene: SolarScene,
+  canvas: HTMLCanvasElement,
+  labels: HTMLElement | null,
+  places: readonly Triple[],
+): void {
+  if (labels === null) return;
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  const taken: { x: number; y: number; w: number; h: number }[] = [];
+  Array.from(labels.children).forEach((child, i) => {
+    const label = child as HTMLElement;
+    const place = places[i];
+    const at = place === undefined ? null : scene.onCanvas(place);
+    const w = label.offsetWidth + LABEL_GAP_PX;
+    const h = label.offsetHeight;
+    const x = (at?.x ?? 0) * width;
+    const y = (at?.y ?? 0) * height;
+    const clear =
+      at !== null &&
+      x + w + 10 < width &&
+      taken.every((t) => x > t.x + t.w || t.x > x + w || y > t.y + t.h || t.y > y + h);
+    label.style.visibility = clear ? 'visible' : 'hidden';
+    if (!clear) return;
+    label.style.transform = `translate(${x + 10}px, ${y - h / 2}px)`;
+    taken.push({ x, y, w, h });
+  });
+}
+
+/** Distances as light-travel time, the one unit that makes them graspable (spec EXP-02). */
+function LightTimes({ rows, earthKm }: { readonly rows: readonly Row[]; readonly earthKm: Triple }) {
+  const all = rows
+    .filter((r) => r.name !== 'Earth')
+    .map((r) => ({ ...r, km: Math.hypot(...minus(eclipticKm(r.state), earthKm)) }));
+  const farthest = [...all].sort((a, b) => b.km - a.km)[0];
+  const picks = ['Moon', 'Sun', 'Mars', farthest?.name].flatMap(
+    (name) => all.find((r) => r.name === name) ?? [],
+  );
+  return (
+    <section aria-label="Light time from the Earth">
+      <dl className="light-times">
+        {picks.map((r) => (
+          <div key={r.name}>
+            <dt>
+              {r.name}
+              {r === farthest ? ', the farthest here' : ''}
+            </dt>
+            <dd className="measured">{formatLightTime(lightTime(km(r.km)))}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="section-lead">
+        That is how old the light is when it reaches the Earth, and how long a radio call takes one way.
+      </p>
+    </section>
   );
 }
 

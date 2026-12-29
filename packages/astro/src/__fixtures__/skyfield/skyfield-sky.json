@@ -1,0 +1,4326 @@
+{
+  "ephemeris": "de421",
+  "places": [
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1704995100000,
+      "body": "Sun",
+      "azimuthDeg": 240.41848084211418,
+      "elevationDeg": -70.62112993199038
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1704995100000,
+      "body": "Moon",
+      "azimuthDeg": 234.75086893701368,
+      "elevationDeg": -65.44737059882955
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1704995100000,
+      "body": "Venus",
+      "azimuthDeg": 115.88149928919738,
+      "elevationDeg": -69.32919285542083
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1704995100000,
+      "body": "Mars",
+      "azimuthDeg": 185.88971322441384,
+      "elevationDeg": -78.92487764713286
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1704995100000,
+      "body": "Jupiter",
+      "azimuthDeg": 276.8165496018376,
+      "elevationDeg": 30.93655998207535
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1704995100000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 166.71689278858287,
+      "elevationDeg": 59.510117475469826
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1704995100000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 359.5433940240195,
+      "elevationDeg": 13.365436150983205
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1704995100000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 153.38975510637636,
+      "elevationDeg": -28.240735761178986
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1704995100000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 355.2415172792406,
+      "elevationDeg": -38.01546105382758
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1704995100000,
+      "body": "Sun",
+      "azimuthDeg": 275.50931079932303,
+      "elevationDeg": -25.85811386428121
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1704995100000,
+      "body": "Moon",
+      "azimuthDeg": 269.30997532228986,
+      "elevationDeg": -29.018307777828838
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1704995100000,
+      "body": "Venus",
+      "azimuthDeg": 314.94584289547043,
+      "elevationDeg": -37.98534158409424
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1704995100000,
+      "body": "Mars",
+      "azimuthDeg": 290.9941086470406,
+      "elevationDeg": -34.0347744384704
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1704995100000,
+      "body": "Jupiter",
+      "azimuthDeg": 184.81126676454562,
+      "elevationDeg": 34.47068838160906
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1704995100000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 120.36035025268542,
+      "elevationDeg": -6.095239037421516
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1704995100000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 0.2310301692745428,
+      "elevationDeg": 68.44476320034907
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1704995100000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 350.4166646978135,
+      "elevationDeg": -82.96624803635768
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1704995100000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 310.34346968111015,
+      "elevationDeg": 26.118515931248258
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1704995100000,
+      "body": "Sun",
+      "azimuthDeg": 310.6018334374295,
+      "elevationDeg": 73.25348431157171
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1704995100000,
+      "body": "Moon",
+      "azimuthDeg": 310.1780454288204,
+      "elevationDeg": 79.04495165646229
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1704995100000,
+      "body": "Venus",
+      "azimuthDeg": 271.4568135714642,
+      "elevationDeg": 42.966738274868035
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1704995100000,
+      "body": "Mars",
+      "azimuthDeg": 281.5503296796682,
+      "elevationDeg": 61.75183907464484
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1704995100000,
+      "body": "Jupiter",
+      "azimuthDeg": 78.31344466021162,
+      "elevationDeg": -4.807580476123075
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1704995100000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 150.87798480496065,
+      "elevationDeg": -34.54675448498556
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1704995100000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 0.7023475212141953,
+      "elevationDeg": -33.54959841428381
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1704995100000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 214.3383853163876,
+      "elevationDeg": 30.67657219257713
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1704995100000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 338.72296150947983,
+      "elevationDeg": 13.538692253962752
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1712857500000,
+      "body": "Sun",
+      "azimuthDeg": 322.2789749553114,
+      "elevationDeg": -62.91825741711539
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1712857500000,
+      "body": "Moon",
+      "azimuthDeg": 304.6888476058575,
+      "elevationDeg": -24.91521809771486
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1712857500000,
+      "body": "Venus",
+      "azimuthDeg": 345.5657890128076,
+      "elevationDeg": -74.71279368665748
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1712857500000,
+      "body": "Mars",
+      "azimuthDeg": 72.06434462453177,
+      "elevationDeg": -71.9634683386508
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1712857500000,
+      "body": "Jupiter",
+      "azimuthDeg": 303.8733307863334,
+      "elevationDeg": -37.906012155690824
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1712857500000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 252.0481107683962,
+      "elevationDeg": 3.088225225106011
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1712857500000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 359.59758893937646,
+      "elevationDeg": 12.52318532732356
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1712857500000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 163.0450043438056,
+      "elevationDeg": 10.76313399897217
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1712857500000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 51.08938911054649,
+      "elevationDeg": 4.175741395356546
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1712857500000,
+      "body": "Sun",
+      "azimuthDeg": 288.9560536844525,
+      "elevationDeg": 1.773133275864134
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1712857500000,
+      "body": "Moon",
+      "azimuthDeg": 259.05056937095765,
+      "elevationDeg": 30.11689583273387
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1712857500000,
+      "body": "Venus",
+      "azimuthDeg": 298.3765221153316,
+      "elevationDeg": -8.985257253902866
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1712857500000,
+      "body": "Mars",
+      "azimuthDeg": 316.5806714819402,
+      "elevationDeg": -23.635398568570455
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1712857500000,
+      "body": "Jupiter",
+      "azimuthDeg": 267.45501492822837,
+      "elevationDeg": 19.319146464951356
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1712857500000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 204.93930524350216,
+      "elevationDeg": 3.3039366323945485
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1712857500000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 358.428649957031,
+      "elevationDeg": 67.93117524558541
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1712857500000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 122.3725222375633,
+      "elevationDeg": -54.893308955812046
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1712857500000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 22.917491561548058,
+      "elevationDeg": 18.774224089924083
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1712857500000,
+      "body": "Sun",
+      "azimuthDeg": 338.0921060378139,
+      "elevationDeg": 45.39773245662868
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1712857500000,
+      "body": "Moon",
+      "azimuthDeg": 24.61384149849148,
+      "elevationDeg": 26.843030878103242
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1712857500000,
+      "body": "Venus",
+      "azimuthDeg": 317.61482617157463,
+      "elevationDeg": 45.950636813546005
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1712857500000,
+      "body": "Mars",
+      "azimuthDeg": 289.03322635905005,
+      "elevationDeg": 37.578681930027486
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1712857500000,
+      "body": "Jupiter",
+      "azimuthDeg": 14.070643436136217,
+      "elevationDeg": 38.47601943146429
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1712857500000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 91.42770099081932,
+      "elevationDeg": 29.292933468993365
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1712857500000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 0.11732224440676765,
+      "elevationDeg": -32.86215568111861
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1712857500000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 182.12559635971886,
+      "elevationDeg": 4.421687030938466
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1712857500000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 295.3884270789371,
+      "elevationDeg": -39.54329045942939
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1720719900000,
+      "body": "Sun",
+      "azimuthDeg": 333.56149272565176,
+      "elevationDeg": -51.048669684928065
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1720719900000,
+      "body": "Moon",
+      "azimuthDeg": 274.35253470325165,
+      "elevationDeg": -7.330155908134031
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1720719900000,
+      "body": "Venus",
+      "azimuthDeg": 320.37654697567126,
+      "elevationDeg": -45.6991153990793
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1720719900000,
+      "body": "Mars",
+      "azimuthDeg": 54.64034389949724,
+      "elevationDeg": -37.93853358296069
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1720719900000,
+      "body": "Jupiter",
+      "azimuthDeg": 35.86832285944907,
+      "elevationDeg": -47.827985504068806
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1720719900000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 241.99955643209051,
+      "elevationDeg": -81.7547721950346
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1720719900000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 0.45896274830294276,
+      "elevationDeg": 12.569248426462854
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1720719900000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 203.12487381228235,
+      "elevationDeg": 4.8766563654915736
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1720719900000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 9.602117996167431,
+      "elevationDeg": 63.70461797967209
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1720719900000,
+      "body": "Sun",
+      "azimuthDeg": 292.78815091617616,
+      "elevationDeg": 14.547587115939079
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1720719900000,
+      "body": "Moon",
+      "azimuthDeg": 223.555448570334,
+      "elevationDeg": 18.444585594516735
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1720719900000,
+      "body": "Venus",
+      "azimuthDeg": 282.70725978458444,
+      "elevationDeg": 17.89966226649994
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1720719900000,
+      "body": "Mars",
+      "azimuthDeg": 346.5500427529141,
+      "elevationDeg": -3.657813724204209
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1720719900000,
+      "body": "Jupiter",
+      "azimuthDeg": 330.71644075723754,
+      "elevationDeg": 2.1832034062072303
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1720719900000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 287.8194688457811,
+      "elevationDeg": -25.05463770847212
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1720719900000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 359.76895741413466,
+      "elevationDeg": 67.26170213221843
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1720719900000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 178.10886859625597,
+      "elevationDeg": -38.78573230496154
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1720719900000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 98.40371877725802,
+      "elevationDeg": 45.90500852852244
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1720719900000,
+      "body": "Sun",
+      "azimuthDeg": 344.3016959631933,
+      "elevationDeg": 32.96266585551685
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1720719900000,
+      "body": "Moon",
+      "azimuthDeg": 63.52460095168839,
+      "elevationDeg": 29.059572773526238
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1720719900000,
+      "body": "Venus",
+      "azimuthDeg": 356.3872965587712,
+      "elevationDeg": 35.14392717342763
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1720719900000,
+      "body": "Mars",
+      "azimuthDeg": 293.50265483111525,
+      "elevationDeg": 2.66180086956227
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1720719900000,
+      "body": "Jupiter",
+      "azimuthDeg": 306.93183839963024,
+      "elevationDeg": 13.060476233382365
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1720719900000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 301.6751663932817,
+      "elevationDeg": 62.6011186713963
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1720719900000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 359.291038338476,
+      "elevationDeg": -33.34171020079901
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1720719900000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 147.16557007103103,
+      "elevationDeg": 26.658530069033176
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1720719900000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 68.20075386088196,
+      "elevationDeg": -68.17958704520758
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1728668700000,
+      "body": "Sun",
+      "azimuthDeg": 292.62731194172324,
+      "elevationDeg": -76.24117873438266
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1728668700000,
+      "body": "Moon",
+      "azimuthDeg": 237.3339638181107,
+      "elevationDeg": 19.010320724018047
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1728668700000,
+      "body": "Venus",
+      "azimuthDeg": 255.64857123913217,
+      "elevationDeg": -46.078090615041106
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1728668700000,
+      "body": "Mars",
+      "azimuthDeg": 63.55330101270141,
+      "elevationDeg": -10.48306311000612
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1728668700000,
+      "body": "Jupiter",
+      "azimuthDeg": 70.26772108478414,
+      "elevationDeg": 17.70671911199104
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1728668700000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 104.98298691044657,
+      "elevationDeg": -10.20365376797506
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1728668700000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 0.41155969090636363,
+      "elevationDeg": 13.415549601809412
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1728668700000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 200.40583472037196,
+      "elevationDeg": -35.511446129645456
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1728668700000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 307.5324207867872,
+      "elevationDeg": 11.752010574186794
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1728668700000,
+      "body": "Sun",
+      "azimuthDeg": 286.4598919115964,
+      "elevationDeg": -14.523263070867875
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1728668700000,
+      "body": "Moon",
+      "azimuthDeg": 183.60753074512422,
+      "elevationDeg": -3.575376718517898
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1728668700000,
+      "body": "Venus",
+      "azimuthDeg": 251.6676142887418,
+      "elevationDeg": -13.352929401653185
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1728668700000,
+      "body": "Mars",
+      "azimuthDeg": 14.725300290150757,
+      "elevationDeg": 1.3270286964687656
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1728668700000,
+      "body": "Jupiter",
+      "azimuthDeg": 43.2522980711837,
+      "elevationDeg": 6.7625670827941615
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1728668700000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 31.873996696292757,
+      "elevationDeg": -36.13661736490145
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1728668700000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 1.56219328909258,
+      "elevationDeg": 67.75964038638904
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1728668700000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 234.40253677927842,
+      "elevationDeg": -53.31135538339395
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1728668700000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 223.2090782509245,
+      "elevationDeg": 56.98027057902605
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1728668700000,
+      "body": "Sun",
+      "azimuthDeg": 321.82469257367336,
+      "elevationDeg": 58.60601056387704
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1728668700000,
+      "body": "Moon",
+      "azimuthDeg": 109.89210545105114,
+      "elevationDeg": 14.208905986142105
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1728668700000,
+      "body": "Venus",
+      "azimuthDeg": 43.93718623839097,
+      "elevationDeg": 71.28073624720783
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1728668700000,
+      "body": "Mars",
+      "azimuthDeg": 282.36520089582706,
+      "elevationDeg": -23.8032752041246
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1728668700000,
+      "body": "Jupiter",
+      "azimuthDeg": 265.86498625997876,
+      "elevationDeg": -49.73160804367069
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1728668700000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 242.0348821562483,
+      "elevationDeg": -10.17692716923781
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1728668700000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 359.871310512138,
+      "elevationDeg": -34.038312820296774
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1728668700000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 175.82266815883844,
+      "elevationDeg": 62.42145163747834
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1728668700000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 44.04138006621495,
+      "elevationDeg": -2.9047840392378212
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1768153500000,
+      "body": "Sun",
+      "azimuthDeg": 240.69624133886643,
+      "elevationDeg": -70.61468611335825
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1768153500000,
+      "body": "Moon",
+      "azimuthDeg": 102.119276046792,
+      "elevationDeg": -27.7441687044491
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1768153500000,
+      "body": "Venus",
+      "azimuthDeg": 240.46217666400958,
+      "elevationDeg": -69.12396572607392
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1768153500000,
+      "body": "Mars",
+      "azimuthDeg": 237.38770143216067,
+      "elevationDeg": -70.53284095229343
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1768153500000,
+      "body": "Jupiter",
+      "azimuthDeg": 57.228260174145944,
+      "elevationDeg": 71.7736157081531
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1768153500000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 167.61385013194598,
+      "elevationDeg": 59.61305276319481
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1768153500000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 359.55262230562846,
+      "elevationDeg": 13.362683010726588
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1768153500000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 153.28636572576238,
+      "elevationDeg": -28.031747075179688
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1768153500000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 355.7266907332718,
+      "elevationDeg": -38.05135429838092
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1768153500000,
+      "body": "Sun",
+      "azimuthDeg": 275.5018896093014,
+      "elevationDeg": -25.765949377250116
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1768153500000,
+      "body": "Moon",
+      "azimuthDeg": 10.71082849507988,
+      "elevationDeg": -39.04247122330127
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1768153500000,
+      "body": "Venus",
+      "azimuthDeg": 273.84609364509384,
+      "elevationDeg": -25.839429418401718
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1768153500000,
+      "body": "Mars",
+      "azimuthDeg": 275.4446531096506,
+      "elevationDeg": -26.866723415569886
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1768153500000,
+      "body": "Jupiter",
+      "azimuthDeg": 96.83706936418822,
+      "elevationDeg": 26.841000439347862
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1768153500000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 120.80196322954845,
+      "elevationDeg": -5.939672338865994
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1768153500000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 0.23807475255808966,
+      "elevationDeg": 68.43573602019787
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1768153500000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 352.2601254226382,
+      "elevationDeg": -83.0022209579557
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1768153500000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 310.7415581480527,
+      "elevationDeg": 25.979192007705862
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1768153500000,
+      "body": "Sun",
+      "azimuthDeg": 310.9045568943967,
+      "elevationDeg": 73.22318268541991
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1768153500000,
+      "body": "Moon",
+      "azimuthDeg": 252.3606732978899,
+      "elevationDeg": 2.394420964979358
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1768153500000,
+      "body": "Venus",
+      "azimuthDeg": 312.8485883085369,
+      "elevationDeg": 74.61578573463802
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1768153500000,
+      "body": "Mars",
+      "azimuthDeg": 307.37618742863435,
+      "elevationDeg": 73.67945169647666
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1768153500000,
+      "body": "Jupiter",
+      "azimuthDeg": 126.0156713032215,
+      "elevationDeg": -72.50187857339478
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1768153500000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 150.3684719538976,
+      "elevationDeg": -34.345423726423405
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1768153500000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 0.6914615503004823,
+      "elevationDeg": -33.55202414636318
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1768153500000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 214.2602734001584,
+      "elevationDeg": 30.458707054136227
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1768153500000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 338.3606105124009,
+      "elevationDeg": 13.386563075829306
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1775929500000,
+      "body": "Sun",
+      "azimuthDeg": 321.99744078779815,
+      "elevationDeg": -63.0454924864299
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1775929500000,
+      "body": "Moon",
+      "azimuthDeg": 105.84111473880894,
+      "elevationDeg": -41.02092058668694
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1775929500000,
+      "body": "Venus",
+      "azimuthDeg": 306.4643523175369,
+      "elevationDeg": -41.94083150418725
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1775929500000,
+      "body": "Mars",
+      "azimuthDeg": 9.195664203250818,
+      "elevationDeg": -77.19126157971058
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1775929500000,
+      "body": "Jupiter",
+      "azimuthDeg": 290.0551662707038,
+      "elevationDeg": 17.983325495436652
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1775929500000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 251.9248292586109,
+      "elevationDeg": 3.550176853444969
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1775929500000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 359.5926322997912,
+      "elevationDeg": 12.539052067165594
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1775929500000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 162.84354349063656,
+      "elevationDeg": 10.60772822287803
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1775929500000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 50.99775736777337,
+      "elevationDeg": 3.8027330768807617
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1775929500000,
+      "body": "Sun",
+      "azimuthDeg": 288.8683715685644,
+      "elevationDeg": 1.6154420594129069
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1775929500000,
+      "body": "Moon",
+      "azimuthDeg": 353.45791074176003,
+      "elevationDeg": -43.07700717964408
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1775929500000,
+      "body": "Venus",
+      "azimuthDeg": 271.5249582333133,
+      "elevationDeg": 17.023248635424764
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1775929500000,
+      "body": "Mars",
+      "azimuthDeg": 303.25069651470426,
+      "elevationDeg": -12.917980397743221
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1775929500000,
+      "body": "Jupiter",
+      "azimuthDeg": 204.4993273314016,
+      "elevationDeg": 43.396026707255295
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1775929500000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 204.4665291662329,
+      "elevationDeg": 3.3800186411446806
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1775929500000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 358.45603166116257,
+      "elevationDeg": 67.9441900240213
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1775929500000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 122.05238000074901,
+      "elevationDeg": -55.06532356905841
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1775929500000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 22.518677919072882,
+      "elevationDeg": 18.704547393328586
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1775929500000,
+      "body": "Sun",
+      "azimuthDeg": 338.04545248669916,
+      "elevationDeg": 45.57515802815155
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1775929500000,
+      "body": "Moon",
+      "azimuthDeg": 256.15412076672743,
+      "elevationDeg": 15.620376460528737
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1775929500000,
+      "body": "Venus",
+      "azimuthDeg": 8.536220784205966,
+      "elevationDeg": 39.817622048173256
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1775929500000,
+      "body": "Mars",
+      "azimuthDeg": 309.2153234275318,
+      "elevationDeg": 44.162733599376175
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1775929500000,
+      "body": "Jupiter",
+      "azimuthDeg": 61.61329170331975,
+      "elevationDeg": 0.9835381038614716
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1775929500000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 91.69911175081057,
+      "elevationDeg": 28.877856016221447
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1775929500000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 0.13215324582802182,
+      "elevationDeg": -32.873109651628035
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1775929500000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 182.37665158428857,
+      "elevationDeg": 4.447959855412582
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1775929500000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 295.5177850586622,
+      "elevationDeg": -39.172497092029644
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1783791900000,
+      "body": "Sun",
+      "azimuthDeg": 333.6347521071982,
+      "elevationDeg": -50.998031669179454
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1783791900000,
+      "body": "Moon",
+      "azimuthDeg": 29.925943081812644,
+      "elevationDeg": -44.28969291836178
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1783791900000,
+      "body": "Venus",
+      "azimuthDeg": 289.71621364866036,
+      "elevationDeg": -24.365437554547675
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1783791900000,
+      "body": "Mars",
+      "azimuthDeg": 36.708100123118335,
+      "elevationDeg": -46.97551073853458
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1783791900000,
+      "body": "Jupiter",
+      "azimuthDeg": 316.4209437910334,
+      "elevationDeg": -44.80290838163829
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1783791900000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 243.37079998232372,
+      "elevationDeg": -81.32130991651103
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1783791900000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 0.44276266644534173,
+      "elevationDeg": 12.564349340104313
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1783791900000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 202.9610485713537,
+      "elevationDeg": 5.068430880737123
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1783791900000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 10.446137884163338,
+      "elevationDeg": 63.61875141627089
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1783791900000,
+      "body": "Sun",
+      "azimuthDeg": 292.8301802118105,
+      "elevationDeg": 14.602663607532772
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1783791900000,
+      "body": "Moon",
+      "azimuthDeg": 331.01240149296456,
+      "elevationDeg": 7.119686099839308
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1783791900000,
+      "body": "Venus",
+      "azimuthDeg": 248.23144908087858,
+      "elevationDeg": 21.338708163951285
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1783791900000,
+      "body": "Mars",
+      "azimuthDeg": 331.73509214815607,
+      "elevationDeg": 2.30330564714985
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1783791900000,
+      "body": "Jupiter",
+      "azimuthDeg": 279.6380501474859,
+      "elevationDeg": 17.765176588860715
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1783791900000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 287.32946604159605,
+      "elevationDeg": -24.877859290780414
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1783791900000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 359.73570857915695,
+      "elevationDeg": 67.27213919569714
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1783791900000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 177.78643942133942,
+      "elevationDeg": -38.80189531829608
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1783791900000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 97.91827425006397,
+      "elevationDeg": 45.7230301177079
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1783791900000,
+      "body": "Sun",
+      "azimuthDeg": 344.3011998659853,
+      "elevationDeg": 32.89419713893118
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1783791900000,
+      "body": "Moon",
+      "azimuthDeg": 311.82339799584054,
+      "elevationDeg": 8.552356832507266
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1783791900000,
+      "body": "Venus",
+      "azimuthDeg": 36.874119093902,
+      "elevationDeg": 36.61991881905341
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1783791900000,
+      "body": "Mars",
+      "azimuthDeg": 306.4711437712681,
+      "elevationDeg": 12.138578897259269
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1783791900000,
+      "body": "Jupiter",
+      "azimuthDeg": 359.580341958951,
+      "elevationDeg": 36.50625396151331
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1783791900000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 302.3751985509694,
+      "elevationDeg": 62.956146103815705
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1783791900000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 359.30412484702964,
+      "elevationDeg": -33.329281138499454
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1783791900000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 147.2790476737077,
+      "elevationDeg": 26.428076745774707
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1783791900000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 68.08008680334221,
+      "elevationDeg": -68.56118603400323
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1791740700000,
+      "body": "Sun",
+      "azimuthDeg": 293.24886324393174,
+      "elevationDeg": -76.13427623622484
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1791740700000,
+      "body": "Moon",
+      "azimuthDeg": 259.0991218500964,
+      "elevationDeg": -67.57718967564524
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1791740700000,
+      "body": "Venus",
+      "azimuthDeg": 249.38094567609363,
+      "elevationDeg": -62.16198723036925
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1791740700000,
+      "body": "Mars",
+      "azimuthDeg": 59.30850020661327,
+      "elevationDeg": -28.051852394936724
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1791740700000,
+      "body": "Jupiter",
+      "azimuthDeg": 56.19626964419905,
+      "elevationDeg": -41.42335294971875
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1791740700000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 104.89682817779699,
+      "elevationDeg": -10.674234760099784
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1791740700000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 0.41681828135135124,
+      "elevationDeg": 13.399827396743968
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1791740700000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 200.61777260818562,
+      "elevationDeg": -35.32812891500667
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1791740700000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 307.48600863948593,
+      "elevationDeg": 12.133601513893698
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1791740700000,
+      "body": "Sun",
+      "azimuthDeg": 286.49530189287475,
+      "elevationDeg": -14.343614858467342
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1791740700000,
+      "body": "Moon",
+      "azimuthDeg": 273.0509076288667,
+      "elevationDeg": -19.59921785922737
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1791740700000,
+      "body": "Venus",
+      "azimuthDeg": 266.7254680798258,
+      "elevationDeg": -21.45740907906714
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1791740700000,
+      "body": "Mars",
+      "azimuthDeg": 357.14717110687724,
+      "elevationDeg": -2.6404145819185176
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1791740700000,
+      "body": "Jupiter",
+      "azimuthDeg": 344.00170873184777,
+      "elevationDeg": -6.3286193989306145
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1791740700000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 31.295009080836813,
+      "elevationDeg": -36.2379180933199
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1791740700000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 1.5341533803789118,
+      "elevationDeg": 67.74696525397604
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1791740700000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 234.0660050612878,
+      "elevationDeg": -53.16014510470539
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1791740700000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 222.5434756472122,
+      "elevationDeg": 57.10901108812817
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1791740700000,
+      "body": "Sun",
+      "azimuthDeg": 322.05826742444805,
+      "elevationDeg": 58.46966486167298
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1791740700000,
+      "body": "Moon",
+      "azimuthDeg": 334.24513992765003,
+      "elevationDeg": 70.81351604443634
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1791740700000,
+      "body": "Venus",
+      "azimuthDeg": 343.83183338222256,
+      "elevationDeg": 77.12111164287658
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1791740700000,
+      "body": "Mars",
+      "azimuthDeg": 288.8266051946927,
+      "elevationDeg": -6.888531476387247
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1791740700000,
+      "body": "Jupiter",
+      "azimuthDeg": 292.5214485361985,
+      "elevationDeg": 6.216074624415492
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1791740700000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 242.34212698272978,
+      "elevationDeg": -9.806697408926114
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1791740700000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 359.85607753764293,
+      "elevationDeg": -34.02763605725644
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1791740700000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 175.2868528195611,
+      "elevationDeg": 62.378876802122846
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1791740700000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 44.295773633655955,
+      "elevationDeg": -3.1931241275765645
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1831225500000,
+      "body": "Sun",
+      "azimuthDeg": 240.43876690570164,
+      "elevationDeg": -70.62318380969327
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1831225500000,
+      "body": "Moon",
+      "azimuthDeg": 43.51999713880192,
+      "elevationDeg": 73.84478955107711
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1831225500000,
+      "body": "Venus",
+      "azimuthDeg": 262.28971920142425,
+      "elevationDeg": -35.40015618247241
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1831225500000,
+      "body": "Mars",
+      "azimuthDeg": 253.73078172612162,
+      "elevationDeg": -56.37112311243852
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1831225500000,
+      "body": "Jupiter",
+      "azimuthDeg": 89.28426948151991,
+      "elevationDeg": 6.705967910249114
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1831225500000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 166.69598512078235,
+      "elevationDeg": 59.50151772353969
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1831225500000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 359.56852957564365,
+      "elevationDeg": 13.36857872535344
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1831225500000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 153.4202586809796,
+      "elevationDeg": -28.254541955314572
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1831225500000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 355.24145954545054,
+      "elevationDeg": -38.010449970620876
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1831225500000,
+      "body": "Sun",
+      "azimuthDeg": 275.5115577510006,
+      "elevationDeg": -25.851373390753764
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1831225500000,
+      "body": "Moon",
+      "azimuthDeg": 100.337246193165,
+      "elevationDeg": 29.439508528102703
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1831225500000,
+      "body": "Venus",
+      "azimuthDeg": 243.87993616726692,
+      "elevationDeg": -4.407397820471948
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1831225500000,
+      "body": "Mars",
+      "azimuthDeg": 261.3556166273503,
+      "elevationDeg": -17.867655003647148
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1831225500000,
+      "body": "Jupiter",
+      "azimuthDeg": 41.34788006583848,
+      "elevationDeg": -14.721226520977268
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1831225500000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 120.35069755863861,
+      "elevationDeg": -6.1049548588727305
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1831225500000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 0.27446788442446346,
+      "elevationDeg": 68.42597477989787
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1831225500000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 350.2008893382614,
+      "elevationDeg": -82.9809435622495
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1831225500000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 310.34492938822694,
+      "elevationDeg": 26.12335280086742
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1831225500000,
+      "body": "Sun",
+      "azimuthDeg": 310.62058234789504,
+      "elevationDeg": 73.24897445757559
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1831225500000,
+      "body": "Moon",
+      "azimuthDeg": 113.07392958453276,
+      "elevationDeg": -70.68053017324428
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1831225500000,
+      "body": "Venus",
+      "azimuthDeg": 54.269700056996925,
+      "elevationDeg": 60.23397956100148
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1831225500000,
+      "body": "Mars",
+      "azimuthDeg": 10.483588983822209,
+      "elevationDeg": 76.10707132690945
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1831225500000,
+      "body": "Jupiter",
+      "azimuthDeg": 248.606095622898,
+      "elevationDeg": -32.39397492197061
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1831225500000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 150.89456541697353,
+      "elevationDeg": -34.5466555606646
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1831225500000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 0.6794645554842441,
+      "elevationDeg": -33.56522763273641
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1831225500000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 214.3252064891435,
+      "elevationDeg": 30.704576180077673
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1831225500000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 338.7254873676049,
+      "elevationDeg": 13.534323888423016
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1839087900000,
+      "body": "Sun",
+      "azimuthDeg": 322.30022746959787,
+      "elevationDeg": -62.91013853440992
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1839087900000,
+      "body": "Moon",
+      "azimuthDeg": 128.74185908173314,
+      "elevationDeg": 32.00975167291527
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1839087900000,
+      "body": "Venus",
+      "azimuthDeg": 304.1111368258623,
+      "elevationDeg": -20.34985648034131
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1839087900000,
+      "body": "Mars",
+      "azimuthDeg": 327.0913435080599,
+      "elevationDeg": -67.14218915370827
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1839087900000,
+      "body": "Jupiter",
+      "azimuthDeg": 243.0963821851354,
+      "elevationDeg": 74.59342502720575
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1839087900000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 252.03911948391288,
+      "elevationDeg": 3.09855724873572
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1839087900000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 359.59427156411505,
+      "elevationDeg": 12.547584979190574
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1839087900000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 163.0355201552967,
+      "elevationDeg": 10.7344767213507
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1839087900000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 51.084187023395764,
+      "elevationDeg": 4.176425951102847
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1839087900000,
+      "body": "Sun",
+      "azimuthDeg": 288.96313118653603,
+      "elevationDeg": 1.7835986941797726
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1839087900000,
+      "body": "Moon",
+      "azimuthDeg": 88.06905577675431,
+      "elevationDeg": -26.601668933858576
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1839087900000,
+      "body": "Venus",
+      "azimuthDeg": 255.83618947031394,
+      "elevationDeg": 33.49845384504443
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1839087900000,
+      "body": "Mars",
+      "azimuthDeg": 291.93367783370593,
+      "elevationDeg": -1.8423262730129693
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1839087900000,
+      "body": "Jupiter",
+      "azimuthDeg": 133.31926103978734,
+      "elevationDeg": 21.52259969791808
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1839087900000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 204.92618697787836,
+      "elevationDeg": 3.2999566753849683
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1839087900000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 358.4771410808016,
+      "elevationDeg": 67.94773214740196
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1839087900000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 122.36083394541289,
+      "elevationDeg": -54.92268427341207
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1839087900000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 22.915908249972524,
+      "elevationDeg": 18.779238043080856
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1839087900000,
+      "body": "Sun",
+      "azimuthDeg": 338.0938106967153,
+      "elevationDeg": 45.38515679144576
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1839087900000,
+      "body": "Moon",
+      "azimuthDeg": 194.8582980577074,
+      "elevationDeg": -32.89158847446659
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1839087900000,
+      "body": "Venus",
+      "azimuthDeg": 27.647401416646677,
+      "elevationDeg": 25.175831706018737
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1839087900000,
+      "body": "Mars",
+      "azimuthDeg": 331.4529565350822,
+      "elevationDeg": 46.10448724286084
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1839087900000,
+      "body": "Jupiter",
+      "azimuthDeg": 113.01705799471713,
+      "elevationDeg": -39.53506987199724
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1839087900000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 91.44069393597232,
+      "elevationDeg": 29.28525595322876
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1839087900000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 0.13587428561987772,
+      "elevationDeg": -32.88120934307806
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1839087900000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 182.14879198640315,
+      "elevationDeg": 4.441006357352391
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1839087900000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 295.39513215246853,
+      "elevationDeg": -39.544098166344895
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1846950300000,
+      "body": "Sun",
+      "azimuthDeg": 333.5627709532638,
+      "elevationDeg": -51.05604246566514
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1846950300000,
+      "body": "Moon",
+      "azimuthDeg": 96.29535983382719,
+      "elevationDeg": 17.150642232292675
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1846950300000,
+      "body": "Venus",
+      "azimuthDeg": 40.76321650480551,
+      "elevationDeg": -50.23366969151836
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1846950300000,
+      "body": "Mars",
+      "azimuthDeg": 16.114534901363086,
+      "elevationDeg": -51.90946707479544
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1846950300000,
+      "body": "Jupiter",
+      "azimuthDeg": 276.53102728580706,
+      "elevationDeg": -9.386618429959116
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1846950300000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 241.99784557408472,
+      "elevationDeg": -81.7408589259027
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1846950300000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 0.43403514248314035,
+      "elevationDeg": 12.565985560125709
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1846950300000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 203.09581666412646,
+      "elevationDeg": 4.885086138371168
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1846950300000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 9.601076070187238,
+      "elevationDeg": 63.699161533721046
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1846950300000,
+      "body": "Sun",
+      "azimuthDeg": 292.7897580064796,
+      "elevationDeg": 14.540335309386835
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1846950300000,
+      "body": "Moon",
+      "azimuthDeg": 55.01590342423191,
+      "elevationDeg": -15.939255226852675
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1846950300000,
+      "body": "Venus",
+      "azimuthDeg": 330.86533408730395,
+      "elevationDeg": -1.8265320122021567
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1846950300000,
+      "body": "Mars",
+      "azimuthDeg": 318.46082253088275,
+      "elevationDeg": 7.516998991947267
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1846950300000,
+      "body": "Jupiter",
+      "azimuthDeg": 227.40662395255825,
+      "elevationDeg": 19.740185156745135
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1846950300000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 287.80416765630946,
+      "elevationDeg": -25.055863512194758
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1846950300000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 359.7269917724863,
+      "elevationDeg": 67.2801331799416
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1846950300000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 178.07802882493257,
+      "elevationDeg": -38.803939984912034
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1846950300000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 98.39911521795797,
+      "elevationDeg": 45.909449813090276
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1846950300000,
+      "body": "Sun",
+      "azimuthDeg": 344.2951056166498,
+      "elevationDeg": 32.96760905829931
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1846950300000,
+      "body": "Moon",
+      "azimuthDeg": 234.40080112085747,
+      "elevationDeg": -39.562499054362306
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1846950300000,
+      "body": "Venus",
+      "azimuthDeg": 303.36437287082197,
+      "elevationDeg": 15.07831451141474
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1846950300000,
+      "body": "Mars",
+      "azimuthDeg": 318.78619176409654,
+      "elevationDeg": 20.029715193234413
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1846950300000,
+      "body": "Jupiter",
+      "azimuthDeg": 59.662411871736836,
+      "elevationDeg": 31.38166718312756
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1846950300000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 301.6830392249093,
+      "elevationDeg": 62.61455443454905
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1846950300000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 359.3138439221222,
+      "elevationDeg": -33.326232145893776
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1846950300000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 147.19391847716855,
+      "elevationDeg": 26.64218023830838
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1846950300000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 68.18602435452284,
+      "elevationDeg": -68.17969228211744
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1854899100000,
+      "body": "Sun",
+      "azimuthDeg": 292.58447888877527,
+      "elevationDeg": -76.24885031807628
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1854899100000,
+      "body": "Moon",
+      "azimuthDeg": 64.35857390912481,
+      "elevationDeg": -13.272901373397179
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1854899100000,
+      "body": "Venus",
+      "azimuthDeg": 46.79855351907047,
+      "elevationDeg": -59.593700074729924
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1854899100000,
+      "body": "Mars",
+      "azimuthDeg": 55.144211523209094,
+      "elevationDeg": -42.16368101253053
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1854899100000,
+      "body": "Jupiter",
+      "azimuthDeg": 332.0068449797448,
+      "elevationDeg": -78.82988116388765
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1854899100000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 104.98714306722718,
+      "elevationDeg": -10.217265599114228
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1854899100000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 0.4154388532226599,
+      "elevationDeg": 13.391380481601875
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1854899100000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 200.41259822857404,
+      "elevationDeg": -35.48176727899489
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1854899100000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 307.53801466794675,
+      "elevationDeg": 11.753656952356367
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1854899100000,
+      "body": "Sun",
+      "azimuthDeg": 286.457770283623,
+      "elevationDeg": -14.535847557481432
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1854899100000,
+      "body": "Moon",
+      "azimuthDeg": 13.378491434000914,
+      "elevationDeg": -1.130895727460518
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1854899100000,
+      "body": "Venus",
+      "azimuthDeg": 325.072223812014,
+      "elevationDeg": -9.968590956848983
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1854899100000,
+      "body": "Mars",
+      "azimuthDeg": 342.9795243444824,
+      "elevationDeg": -5.969575296530588
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1854899100000,
+      "body": "Jupiter",
+      "azimuthDeg": 295.2949512591404,
+      "elevationDeg": -13.127557501454275
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1854899100000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 31.860381575334088,
+      "elevationDeg": -36.14562406367674
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1854899100000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 1.5133694967850881,
+      "elevationDeg": 67.74361971724815
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1854899100000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 234.35213505158555,
+      "elevationDeg": -53.30928200707811
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1854899100000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 223.21088304698057,
+      "elevationDeg": 56.985904106934136
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1854899100000,
+      "body": "Sun",
+      "azimuthDeg": 321.80785560409817,
+      "elevationDeg": 58.61526773835339
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1854899100000,
+      "body": "Moon",
+      "azimuthDeg": 281.83479338359564,
+      "elevationDeg": -22.741792381146805
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1854899100000,
+      "body": "Venus",
+      "azimuthDeg": 299.111147642674,
+      "elevationDeg": 24.218894908023714
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1854899100000,
+      "body": "Mars",
+      "azimuthDeg": 293.3576764314015,
+      "elevationDeg": 6.902443793015913
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1854899100000,
+      "body": "Jupiter",
+      "azimuthDeg": 315.1384569493921,
+      "elevationDeg": 50.81072876844826
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1854899100000,
+      "raDeg": 101.3,
+      "decDeg": -16.7,
+      "azimuthDeg": 242.03797325624615,
+      "elevationDeg": -10.163043479920582
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1854899100000,
+      "raDeg": 37.9,
+      "decDeg": 89.3,
+      "azimuthDeg": 359.8520914468218,
+      "elevationDeg": -34.019747036036286
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1854899100000,
+      "raDeg": 219.9,
+      "decDeg": -60.8,
+      "azimuthDeg": 175.77450527939516,
+      "elevationDeg": 62.40111373772057
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1854899100000,
+      "raDeg": 279.2,
+      "decDeg": 38.8,
+      "azimuthDeg": 44.037801834658495,
+      "elevationDeg": -2.9092486610225805
+    }
+  ],
+  "moonPhases": [
+    {
+      "tUtcMs": 1704995100000,
+      "illuminated": 0.0027342267703684975
+    },
+    {
+      "tUtcMs": 1712857500000,
+      "illuminated": 0.12107905311713624
+    },
+    {
+      "tUtcMs": 1720719900000,
+      "illuminated": 0.29762232737851824
+    },
+    {
+      "tUtcMs": 1728668700000,
+      "illuminated": 0.6029952443608667
+    },
+    {
+      "tUtcMs": 1768153500000,
+      "illuminated": 0.39859970459690114
+    },
+    {
+      "tUtcMs": 1775929500000,
+      "illuminated": 0.35237993783107835
+    },
+    {
+      "tUtcMs": 1783791900000,
+      "illuminated": 0.10612978316296012
+    },
+    {
+      "tUtcMs": 1791740700000,
+      "illuminated": 0.01411084552051678
+    },
+    {
+      "tUtcMs": 1831225500000,
+      "illuminated": 0.9971054136514699
+    },
+    {
+      "tUtcMs": 1839087900000,
+      "illuminated": 0.9277551476360426
+    },
+    {
+      "tUtcMs": 1846950300000,
+      "illuminated": 0.7828407344102408
+    },
+    {
+      "tUtcMs": 1854899100000,
+      "illuminated": 0.47495081534673517
+    }
+  ],
+  "twilights": [
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1704995100000,
+      "darkAtStart": true,
+      "crossings": [
+        {
+          "kind": "light",
+          "tUtcMs": 1705020729356.8079
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1705064592657.4148
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1705107144105.27
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1705151024465.41
+        }
+      ]
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1704995100000,
+      "darkAtStart": true,
+      "crossings": [
+        {
+          "kind": "light",
+          "tUtcMs": 1705044933573.7031
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1705067611997.425
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1705131211350.507
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1705154182073.227
+        }
+      ]
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1704995100000,
+      "darkAtStart": false,
+      "crossings": [
+        {
+          "kind": "dark",
+          "tUtcMs": 1705019072081.307
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1705051021153.276
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1705105460779.216
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1705137479468.229
+        }
+      ]
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1712857500000,
+      "darkAtStart": true,
+      "crossings": [
+        {
+          "kind": "light",
+          "tUtcMs": 1712881035215.642
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1712928216234.8052
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1712967397704.3591
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1713014623488.518
+        }
+      ]
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1712857500000,
+      "darkAtStart": false,
+      "crossings": [
+        {
+          "kind": "dark",
+          "tUtcMs": 1712863277235.922
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1712886674520.2788
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1712949962545.458
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1712972759609.2131
+        }
+      ]
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1712857500000,
+      "darkAtStart": false,
+      "crossings": [
+        {
+          "kind": "dark",
+          "tUtcMs": 1712875749738.779
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1712918287489.223
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1712962077233.519
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1713004729594.808
+        }
+      ]
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1720719900000,
+      "darkAtStart": true,
+      "crossings": [
+        {
+          "kind": "light",
+          "tUtcMs": 1720742832551.7622
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1720791801426.969
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1720829250884.2312
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1720878197043.609
+        }
+      ]
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1720719900000,
+      "darkAtStart": false,
+      "crossings": []
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1720719900000,
+      "darkAtStart": false,
+      "crossings": [
+        {
+          "kind": "dark",
+          "tUtcMs": 1720736293652.528
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1720783098973.829
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1720822725718.8188
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1720869480650.2112
+        }
+      ]
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1728668700000,
+      "darkAtStart": true,
+      "crossings": [
+        {
+          "kind": "light",
+          "tUtcMs": 1728692294685.648
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1728737618320.639
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1728778699793.7268
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1728823984175.26
+        }
+      ]
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1728668700000,
+      "darkAtStart": true,
+      "crossings": [
+        {
+          "kind": "light",
+          "tUtcMs": 1728707601178.927
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1728749393114.4258
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1728794208459.999
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1728835558324.7522
+        }
+      ]
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1728668700000,
+      "darkAtStart": false,
+      "crossings": [
+        {
+          "kind": "dark",
+          "tUtcMs": 1728688703611.382
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1728725962063.565
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1728775152328.76
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1728812284260.648
+        }
+      ]
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1768153500000,
+      "darkAtStart": true,
+      "crossings": [
+        {
+          "kind": "light",
+          "tUtcMs": 1768179136054.418
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1768223008019.311
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1768265550223.0
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1768309439622.761
+        }
+      ]
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1768153500000,
+      "darkAtStart": true,
+      "crossings": [
+        {
+          "kind": "light",
+          "tUtcMs": 1768203270145.3198
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1768226098115.8071
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1768289545299.327
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1768312670032.678
+        }
+      ]
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1768153500000,
+      "darkAtStart": false,
+      "crossings": [
+        {
+          "kind": "dark",
+          "tUtcMs": 1768177465471.7678
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1768209450068.308
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1768263853086.2788
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1768295908676.922
+        }
+      ]
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1775929500000,
+      "darkAtStart": true,
+      "crossings": [
+        {
+          "kind": "light",
+          "tUtcMs": 1775953052111.789
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1776000211215.4
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1776039414407.5479
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1776086618327.291
+        }
+      ]
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1775929500000,
+      "darkAtStart": false,
+      "crossings": [
+        {
+          "kind": "dark",
+          "tUtcMs": 1775935138091.957
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1775958825264.864
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1776021820959.302
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1776044912429.104
+        }
+      ]
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1775929500000,
+      "darkAtStart": false,
+      "crossings": [
+        {
+          "kind": "dark",
+          "tUtcMs": 1775947783842.678
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1775990265332.7551
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1776034110996.201
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1776076707444.295
+        }
+      ]
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1783791900000,
+      "darkAtStart": true,
+      "crossings": [
+        {
+          "kind": "light",
+          "tUtcMs": 1783814823032.2002
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1783863802562.71
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1783901241472.7349
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1783950198729.78
+        }
+      ]
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1783791900000,
+      "darkAtStart": false,
+      "crossings": []
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1783791900000,
+      "darkAtStart": false,
+      "crossings": [
+        {
+          "kind": "dark",
+          "tUtcMs": 1783808277728.615
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1783855106600.624
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1783894709619.49
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1783941489101.785
+        }
+      ]
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1791740700000,
+      "darkAtStart": true,
+      "crossings": [
+        {
+          "kind": "light",
+          "tUtcMs": 1791764293244.457
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1791809635794.332
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1791850698281.404
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1791896001439.781
+        }
+      ]
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1791740700000,
+      "darkAtStart": true,
+      "crossings": [
+        {
+          "kind": "light",
+          "tUtcMs": 1791779502870.669
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1791821506706.93
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1791866110430.5168
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1791907671360.993
+        }
+      ]
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1791740700000,
+      "darkAtStart": false,
+      "crossings": [
+        {
+          "kind": "dark",
+          "tUtcMs": 1791760681330.8352
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1791798000375.608
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1791847129960.787
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1791884322376.957
+        }
+      ]
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1831225500000,
+      "darkAtStart": true,
+      "crossings": [
+        {
+          "kind": "light",
+          "tUtcMs": 1831251129144.176
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1831294993075.316
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1831337543667.4932
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1831381424668.949
+        }
+      ]
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1831225500000,
+      "darkAtStart": true,
+      "crossings": [
+        {
+          "kind": "light",
+          "tUtcMs": 1831275327409.7048
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1831298018308.917
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1831361604996.488
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1831384588135.7168
+        }
+      ]
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1831225500000,
+      "darkAtStart": false,
+      "crossings": [
+        {
+          "kind": "dark",
+          "tUtcMs": 1831249470743.033
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1831281422738.583
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1831335859212.136
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1831367880839.4949
+        }
+      ]
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1839087900000,
+      "darkAtStart": true,
+      "crossings": [
+        {
+          "kind": "light",
+          "tUtcMs": 1839111433746.409
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1839158616185.56
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1839197796136.635
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1839245023323.401
+        }
+      ]
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1839087900000,
+      "darkAtStart": false,
+      "crossings": [
+        {
+          "kind": "dark",
+          "tUtcMs": 1839093686582.9639
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1839117063840.755
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1839180371706.503
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1839203148867.167
+        }
+      ]
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1839087900000,
+      "darkAtStart": false,
+      "crossings": [
+        {
+          "kind": "dark",
+          "tUtcMs": 1839106147098.399
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1839148688617.6008
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1839192474528.042
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1839235130571.6282
+        }
+      ]
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1846950300000,
+      "darkAtStart": true,
+      "crossings": [
+        {
+          "kind": "light",
+          "tUtcMs": 1846973231923.6418
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1847022199796.843
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1847059650182.2432
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1847108595347.219
+        }
+      ]
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1846950300000,
+      "darkAtStart": false,
+      "crossings": []
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1846950300000,
+      "darkAtStart": false,
+      "crossings": [
+        {
+          "kind": "dark",
+          "tUtcMs": 1846966693619.8179
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1847013496759.8
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1847053125617.874
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1847099878357.043
+        }
+      ]
+    },
+    {
+      "station": "Bengaluru",
+      "latDeg": 12.9716,
+      "lonDeg": 77.5946,
+      "heightKm": 0.92,
+      "tUtcMs": 1854899100000,
+      "darkAtStart": true,
+      "crossings": [
+        {
+          "kind": "light",
+          "tUtcMs": 1854922694717.754
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1854968017072.205
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1855009099919.938
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1855054383031.834
+        }
+      ]
+    },
+    {
+      "station": "Kiruna area",
+      "latDeg": 67.857,
+      "lonDeg": 20.964,
+      "heightKm": 0.4,
+      "tUtcMs": 1854899100000,
+      "darkAtStart": true,
+      "crossings": [
+        {
+          "kind": "light",
+          "tUtcMs": 1854938007972.332
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1854979785141.667
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1855024615420.815
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1855065950378.0242
+        }
+      ]
+    },
+    {
+      "station": "Santiago",
+      "latDeg": -33.45,
+      "lonDeg": -70.67,
+      "heightKm": 0.57,
+      "tUtcMs": 1854899100000,
+      "darkAtStart": false,
+      "crossings": [
+        {
+          "kind": "dark",
+          "tUtcMs": 1854919105091.0361
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1854956359349.196
+        },
+        {
+          "kind": "dark",
+          "tUtcMs": 1855005553919.78
+        },
+        {
+          "kind": "light",
+          "tUtcMs": 1855042681624.372
+        }
+      ]
+    }
+  ]
+}

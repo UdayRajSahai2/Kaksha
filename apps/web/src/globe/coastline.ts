@@ -3,16 +3,12 @@
  * the WGS-84 ellipsoid, km, Earth-fixed: pairs of x y z vertices for THREE.LineSegments.
  */
 import { deg, degToRad, geodeticToEcef, km } from '@kaksha/astro';
-import { feature } from 'topojson-client';
-import type { GeometryCollection, Topology } from 'topojson-specification';
-import landTopology from 'world-atlas/land-110m.json';
+import { land } from '../lib/land.ts';
 
 /** Drawn 2 km above the ellipsoid so the outline does not flicker against the surface. */
 const LIFT_KM = km(2);
 
 export function coastlineEcefKm(): Float32Array {
-  const topology = landTopology as unknown as Topology<{ land: GeometryCollection }>;
-  const land = feature(topology, topology.objects.land);
   const rings: number[][][] = [];
   for (const f of land.features) {
     const g = f.geometry;

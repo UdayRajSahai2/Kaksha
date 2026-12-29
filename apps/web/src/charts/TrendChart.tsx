@@ -45,6 +45,9 @@ function eventMarkers(events: readonly ChartEvent[]): uPlot.Plugin {
         ctx.save();
         ctx.strokeStyle = tokenCss('--color-accent');
         ctx.fillStyle = tokenCss('--color-ink-2');
+        // uPlot leaves the alignment its axes used.
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
         ctx.lineWidth = 1 * dpr;
         ctx.setLineDash([4 * dpr, 3 * dpr]);
         ctx.font = `${11 * dpr}px ${tokenCss('--font-body')}`;

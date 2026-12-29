@@ -27,6 +27,8 @@ import {
   useLaunchSites,
 } from '../app/api.ts';
 import { HeadIcon, Icon } from '../components/Icon.tsx';
+import { PageHead } from '../components/PageHead.tsx';
+import { Term } from '../components/Term.tsx';
 import { utc } from '../lib/format.ts';
 import type { Mode } from '../lib/useMode.ts';
 import { IndustryMap, type MapPick, type MapSite } from '../map/IndustryMap.tsx';
@@ -125,18 +127,17 @@ export function IndustryView({ mode }: { readonly mode: Mode }) {
   const noSatcat = data !== undefined && data.fetchedAt === null;
 
   return (
-    <main className="container main industry-view">
-      <header className="page-head">
-        <h1 className="page-title">Space industry</h1>
-        <p className="notice">
-          <Icon name="info" />
-          <span>
-            Counts are entries in CelesTrak&rsquo;s satellite catalogue (SATCAT) as published, with
-            CelesTrak&rsquo;s own status codes. Positions on the map come from public element sets with SGP4
-            and are screening-grade.
-          </span>
-        </p>
-      </header>
+    <main id="main" className="container main industry-view">
+      <PageHead
+        title="Launches and satellites"
+        lead="What is flying next, what is already up there, and who it belongs to."
+        notice={
+          <>
+            Counts are entries in CelesTrak&rsquo;s catalogue as published, with its own status codes. Map
+            positions are <Term term="screening-grade">screening-grade</Term>.
+          </>
+        }
+      />
 
       {summary.isError ? (
         <section className="panel">
@@ -262,9 +263,9 @@ export function IndustryView({ mode }: { readonly mode: Mode }) {
               {binMax !== null ? (
                 <span className="industry-legend__bins">
                   <span className="industry-legend__ramp" aria-hidden="true" />
-                  Each cell is an equal area of the Earth&rsquo;s surface; darker holds more objects, up to{' '}
-                  <span className="measured">{nf(binMax)}</span> in one cell. Zoom in (or filter) for single
-                  objects.
+                  Each cell is an equal area of the Earth&rsquo;s surface; a stronger colour holds more
+                  objects, up to <span className="measured">{nf(binMax)}</span> in one cell. Zoom in (or
+                  filter) for single objects.
                 </span>
               ) : (
                 <span>

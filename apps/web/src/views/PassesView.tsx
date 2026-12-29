@@ -8,8 +8,10 @@ import { ommFromElementSet } from '@kaksha/shared';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useSatellite } from '../app/api.ts';
-import { Icon } from '../components/Icon.tsx';
+import { DataAgeNote } from '../components/DataAgeNote.tsx';
+import { PageHead } from '../components/PageHead.tsx';
 import { PassesPanel } from '../components/PassesPanel.tsx';
+import { Term } from '../components/Term.tsx';
 import { age, utc } from '../lib/format.ts';
 import { useKaksha } from '../state/store.ts';
 import { SearchBox } from './SearchBox.tsx';
@@ -51,17 +53,18 @@ export function PassesView() {
   }, [element]);
 
   return (
-    <main className="container main passes-view">
-      <header className="page-head">
-        <h1 className="page-title">Pass planner</h1>
-        <p className="notice">
-          <Icon name="info" />
-          <span>
-            Screening-grade predictions from public element sets with SGP4. Times shift by seconds as elements
-            age; check again close to the pass. Not for operational use.
-          </span>
-        </p>
-      </header>
+    <main id="main" className="container main passes-view">
+      <PageHead
+        title="Pass planner"
+        lead="When will a satellite fly over you, where should you look, and will you see it?"
+        notice={
+          <>
+            <Term term="screening-grade">Screening-grade</Term> predictions from public{' '}
+            <Term term="element set">element sets</Term>. Check again close to the pass. Not for operational
+            use.
+          </>
+        }
+      />
       <section className="panel" aria-label="Satellite">
         <div className="panel__body passes-view__pick">
           <SearchBox />
@@ -99,6 +102,7 @@ export function PassesView() {
       {satellite === null && noradId !== null && detail.isSuccess && (
         <p className="field__error">SGP4 cannot load this element set, so no passes can be predicted.</p>
       )}
+      {satellite === null ? null : <DataAgeNote epochMs={satellite.epochUtcMs} atMs={tMs} />}
       <PassesPanel satellite={satellite} tMs={tMs} windowHours={windowHours} />
       <TimeBar />
       <footer className="footer">

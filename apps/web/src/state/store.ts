@@ -38,6 +38,7 @@ export type KakshaState = TimeState & {
   goLive: () => void;
   select: (noradId: number | null) => void;
   toggleClass: (orbitClass: OrbitClass) => void;
+  showClasses: (orbitClasses: readonly OrbitClass[]) => void;
   setStation: (station: Station) => void;
 };
 
@@ -113,6 +114,7 @@ export const useKaksha = create<KakshaState>()((set, get) => {
       else next.add(orbitClass);
       set({ visibleClasses: next });
     },
+    showClasses: (orbitClasses) => set({ visibleClasses: new Set(orbitClasses) }),
     setStation: (station) => {
       try {
         localStorage.setItem(STATION_KEY, JSON.stringify(station));

@@ -10,6 +10,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { acknowledgeAlarm, useAlarms, useTelemetrySeries } from '../app/api.ts';
 import { TrendChart } from '../charts/TrendChart.tsx';
 import { HeadIcon, Icon } from '../components/Icon.tsx';
+import { PageHead } from '../components/PageHead.tsx';
 import { fixed, utc } from '../lib/format.ts';
 import { withGaps } from '../lib/series.ts';
 import type { Mode } from '../lib/useMode.ts';
@@ -104,17 +105,17 @@ export function TelemetryView({ mode }: { readonly mode: Mode }) {
   );
 
   return (
-    <main className="container main telemetry-view">
-      <header className="page-head">
-        <h1 className="page-title">Telemetry: {SPACECRAFT}</h1>
-        <p className="notice">
-          <Icon name="info" />
-          <span>
+    <main id="main" className="container main telemetry-view">
+      <PageHead
+        title={`Telemetry: ${SPACECRAFT}`}
+        lead="What a control room watches: a spacecraft’s vital signs, and an alarm when one goes wrong."
+        notice={
+          <>
             <strong>Synthetic spacecraft.</strong> {KAKSHA_SIM_1.description} Its power follows Kaksha&rsquo;s
             own eclipse model; faults are injected on a schedule to exercise the alarms.
-          </span>
-        </p>
-      </header>
+          </>
+        }
+      />
 
       <section className="panel" aria-labelledby="now-title">
         <div className="panel__head">

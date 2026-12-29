@@ -7,8 +7,9 @@ import type { Rgb } from '../globe/GlobeScene.ts';
 
 let probe: CanvasRenderingContext2D | null = null;
 
-export function tokenRgb(name: string): Rgb {
-  const css = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+/** `scope` is the element whose tokens to read: a stage kept dark has its own values. */
+export function tokenRgb(name: string, scope: Element = document.documentElement): Rgb {
+  const css = getComputedStyle(scope).getPropertyValue(name).trim();
   probe ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   if (probe === null || css === '') return [0.5, 0.5, 0.5];
   probe.clearRect(0, 0, 1, 1);
